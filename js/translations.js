@@ -9,7 +9,7 @@ const i18n = {
   en: {
     lang: "EN",
     nameText: "Mohamed Rafaa TOUNEKTI",
-    badge: "DevOps & DevSecOps",
+    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
     themeDark: "Dark", themeLight: "Light", downloadPdf: "PDF",
     profile: "Profile",
     profileText: "DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.",
@@ -133,7 +133,7 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "Based in São Paulo – Brazil · CPF Ready · Eligible for In-Country Work Permit",
+    locationText: "Based in São Paulo – Brazil · CPF Ready · Work Permit: Yes",
     footer: "AI-assisted log analysis · incident triage · infrastructure diagnostics · MCP servers",
     qrWhatsapp: "WhatsApp",
     qrPortfolio: "Website",
@@ -143,7 +143,7 @@ const i18n = {
   fr: {
     lang: "FR",
     nameText: "TOUNEKTI Mohamed Rafaa",
-    badge: "DevOps & DevSecOps",
+    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
     themeDark: "Foncé", themeLight: "Clair", downloadPdf: "PDF",
     profile: "Profil",
     profileText: "Ingénieur DevOps et DevSecOps spécialisé dans la construction de pipelines CI/CD fiables, la sécurisation des clusters Kubernetes et l'automatisation de l'infrastructure à grande échelle. Je travaille avec AWS, les systèmes Linux et les environnements conteneurisés, avec une expérience approfondie de GitLab CI/CD, Terraform, Ansible et des stacks de monitoring.",
@@ -267,7 +267,7 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "Basé à São Paulo – Brésil · CPF prêt · Éligible au permis de travail sur place",
+    locationText: "Basé à São Paulo – Brésil · CPF prêt · Permis de travail : oui",
     footer: "Analyse de logs assistée par IA · triage d'incidents · diagnostic d'infrastructure · serveurs MCP",
     qrWhatsapp: "WhatsApp",
     qrPortfolio: "Site web",
@@ -277,7 +277,7 @@ const i18n = {
   ar: {
     lang: "العربية",
     nameText: "محمد رافع التونكتي",
-    badge: "DevOps و DevSecOps",
+    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
     themeDark: "داكن", themeLight: "فاتح", downloadPdf: "PDF",
     profile: "الملف الشخصي",
     profileText: "مهندس DevOps و DevSecOps متخصص في بناء خطوط CI/CD موثوقة، تأمين مجموعات Kubernetes، وأتمتة البنية التحتية على نطاق واسع. أعمل على AWS، أنظمة Linux، والبيئات الحاوية، مع خبرة عميقة في GitLab CI/CD، Terraform، Ansible، وأكوام المراقبة.",
@@ -401,7 +401,7 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "مقيم في ساو باولو – البرازيل · جاهز برقم CPF · مؤهل للحصول على تصريح عمل داخل البلاد",
+    locationText: "مقيم في ساو باولو – البرازيل · جاهز برقم CPF · تصريح العمل: نعم",
     footer: "تحليل السجلات بمساعدة الذكاء الاصطناعي · فرز الحوادث · تشخيص البنية التحتية · خوادم MCP",
     qrWhatsapp: "واتساب",
     qrPortfolio: "الموقع الإلكتروني",
@@ -411,7 +411,7 @@ const i18n = {
   pt: {
     lang: "PT",
     nameText: "Mohamed Rafaa TOUNEKTI",
-    badge: "DevOps & DevSecOps",
+    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
     themeDark: "Escuro", themeLight: "Claro", downloadPdf: "PDF",
     profile: "Perfil",
     profileText: "Engenheiro DevOps e DevSecOps focado na construção de pipelines CI/CD confiáveis, na segurança de clusters Kubernetes e na automação de infraestrutura em escala. Atuo com AWS, sistemas Linux e ambientes conteinerizados, com experiência aprofundada em GitLab CI/CD, Terraform, Ansible e stacks de monitoramento.",
@@ -535,7 +535,7 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "Baseado em São Paulo – Brasil · CPF Pronto · Elegível para Permissão de Trabalho no País",
+    locationText: "Baseado em São Paulo – Brasil · CPF Pronto · Permissão de Trabalho: Sim",
     footer: "Análise de logs assistida por IA · triagem de incidentes · diagnóstico de infraestrutura · servidores MCP",
     qrWhatsapp: "WhatsApp",
     qrPortfolio: "Site",
