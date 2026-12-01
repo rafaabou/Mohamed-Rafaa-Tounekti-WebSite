@@ -40,7 +40,7 @@ const i18n = {
       {
         role: "DevOps & DevSecOps Engineer",
         company: "TUNISIE SOFTWARE FACTORY & BE-SOFTILYS",
-        period: "Jun 2025 – Oct 2024",
+        period: "Oct 2024 – Jun 2025",
         bullets: [
           "Built GitLab CI/CD pipelines with Trivy, GitLeaks, and Semgrep scanning. Vulnerable images blocked before staging",
           "Deployed zero-trust security across Kubernetes clusters with Istio mTLS, NetworkPolicies, and OPA Gatekeeper",
@@ -67,7 +67,7 @@ const i18n = {
       {
         role: "DevOps Engineer",
         company: "DOPIFY SOFTWARE & TECHNOLOGIES",
-        period: "Apr 2024 – Jan 2024",
+        period: "Jan 2024 – Apr 2024",
         bullets: [
           "Designed CI/CD pipelines for multiple teams with SAST, SCA, and secrets scanning in every build",
           "Automated server provisioning across dev, staging, production with Ansible; eliminated manual drift",
@@ -88,7 +88,7 @@ const i18n = {
       {
         role: "DevOps Engineer",
         company: "GEO-TRACKING GROUP",
-        period: "Oct 2023 – Apr 2022",
+        period: "Apr 2022 – Oct 2023",
         bullets: [
           "Rebuilt CI/CD pipelines; deployment time from days to hours across 15+ microservices",
           "Cut Docker image sizes by 60% with multi-stage builds; pull times and storage costs dropped",
@@ -110,7 +110,7 @@ const i18n = {
       {
         role: "System Administrator",
         company: "VARIOUS ORGANIZATIONS",
-        period: "Jan 2022 – Feb 2016",
+        period: "Feb 2016 – Jan 2022",
         bullets: [
           "Managed Linux servers (RHEL, Ubuntu, Debian) — patching, security updates, tuning",
           "Automated VM provisioning with Ansible; new environment setup time dropped",
@@ -174,7 +174,7 @@ const i18n = {
       {
         role: "Ingénieur DevOps & DevSecOps",
         company: "TUNISIE SOFTWARE FACTORY & BE-SOFTILYS",
-        period: "Juin 2025 – Octobre 2024",
+        period: "Octobre 2024 – Juin 2025",
         bullets: [
           "Construit des pipelines GitLab CI/CD avec scan Trivy, GitLeaks et Semgrep. Images vulnérables bloquées avant le staging",
           "Déployé une sécurité Zero-Trust sur les clusters Kubernetes avec Istio mTLS, NetworkPolicies et OPA Gatekeeper",
@@ -201,7 +201,7 @@ const i18n = {
       {
         role: "Ingénieur DevOps",
         company: "DOPIFY SOFTWARE & TECHNOLOGIES",
-        period: "Avril 2024 – Janvier 2024",
+        period: "Janvier 2024 – Avril 2024",
         bullets: [
           "Conçu des pipelines CI/CD pour plusieurs équipes avec SAST, SCA et scan de secrets dans chaque build",
           "Automatisé le provisionnement des serveurs en dev, staging, production avec Ansible ; éliminé la dérive manuelle",
@@ -222,7 +222,7 @@ const i18n = {
       {
         role: "Ingénieur DevOps",
         company: "GEO-TRACKING GROUP",
-        period: "Octobre 2023 – Avril 2022",
+        period: "Avril 2022 – Octobre 2023",
         bullets: [
           "Reconstruit les pipelines CI/CD ; temps de déploiement réduit de jours à heures pour 15+ microservices",
           "Réduit la taille des images Docker de 60% avec des builds multi-étapes ; coûts de pull et de stockage réduits",
@@ -244,7 +244,7 @@ const i18n = {
       {
         role: "Administrateur Système",
         company: "DIVERSES ORGANISATIONS",
-        period: "Janvier 2022 – Février 2016",
+        period: "Février 2016 – Janvier 2022",
         bullets: [
           "Géré des serveurs Linux (RHEL, Ubuntu, Debian) — correctifs, mises à jour sécurité, optimisation",
           "Automatisé le provisionnement de VM avec Ansible ; temps de configuration d'environnement réduit",
@@ -308,7 +308,7 @@ const i18n = {
       {
         role: "مهندس DevOps و DevSecOps",
         company: "TUNISIE SOFTWARE FACTORY & BE-SOFTILYS",
-        period: "يونيو 2025 – أكتوبر 2024",
+        period: "أكتوبر 2024 – يونيو 2025",
         bullets: [
           "بناء خطوط GitLab CI/CD مع فحص Trivy، GitLeaks، و Semgrep. صور الحاويات الضعيفة ممنوعة قبل الانتقال",
           "نشر أمان Zero-Trust على مجموعات Kubernetes باستخدام Istio mTLS، NetworkPolicies، و OPA Gatekeeper",
@@ -335,7 +335,7 @@ const i18n = {
       {
         role: "مهندس DevOps",
         company: "DOPIFY SOFTWARE & TECHNOLOGIES",
-        period: "أبريل 2024 – يناير 2024",
+        period: "يناير 2024 – أبريل 2024",
         bullets: [
           "تصميم خطوط CI/CD لعدة فرق مع SAST، SCA، وفحص الأسرار في كل بناء",
           "أتمتة توفير الخوادم في dev، staging، production مع Ansible؛ القضاء على الانحراف اليدوي",
@@ -356,7 +356,7 @@ const i18n = {
       {
         role: "مهندس DevOps",
         company: "GEO-TRACKING GROUP",
-        period: "أكتوبر 2023 – أبريل 2022",
+        period: "أبريل 2022 – أكتوبر 2023",
         bullets: [
           "إعادة بناء خطوط CI/CD؛ تقليل وقت النشر من أيام إلى ساعات عبر 15+ خدمة مصغرة",
           "تقليل حجم صور Docker بنسبة 60% مع builds متعددة المراحل؛ انخفاض تكاليف السحب والتخزين",
@@ -378,7 +378,7 @@ const i18n = {
       {
         role: "مسؤول أنظمة",
         company: "مؤسسات مختلفة",
-        period: "يناير 2022 – فبراير 2016",
+        period: "فبراير 2016 – يناير 2022",
         bullets: [
           "إدارة خوادم Linux (RHEL, Ubuntu, Debian) — التصحيحات، تحديثات الأمان، التحسين",
           "أتمتة توفير VM مع Ansible؛ انخفاض وقت إعداد البيئة الجديدة",
@@ -442,7 +442,7 @@ const i18n = {
       {
         role: "Engenheiro DevOps & DevSecOps",
         company: "TUNISIE SOFTWARE FACTORY & BE-SOFTILYS",
-        period: "Jun 2025 – Out 2024",
+        period: "Out 2024 – Jun 2025",
         bullets: [
           "Construí pipelines GitLab CI/CD com escaneamento Trivy, GitLeaks e Semgrep. Imagens vulneráveis bloqueadas antes do staging",
           "Implantei segurança zero-trust nos clusters Kubernetes com Istio mTLS, NetworkPolicies e OPA Gatekeeper",
@@ -469,7 +469,7 @@ const i18n = {
       {
         role: "Engenheiro DevOps",
         company: "DOPIFY SOFTWARE & TECHNOLOGIES",
-        period: "Abr 2024 – Jan 2024",
+        period: "Jan 2024 – Abr 2024",
         bullets: [
           "Projetei pipelines CI/CD para várias equipes com SAST, SCA e escaneamento de segredos em cada build",
           "Automatizei o provisionamento de servidores em dev, staging e produção com Ansible; eliminei desvios manuais",
@@ -490,7 +490,7 @@ const i18n = {
       {
         role: "Engenheiro DevOps",
         company: "GEO-TRACKING GROUP",
-        period: "Out 2023 – Abr 2022",
+        period: "Abr 2022 – Out 2023",
         bullets: [
           "Reconstruí pipelines CI/CD; tempo de implantação de dias para horas em mais de 15 microsserviços",
           "Reduzi o tamanho das imagens Docker em 60% com builds multi-stage; tempos de pull e custos de armazenamento caíram",
@@ -512,7 +512,7 @@ const i18n = {
       {
         role: "Administrador de Sistemas",
         company: "DIVERSAS ORGANIZAÇÕES",
-        period: "Jan 2022 – Fev 2016",
+        period: "Fev 2016 – Jan 2022",
         bullets: [
           "Administrei servidores Linux (RHEL, Ubuntu, Debian) — patches, atualizações de segurança e tuning",
           "Automatizei o provisionamento de VMs com Ansible; tempo de configuração de novos ambientes diminuiu",
