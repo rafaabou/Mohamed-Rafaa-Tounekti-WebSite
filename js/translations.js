@@ -9,7 +9,7 @@ const i18n = {
   en: {
     lang: "EN",
     nameText: "Mohamed Rafaa TOUNEKTI",
-    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
+    badge: "DevOps & DevSecOps Engineer (Mid-Level)",
     themeDark: "Dark", themeLight: "Light", downloadPdf: "PDF",
     profile: "Profile",
     profileText: "DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.",
@@ -143,7 +143,7 @@ const i18n = {
   fr: {
     lang: "FR",
     nameText: "TOUNEKTI Mohamed Rafaa",
-    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
+    badge: "Ingénieur DevOps & DevSecOps (Niveau intermédiaire)",
     themeDark: "Foncé", themeLight: "Clair", downloadPdf: "PDF",
     profile: "Profil",
     profileText: "Ingénieur DevOps et DevSecOps spécialisé dans la construction de pipelines CI/CD fiables, la sécurisation des clusters Kubernetes et l'automatisation de l'infrastructure à grande échelle. Je travaille avec AWS, les systèmes Linux et les environnements conteneurisés, avec une expérience approfondie de GitLab CI/CD, Terraform, Ansible et des stacks de monitoring.",
@@ -277,7 +277,7 @@ const i18n = {
   ar: {
     lang: "العربية",
     nameText: "محمد رافع التونكتي",
-    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
+    badge: "مهندس DevOps و DevSecOps (مستوى متوسط)",
     themeDark: "داكن", themeLight: "فاتح", downloadPdf: "PDF",
     profile: "الملف الشخصي",
     profileText: "مهندس DevOps و DevSecOps متخصص في بناء خطوط CI/CD موثوقة، تأمين مجموعات Kubernetes، وأتمتة البنية التحتية على نطاق واسع. أعمل على AWS، أنظمة Linux، والبيئات الحاوية، مع خبرة عميقة في GitLab CI/CD، Terraform، Ansible، وأكوام المراقبة.",
@@ -411,7 +411,7 @@ const i18n = {
   pt: {
     lang: "PT",
     nameText: "Mohamed Rafaa TOUNEKTI",
-    badge: "DevOps & DevSecOps Engineer (Mid-Level / Pleno)",
+    badge: "Engenheiro DevOps & DevSecOps (Pleno)",
     themeDark: "Escuro", themeLight: "Claro", downloadPdf: "PDF",
     profile: "Perfil",
     profileText: "Engenheiro DevOps e DevSecOps focado na construção de pipelines CI/CD confiáveis, na segurança de clusters Kubernetes e na automação de infraestrutura em escala. Atuo com AWS, sistemas Linux e ambientes conteinerizados, com experiência aprofundada em GitLab CI/CD, Terraform, Ansible e stacks de monitoramento.",
