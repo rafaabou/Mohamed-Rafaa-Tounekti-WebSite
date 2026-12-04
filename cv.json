@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "Networking, Scripting, Data & Virtualization",
+      "name": "Networking · Scripting · DB · Storage",
       "keywords": [
         "Nginx Ingress",
         "Traefik",
@@ -307,15 +307,17 @@
     }
   ],
   "meta": {
+    "language": "en",
     "canonical": "https://devops-devsecops.kdns.fr/cv.json",
     "timezone": "America/Sao_Paulo",
-    "workAuthorization": "Fully authorized to work in Brazil; CPF and CTPS ready for CLT contracts. Document numbers are not published.",
+    "workAuthorization": "Based in São Paulo – Brazil · CPF & CTPS Ready · Work Permit: Yes",
     "websiteRepository": "https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite",
-    "pdf": {
-      "en": "https://devops-devsecops.kdns.fr/assets/cv/cv-en.pdf",
-      "fr": "https://devops-devsecops.kdns.fr/assets/cv/cv-fr.pdf",
-      "ar": "https://devops-devsecops.kdns.fr/assets/cv/cv-ar.pdf",
-      "pt": "https://devops-devsecops.kdns.fr/assets/cv/cv-pt.pdf"
+    "pdf": "https://devops-devsecops.kdns.fr/assets/cv/cv-en.pdf",
+    "variants": {
+      "en": "https://devops-devsecops.kdns.fr/cv-en.json",
+      "fr": "https://devops-devsecops.kdns.fr/cv-fr.json",
+      "ar": "https://devops-devsecops.kdns.fr/cv-ar.json",
+      "pt": "https://devops-devsecops.kdns.fr/cv-pt.json"
     }
   }
 }

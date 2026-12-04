@@ -167,6 +167,12 @@
 
     var vcardLink = document.getElementById('downloadVcard');
     if (vcardLink) vcardLink.setAttribute('aria-label', t.downloadVcard);
+
+    /* JSON Resume link and curl snippet follow the active locale */
+    var apiLink = document.getElementById('cvApiLink');
+    var apiCommand = document.getElementById('cvApiCommand');
+    if (apiLink) apiLink.href = 'cv-' + lang + '.json';
+    if (apiCommand) apiCommand.textContent = 'curl -fsSL https://devops-devsecops.kdns.fr/cv-' + lang + '.json | jq';
   }
 
   function setText(id, val) {

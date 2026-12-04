@@ -1,0 +1,323 @@
+{
+  "basics": {
+    "name": "Mohamed Rafaa Tounekti",
+    "label": "مهندس DevOps و DevSecOps (مستوى متوسط)",
+    "email": "rafaabou@gmail.com",
+    "phone": "+55 11 92901-7154",
+    "url": "https://devops-devsecops.kdns.fr/",
+    "summary": "مهندس DevOps و DevSecOps متخصص في بناء خطوط CI/CD موثوقة، تأمين مجموعات Kubernetes، وأتمتة البنية التحتية على نطاق واسع. أعمل على AWS، أنظمة Linux، والبيئات الحاوية، مع خبرة عميقة في GitLab CI/CD، Terraform، Ansible، وأكوام المراقبة.",
+    "location": {
+      "city": "São Paulo",
+      "region": "São Paulo",
+      "countryCode": "BR"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "rafaabou",
+        "url": "https://github.com/rafaabou"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "mohamed-rafaa-tounekti",
+        "url": "https://linkedin.com/in/mohamed-rafaa-tounekti"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "TUNISIE SOFTWARE FACTORY & BE-SOFTILYS",
+      "position": "مهندس DevOps و DevSecOps",
+      "startDate": "2024-10",
+      "endDate": "2025-06",
+      "highlights": [
+        "بناء خطوط GitLab CI/CD مع فحص Trivy، GitLeaks، و Semgrep. صور الحاويات الضعيفة ممنوعة قبل الانتقال",
+        "نشر أمان Zero-Trust على مجموعات Kubernetes باستخدام Istio mTLS، NetworkPolicies، و OPA Gatekeeper",
+        "ربط HashiCorp Vault بسياقات النشر مع التدوير الآلي للأسرار عبر External Secrets Operator",
+        "إنشاء لوحات Prometheus و Grafana مع توجيه Alertmanager؛ انخفاض ملحوظ في MTTR",
+        "تكوين HPA و PodDisruptionBudgets للتعامل مع ارتفاعات الحركة بدون فقدان الطلبات",
+        "أتمتة توفير شهادات TLS عبر Cert-Manager لجميع موارد Ingress",
+        "إجراء اختبارات تحقق شاملة للبنية التحتية بعد كل دورة توفير",
+        "تطبيق بوابات أمان CI/CD مع عتبات الثغرات؛ فشل خطوط الإنتاج عند تجاوز العتبات",
+        "مركزية تتبع الثغرات في DefectDojo لمتابعة الإصلاحات",
+        "تصحيح مشاكل تنفيذ Kubernetes — CrashLoopBackOff، ImagePullBackOff، أخطاء الجدولة",
+        "كتابة runbooks ووثائق النشر؛ الاحتفاظ بتقارير التحقق",
+        "مناقشات ما قبل البيع مع عملاء محتملين حول خيارات البنية",
+        "تكوين خوادم MCP للمساعدين الذكية للاستعلام عن بيانات Kubernetes و CI/CD والمراقبة",
+        "إدخال المساعدين الذكية في سير العمل اليومي لتحليل السجلات، فرز الحوادث، التشخيص",
+        "استخدام أدوات الذكاء الاصطناعي لتسريع تطوير Terraform و Ansible؛ أخطاء تكوين أقل",
+        "قواعد حماية الفرع مع مراجعات إلزامية وفحوصات آلية لخطوط الإنتاج",
+        "ربط Alertmanager بـ Jira؛ التنبيهات تولد تذاكر خدمة تلقائياً",
+        "أمان سلسلة التوريد: توليد SBOM، توقيع Cosign، تتبع التبعيات",
+        "نشر Falco لأمان وقت التشغيل على أحمال عمل Kubernetes"
+      ],
+      "keywords": [
+        "Kubernetes",
+        "Docker",
+        "Helm",
+        "ArgoCD",
+        "GitLab CI/CD",
+        "Terraform",
+        "AWS",
+        "GitLeaks",
+        "Semgrep",
+        "Trivy",
+        "OPA Gatekeeper",
+        "Kyverno",
+        "DefectDojo",
+        "Prometheus",
+        "Grafana",
+        "Istio",
+        "HashiCorp Vault",
+        "Harbor"
+      ]
+    },
+    {
+      "name": "DOPIFY SOFTWARE & TECHNOLOGIES",
+      "position": "مهندس DevOps",
+      "startDate": "2024-01",
+      "endDate": "2024-04",
+      "highlights": [
+        "تصميم خطوط CI/CD لعدة فرق مع SAST، SCA، وفحص الأسرار في كل بناء",
+        "أتمتة توفير الخوادم في dev، staging، production مع Ansible؛ القضاء على الانحراف اليدوي",
+        "إعداد Flux CD لبنية تحتية تعمل بـ GitOps؛ بيئات تعريفية وقابلة للتدقيق",
+        "نشر Grafana Loki لتجميع السجلات المركزي؛ تحليل أسرع للأسباب الجذرية",
+        "نشر بدون توقف باستراتيجيات blue-green و canary باستخدام Kustomize",
+        "تكوين Nginx Ingress Controller مع إنهاء TLS للتوجيه الخارجي",
+        "توفير runners GitLab ذاتية الاستضافة مع منفذ Docker؛ انخفاض أوقات انتظار CI",
+        "توجيه Alertmanager للحوادث إلى Slack والبريد الإلكتروني؛ إخطار الأشخاص المناسبين في الوقت المناسب",
+        "أتمتة نصوص اختبار للتحقق من حالة البنية التحتية بعد التوفير",
+        "إدارة حوكمة خطوط الإنتاج وتخطيط التحول لإصدارات الإنتاج",
+        "تتبع تدهور الأداء عبر سجلات النظام والتطبيق",
+        "توثيق بنية البنية التحتية، إجراءات النشر، المشكلات المعروفة",
+        "حماية فرع Git مع مراجعات إلزامية وفحوصات الحالة؛ بوابات جودة قبل الدمج"
+      ],
+      "keywords": [
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Flux CD",
+        "Grafana",
+        "Prometheus",
+        "GitLab CI/CD",
+        "HashiCorp Vault",
+        "Trivy",
+        "SonarQube",
+        "Kustomize",
+        "Nginx",
+        "Alertmanager"
+      ]
+    },
+    {
+      "name": "GEO-TRACKING GROUP",
+      "position": "مهندس DevOps",
+      "startDate": "2022-04",
+      "endDate": "2023-10",
+      "highlights": [
+        "إعادة بناء خطوط CI/CD؛ تقليل وقت النشر من أيام إلى ساعات عبر 15+ خدمة مصغرة",
+        "تقليل حجم صور Docker بنسبة 60% مع builds متعددة المراحل؛ انخفاض تكاليف السحب والتخزين",
+        "توفير البنية التحتية AWS مع وحدات Terraform؛ بإصدارات، قابل للتكرار",
+        "دمج SonarQube لفحوصات جودة الكود الآلية وتتبع الديون التقنية",
+        "كتابة قواعد تنبيه Prometheus للكشف الاستباقي؛ انخفاض الأعطال غير المخطط لها بنسبة 40%",
+        "أتمتة تحديثات التبعيات وتصحيحات الأمان عبر GitOps على 200+ تبعية",
+        "إدارة صور Docker و manifests Kubernetes في Nexus كمصدر وحيد للحقيقة",
+        "أتمتة نسخ احتياطي لقواعد البيانات مع استعادة نقطة زمنية لـ PostgreSQL و MySQL",
+        "تعزيز أمان pods مع SecurityContext وتقسيم الشبكة عبر IPTables/UFW",
+        "بناء مكتبات Jenkins مشتركة قابلة لإعادة الاستخدام لتوحيد قوالب خطوط الإنتاج",
+        "إجراء اختبارات التثبيت والترقية؛ توثيق النتائج والإبلاغ عن الانحرافات",
+        "مراقبة سعة التخزين ومقاييس الأداء؛ ضبط التكوينات للتوفر",
+        "الاستجابة للحوادث وكتابة تقارير ما بعد الحادث مع خطوات المعالجة",
+        "دمج LDAP للمصادقة المركزية"
+      ],
+      "keywords": [
+        "Jenkins",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "ArgoCD",
+        "SonarQube",
+        "Nexus",
+        "Prometheus",
+        "Grafana",
+        "Python",
+        "Bash",
+        "AWS",
+        "PostgreSQL",
+        "Cert Manager"
+      ]
+    },
+    {
+      "name": "مؤسسات مختلفة",
+      "position": "مسؤول أنظمة",
+      "startDate": "2016-02",
+      "endDate": "2022-01",
+      "highlights": [
+        "إدارة خوادم Linux (RHEL, Ubuntu, Debian) — التصحيحات، تحديثات الأمان، التحسين",
+        "أتمتة توفير VM مع Ansible؛ انخفاض وقت إعداد البيئة الجديدة",
+        "إدارة أجهزة التوجيه، المحولات، جدران الحماية؛ الحفاظ على سياسات الشبكة",
+        "إعداد مشاركة ملفات NFS للوصول المركزي للتخزين عبر الفرق",
+        "تكوين DNS، DHCP، خدمات الشبكة الداخلية",
+        "تصميم واختبار إجراءات التعافي من الكوارث مع التحقق المنتظم من النسخ الاحتياطية",
+        "إدارة MySQL و PostgreSQL — النسخ الاحتياطي، الاستعادة، تحسين الأداء",
+        "تكوين قواعد جدار الحماية IPTables و UFW لتقسيم الشبكة وتقييد الوصول",
+        "نشر خوادم الويب Apache و Nginx للتطبيقات الداخلية/الخارجية",
+        "دمج Active Directory للمصادقة المركزية عبر Linux/Windows",
+        "إدارة حسابات المستخدمين، مفاتيح SSH، سياسات sudo في بيئات المؤسسات",
+        "تقديم دعم L2/L3 مع تحليل الأسباب الجذرية",
+        "مساعدة المستخدمين النهائيين مع مشاكل الأجهزة، البرامج، الشبكة؛ جلسات تدريبية",
+        "الحفاظ على توثيق عمليات تكنولوجيا المعلومات، تكوينات الشبكة، استكشاف الأخطاء",
+        "تكوين أنظمة تخزين عبر IPv4 مع العنونة والتوجيه المناسبين",
+        "العمل مع الفرق التقنية لتخطيط تحسينات البنية التحتية والأتمتة",
+        "أتمتة سير عمل التنبيه إلى التذكرة مع حل مدار بـ SLA"
+      ],
+      "keywords": [
+        "Linux",
+        "DHCP",
+        "DNS",
+        "Active Directory",
+        "MySQL",
+        "PostgreSQL",
+        "VMware",
+        "KVM",
+        "Ansible",
+        "Bash",
+        "VPN",
+        "Firewalls",
+        "NFS",
+        "Apache",
+        "Nginx"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "I.S.E.T.",
+      "area": "تكنولوجيا المعلومات (شبكات وخدمات الحاسوب)",
+      "studyType": "شهادة البكالوريوس",
+      "startDate": "2011",
+      "endDate": "2014"
+    },
+    {
+      "area": "علوم الحاسوب",
+      "studyType": "شهادة البكالوريا",
+      "startDate": "2010",
+      "endDate": "2011"
+    }
+  ],
+  "skills": [
+    {
+      "name": "السحابة",
+      "keywords": [
+        "AWS (EC2, EKS, ECR, IAM, S3, VPC, Lambda)"
+      ]
+    },
+    {
+      "name": "الحاويات والتنسيق",
+      "keywords": [
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Kustomize",
+        "Istio",
+        "OPA",
+        "Kyverno"
+      ]
+    },
+    {
+      "name": "CI/CD و GitOps",
+      "keywords": [
+        "GitLab CI/CD",
+        "Jenkins",
+        "ArgoCD",
+        "Flux CD",
+        "GitLab Runners"
+      ]
+    },
+    {
+      "name": "البنية التحتية ككود",
+      "keywords": [
+        "Terraform",
+        "Ansible"
+      ]
+    },
+    {
+      "name": "الأمان",
+      "keywords": [
+        "Trivy",
+        "GitLeaks",
+        "Semgrep",
+        "OWASP ZAP",
+        "SonarQube",
+        "Checkov",
+        "KubeLinter",
+        "Falco",
+        "HashiCorp Vault",
+        "AWS Secrets Manager"
+      ]
+    },
+    {
+      "name": "المراقبة والتسجيل",
+      "keywords": [
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Alertmanager"
+      ]
+    },
+    {
+      "name": "الشبكات · البرمجة · قواعد البيانات · التخزين",
+      "keywords": [
+        "Nginx Ingress",
+        "Traefik",
+        "Cert-Manager",
+        "External-DNS",
+        "Bash",
+        "Python",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "NFS",
+        "Harbor",
+        "Nexus",
+        "KVM",
+        "VirtualBox",
+        "Vagrant"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "العربية",
+      "fluency": "لغة أم"
+    },
+    {
+      "language": "الفرنسية",
+      "fluency": "احترافي"
+    },
+    {
+      "language": "الإنجليزية",
+      "fluency": "احترافي"
+    },
+    {
+      "language": "البرتغالية",
+      "fluency": "أساسي / في طور التعلّم (A2)"
+    }
+  ],
+  "meta": {
+    "language": "ar",
+    "canonical": "https://devops-devsecops.kdns.fr/cv-ar.json",
+    "timezone": "America/Sao_Paulo",
+    "workAuthorization": "مقيم في ساو باولو – البرازيل · CPF وCTPS جاهزان · تصريح العمل: نعم",
+    "websiteRepository": "https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite",
+    "pdf": "https://devops-devsecops.kdns.fr/assets/cv/cv-ar.pdf",
+    "variants": {
+      "en": "https://devops-devsecops.kdns.fr/cv-en.json",
+      "fr": "https://devops-devsecops.kdns.fr/cv-fr.json",
+      "ar": "https://devops-devsecops.kdns.fr/cv-ar.json",
+      "pt": "https://devops-devsecops.kdns.fr/cv-pt.json"
+    }
+  }
+}
