@@ -268,7 +268,7 @@ body.rtl .name-title {
 /* ── QR codes ── */
 .qr-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.8rem 1.2rem;
   margin: -0.8rem 0 1.8rem; /* pull the codes closer to the contact pill */
 }
@@ -587,6 +587,17 @@ body.rtl .name-title {
   text-align: center;
 }
 
+.footer-api {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+.footer-api a { color: var(--accent-dim); }
+.footer-api code { user-select: all; }
+
 /* ── Photo lightbox ── */
 .photo-lightbox {
   position: fixed;
@@ -637,6 +648,9 @@ body.rtl .name-title {
     flex-direction: column;
     align-items: start;
     gap: 0.6rem;
+  }
+  .qr-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -727,7 +741,7 @@ body.rtl .name-title {
 
   .qr-strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10pt;
     margin: 0 0 5pt;
     page-break-inside: avoid;
@@ -881,7 +895,8 @@ body.rtl .name-title {
 
   .fade-in { opacity: 1 !important; transform: none !important; }
 
-  /* footer visible in print */
+  /* footer visible in print; developer API helper is screen-only */
+  .footer-api { display: none; }
   .cv-footer {
     margin-top: 5pt;
     border-top: 0.5pt solid #ccc;

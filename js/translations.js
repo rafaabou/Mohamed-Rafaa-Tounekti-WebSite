@@ -11,6 +11,7 @@ const i18n = {
     nameText: "Mohamed Rafaa TOUNEKTI",
     badge: "DevOps & DevSecOps Engineer (Mid-Level)",
     themeDark: "Dark", themeLight: "Light", downloadPdf: "PDF",
+    downloadVcard: "Download contact card",
     profile: "Profile",
     profileText: "DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.",
     technicalSkills: "Technical Skills",
@@ -133,11 +134,12 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "Based in São Paulo – Brazil · CPF Ready · Work Permit: Yes",
+    locationText: "Based in São Paulo – Brazil · CPF & CTPS Ready · Work Permit: Yes",
     footer: "AI-assisted log analysis · incident triage · infrastructure diagnostics · MCP servers",
     qrWhatsapp: "WhatsApp",
     qrPortfolio: "Website",
-    qrLinkedin: "LinkedIn"
+    qrLinkedin: "LinkedIn",
+    qrRepository: "Repository"
   },
 
   fr: {
@@ -145,6 +147,7 @@ const i18n = {
     nameText: "TOUNEKTI Mohamed Rafaa",
     badge: "Ingénieur DevOps & DevSecOps (Niveau intermédiaire)",
     themeDark: "Foncé", themeLight: "Clair", downloadPdf: "PDF",
+    downloadVcard: "Télécharger la carte de contact",
     profile: "Profil",
     profileText: "Ingénieur DevOps et DevSecOps spécialisé dans la construction de pipelines CI/CD fiables, la sécurisation des clusters Kubernetes et l'automatisation de l'infrastructure à grande échelle. Je travaille avec AWS, les systèmes Linux et les environnements conteneurisés, avec une expérience approfondie de GitLab CI/CD, Terraform, Ansible et des stacks de monitoring.",
     technicalSkills: "Compétences Techniques",
@@ -267,11 +270,12 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "Basé à São Paulo – Brésil · CPF prêt · Permis de travail : oui",
+    locationText: "Basé à São Paulo – Brésil · CPF et CTPS prêts · Permis de travail : oui",
     footer: "Analyse de logs assistée par IA · triage d'incidents · diagnostic d'infrastructure · serveurs MCP",
     qrWhatsapp: "WhatsApp",
     qrPortfolio: "Site web",
-    qrLinkedin: "LinkedIn"
+    qrLinkedin: "LinkedIn",
+    qrRepository: "Dépôt"
   },
 
   ar: {
@@ -279,6 +283,7 @@ const i18n = {
     nameText: "محمد رافع التونكتي",
     badge: "مهندس DevOps و DevSecOps (مستوى متوسط)",
     themeDark: "داكن", themeLight: "فاتح", downloadPdf: "PDF",
+    downloadVcard: "تنزيل بطاقة جهة الاتصال",
     profile: "الملف الشخصي",
     profileText: "مهندس DevOps و DevSecOps متخصص في بناء خطوط CI/CD موثوقة، تأمين مجموعات Kubernetes، وأتمتة البنية التحتية على نطاق واسع. أعمل على AWS، أنظمة Linux، والبيئات الحاوية، مع خبرة عميقة في GitLab CI/CD، Terraform، Ansible، وأكوام المراقبة.",
     technicalSkills: "المهارات التقنية",
@@ -401,11 +406,12 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "مقيم في ساو باولو – البرازيل · جاهز برقم CPF · تصريح العمل: نعم",
+    locationText: "مقيم في ساو باولو – البرازيل · CPF وCTPS جاهزان · تصريح العمل: نعم",
     footer: "تحليل السجلات بمساعدة الذكاء الاصطناعي · فرز الحوادث · تشخيص البنية التحتية · خوادم MCP",
     qrWhatsapp: "واتساب",
     qrPortfolio: "الموقع الإلكتروني",
-    qrLinkedin: "لينكدإن"
+    qrLinkedin: "لينكدإن",
+    qrRepository: "المستودع"
   },
 
   pt: {
@@ -413,6 +419,7 @@ const i18n = {
     nameText: "Mohamed Rafaa TOUNEKTI",
     badge: "Engenheiro DevOps & DevSecOps (Pleno)",
     themeDark: "Escuro", themeLight: "Claro", downloadPdf: "PDF",
+    downloadVcard: "Baixar cartão de contato",
     profile: "Perfil",
     profileText: "Engenheiro DevOps e DevSecOps focado na construção de pipelines CI/CD confiáveis, na segurança de clusters Kubernetes e na automação de infraestrutura em escala. Atuo com AWS, sistemas Linux e ambientes conteinerizados, com experiência aprofundada em GitLab CI/CD, Terraform, Ansible e stacks de monitoramento.",
     technicalSkills: "Competências Técnicas",
@@ -535,10 +542,11 @@ const i18n = {
         tech: TECH[3]
       }
     ],
-    locationText: "Baseado em São Paulo – Brasil · CPF Pronto · Permissão de Trabalho: Sim",
+    locationText: "Baseado em São Paulo – Brasil · CPF e CTPS Prontos · Permissão de Trabalho: Sim",
     footer: "Análise de logs assistida por IA · triagem de incidentes · diagnóstico de infraestrutura · servidores MCP",
     qrWhatsapp: "WhatsApp",
     qrPortfolio: "Site",
-    qrLinkedin: "LinkedIn"
+    qrLinkedin: "LinkedIn",
+    qrRepository: "Repositório"
   }
 };

@@ -1,34 +1,40 @@
 # Mohamed Rafaa Tounekti · CV / Portfolio
 
-Multi-language responsive CV site for a DevOps & DevSecOps engineer, built with vanilla HTML/CSS/JS.
+Multi-language responsive CV site for a DevOps & DevSecOps engineer, built with vanilla HTML/CSS/JS. No build step is required.
 
 ## Features
 
-- **3 languages**: English, French, Arabic (with RTL support)
+- **4 languages**: Portuguese (default), English, French, and Arabic with RTL support
 - **Dark/Light theme** toggle with localStorage persistence
-- **PDF download** — prints a 2-page A4 PDF with all content visible
-- Responsive layout (2-column grid, stacks on mobile)
-- Scroll-triggered fade-in animations (IntersectionObserver)
-- Schema.org structured data for search engines
-- Font Awesome icons, profile photo
+- **Pre-generated PDF downloads** in the active language, each a two-page A4 CV
+- **vCard download** for importing contact details
+- **JSON Resume endpoint** at `/cv.json`
+- QR codes for WhatsApp, this website, LinkedIn, and the website repository
+- Responsive layout, reduced mobile overflow, and accessible contact links
+- Schema.org structured data and AI-discovery text at `/llms.txt`
+- Security contact at `/.well-known/security.txt`
 
 ## Structure
 
-```
-index.html              — HTML template
-css/style.css           — styles (screen + print)
-js/translations.js      — i18n object (EN/FR/AR)
-js/script.js            — language switching, theme, PDF, animations
+```text
+index.html                  — HTML template
+css/style.css               — screen and print styles
+js/translations.js          — i18n object (EN/FR/AR/PT)
+js/script.js                — language switching, theme, downloads, animations
+assets/cv/                  — pre-generated CV PDFs
+assets/qr/                  — QR code SVGs
+assets/contact/             — downloadable vCard
+cv.json                     — JSON Resume (English source content)
+llms.txt                    — concise AI-discovery profile
+.well-known/security.txt    — security contact
 ```
 
 ## Usage
 
-Open `index.html` directly in a browser (no build step needed).  
-Use the language buttons (EN/FR/AR) to switch translations.  
-Click the moon/sun icon to toggle theme.  
-Click **PDF** to generate a 2-page A4 print.
+Open `index.html` directly or serve the directory with any static web server.
+Use the language buttons to switch translations. The **PDF** button downloads the matching pre-generated PDF; the **vCard** button downloads the contact card.
 
-> **Note**: The PDF uses `@media print` CSS with a float-based layout and compact sizing (5.5–7pt body) to fit all CV content into 2 pages. Print margins are 0.3in and page break is forced after the second experience entry.
+After changing translated CV content, update every language block, regenerate all four PDFs, and keep `cv.json` consistent with the English content. Increment the CSS/JS cache-query versions in `index.html` after changing those assets.
 
 ## Author
 

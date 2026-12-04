@@ -29,7 +29,7 @@
   }
   </script>
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css?v=16" />
+  <link rel="stylesheet" href="css/style.css?v=17" />
 </head>
 <body>
 <div class="cv-wrapper">
@@ -45,13 +45,14 @@
     <div class="header-controls">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i> <span id="themeLabel">Dark</span></button>
       <a href="assets/cv/cv-pt.pdf" download="Mohamed-Rafaa-Tounekti-CV-pt.pdf" class="btn-icon" id="downloadPdf" aria-label="Download as PDF"><i class="fas fa-download"></i> PDF</a>
+      <a href="assets/contact/Mohamed-Rafaa-Tounekti.vcf" download="Mohamed-Rafaa-Tounekti.vcf" class="btn-icon" id="downloadVcard" aria-label="Baixar cartão de contato"><i class="fas fa-address-card"></i> vCard</a>
     </div>
   </div>
 
   <!-- name & title -->
   <div class="name-title">
     <h1><span id="name-text">Mohamed Rafaa TOUNEKTI</span></h1>
-    <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>DevOps & DevSecOps</span>
+    <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>Engenheiro DevOps & DevSecOps (Pleno)</span>
   </div>
 
   <!-- contact -->
@@ -60,12 +61,12 @@
     <a href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"><i class="fab fa-whatsapp"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
     <a href="tel:+5511929017154" aria-label="Call mobile"><i class="fas fa-mobile-alt"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
     <a href="mailto:rafaabou@gmail.com" aria-label="Send email"><i class="fas fa-envelope"></i> <bdi dir="ltr">rafaabou@gmail.com</bdi></a>
-    <span aria-label="Location and work authorization"><i class="fas fa-map-marker-alt"></i> <span id="location-text">Baseado em São Paulo – Brasil · CPF Pronto · Elegível para Permissão de Trabalho no País</span></span>
+    <span aria-label="Location and work authorization"><i class="fas fa-map-marker-alt"></i> <span id="location-text">Baseado em São Paulo – Brasil · CPF e CTPS Prontos · Permissão de Trabalho: Sim</span></span>
     <a href="https://github.com/rafaabou" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github"></i> <bdi dir="ltr">github.com/rafaabou</bdi></a>
     <a href="https://devops-devsecops.kdns.fr/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website"><i class="fas fa-globe"></i> <bdi dir="ltr">devops-devsecops.kdns.fr</bdi></a>
   </div>
 
-  <!-- QR assets encode https://wa.me/5511929017154, https://devops-devsecops.kdns.fr/ and https://linkedin.com/in/mohamed-rafaa-tounekti — regenerate if any URL changes -->
+  <!-- QR assets encode WhatsApp, portfolio, LinkedIn and the website repository — regenerate if any URL changes -->
   <div class="qr-strip fade-in">
     <a class="qr-item" id="qr-whatsapp-link" href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <img src="assets/qr/whatsapp.svg?v=2" alt="" width="72" height="72" />
@@ -78,6 +79,10 @@
     <a class="qr-item" id="qr-linkedin-link" href="https://linkedin.com/in/mohamed-rafaa-tounekti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <img src="assets/qr/linkedin.svg?v=2" alt="" width="72" height="72" />
       <span id="qr-linkedin-label">LinkedIn</span>
+    </a>
+    <a class="qr-item" id="qr-repository-link" href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer" aria-label="Repositório">
+      <img src="assets/qr/repository.svg?v=1" alt="" width="72" height="72" />
+      <span id="qr-repository-label">Repositório</span>
     </a>
   </div>
 
@@ -254,11 +259,15 @@
 
   <div class="cv-footer">
     <i class="fas fa-robot"></i> <span id="footer-text">AI-assisted log analysis · incident triage · infrastructure diagnostics · MCP servers</span>
+    <div class="footer-api">
+      <a href="cv.json" type="application/json">JSON Resume</a>
+      <code dir="ltr">curl -fsSL https://devops-devsecops.kdns.fr/cv.json | jq</code>
+    </div>
   </div>
 
 </div><!-- end cv-wrapper -->
 
-<script src="js/translations.js?v=16"></script>
-<script src="js/script.js?v=13"></script>
+<script src="js/translations.js?v=17"></script>
+<script src="js/script.js?v=14"></script>
 </body>
 </html>

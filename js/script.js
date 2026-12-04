@@ -154,6 +154,9 @@
     setText('qr-linkedin-label', t.qrLinkedin);
     var linkedinLink = document.getElementById('qr-linkedin-link');
     if (linkedinLink) linkedinLink.setAttribute('aria-label', t.qrLinkedin);
+    setText('qr-repository-label', t.qrRepository);
+    var repositoryLink = document.getElementById('qr-repository-link');
+    if (repositoryLink) repositoryLink.setAttribute('aria-label', t.qrRepository);
 
     /* PDF download follows the active locale */
     var pdfLink = document.getElementById('downloadPdf');
@@ -161,6 +164,9 @@
       pdfLink.href = 'assets/cv/cv-' + lang + '.pdf';
       pdfLink.setAttribute('download', 'Mohamed-Rafaa-Tounekti-CV-' + lang + '.pdf');
     }
+
+    var vcardLink = document.getElementById('downloadVcard');
+    if (vcardLink) vcardLink.setAttribute('aria-label', t.downloadVcard);
   }
 
   function setText(id, val) {
