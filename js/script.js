@@ -168,6 +168,13 @@
     var vcardLink = document.getElementById('downloadVcard');
     if (vcardLink) vcardLink.setAttribute('aria-label', t.downloadVcard);
 
+    /* hero and footer navigation */
+    setText('hero-text', t.heroText);
+    setText('nav-architecture', t.navArchitecture);
+    setText('nav-cli', t.navCli);
+    setText('nav-case-studies', t.navCaseStudies);
+    setText('nav-privacy', t.navPrivacy);
+
     /* JSON Resume link and curl snippet follow the active locale */
     var apiLink = document.getElementById('cvApiLink');
     var apiCommand = document.getElementById('cvApiCommand');

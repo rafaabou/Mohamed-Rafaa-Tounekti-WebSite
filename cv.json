@@ -1,11 +1,11 @@
 {
   "basics": {
     "name": "Mohamed Rafaa Tounekti",
-    "label": "DevOps & DevSecOps Engineer (Mid-Level)",
+    "label": "Engenheiro DevOps & DevSecOps (Pleno)",
     "email": "rafaabou@gmail.com",
     "phone": "+55 11 92901-7154",
     "url": "https://devops-devsecops.kdns.fr/",
-    "summary": "DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.",
+    "summary": "Engenheiro DevOps e DevSecOps focado na construção de pipelines CI/CD confiáveis, na segurança de clusters Kubernetes e na automação de infraestrutura em escala. Atuo com AWS, sistemas Linux e ambientes conteinerizados, com experiência aprofundada em GitLab CI/CD, Terraform, Ansible e stacks de monitoramento.",
     "location": {
       "city": "São Paulo",
       "region": "São Paulo",
@@ -27,29 +27,29 @@
   "work": [
     {
       "name": "TUNISIE SOFTWARE FACTORY & BE-SOFTILYS",
-      "position": "DevOps & DevSecOps Engineer",
+      "position": "Engenheiro DevOps & DevSecOps",
       "startDate": "2024-10",
       "endDate": "2025-06",
       "highlights": [
-        "Built GitLab CI/CD pipelines with Trivy, GitLeaks, and Semgrep scanning. Vulnerable images blocked before staging",
-        "Deployed zero-trust security across Kubernetes clusters with Istio mTLS, NetworkPolicies, and OPA Gatekeeper",
-        "Wired HashiCorp Vault into deployment workflows with automated secret rotation via External Secrets Operator",
-        "Setup Prometheus & Grafana dashboards with Alertmanager routing; MTTR dropped noticeably",
-        "Configured HPA and PodDisruptionBudgets to handle traffic spikes without dropping requests",
-        "Automated TLS certificate provisioning with Cert-Manager for all ingress resources",
-        "Ran end-to-end infrastructure validation tests after each provisioning cycle; caught drift before production",
-        "Enforced CI/CD security gates with vulnerability thresholds; pipelines failed when thresholds breached",
-        "Centralized vulnerability tracking in DefectDojo for remediation progress",
-        "Debugged Kubernetes runtime issues — CrashLoopBackOff, ImagePullBackOff, scheduling failures",
-        "Wrote runbooks and deployment docs; validation reports kept a paper trail",
-        "Pre-sales discussions with prospective clients on architecture options",
-        "Configured MCP servers for AI assistants to query Kubernetes, CI/CD, and monitoring data",
-        "Brought AI assistants into daily workflows for log analysis, incident triage, diagnostics",
-        "Used AI tools to speed Terraform & Ansible development; fewer configuration errors",
-        "Branch protection rules with required reviews and automated pipeline checks",
-        "Connected Alertmanager to Jira; alerts auto-generate service tickets",
-        "Supply chain security: SBOM generation, Cosign image signing, dependency tracking",
-        "Deployed Falco for runtime security on Kubernetes workloads"
+        "Construí pipelines GitLab CI/CD com escaneamento Trivy, GitLeaks e Semgrep. Imagens vulneráveis bloqueadas antes do staging",
+        "Implantei segurança zero-trust nos clusters Kubernetes com Istio mTLS, NetworkPolicies e OPA Gatekeeper",
+        "Integrei o HashiCorp Vault aos fluxos de implantação com rotação automática de segredos via External Secrets Operator",
+        "Configurei dashboards Prometheus & Grafana com roteamento pelo Alertmanager; MTTR caiu significativamente",
+        "Configurei HPA e PodDisruptionBudgets para suportar picos de tráfego sem perder requisições",
+        "Automatizei o provisionamento de certificados TLS com Cert-Manager para todos os recursos de ingress",
+        "Executei testes de validação de infraestrutura de ponta a ponta após cada ciclo de provisionamento; detectei desvios antes da produção",
+        "Apliquei gates de segurança no CI/CD com limites de vulnerabilidade; pipelines falhavam quando os limites eram excedidos",
+        "Centralizei o rastreamento de vulnerabilidades no DefectDojo para acompanhar a remediação",
+        "Depurei problemas de runtime no Kubernetes — CrashLoopBackOff, ImagePullBackOff, falhas de agendamento",
+        "Escrevi runbooks e documentação de implantação; relatórios de validação mantiveram o histórico",
+        "Participei de discussões pré-venda com clientes potenciais sobre opções de arquitetura",
+        "Configurei servidores MCP para assistentes de IA consultarem dados de Kubernetes, CI/CD e monitoramento",
+        "Incorporei assistentes de IA aos fluxos diários para análise de logs, triagem de incidentes e diagnóstico",
+        "Usei ferramentas de IA para acelerar o desenvolvimento em Terraform e Ansible; menos erros de configuração",
+        "Criei regras de proteção de branch com revisões obrigatórias e verificações automatizadas de pipeline",
+        "Conectei o Alertmanager ao Jira; alertas geram tickets de serviço automaticamente",
+        "Segurança da cadeia de suprimentos: geração de SBOM, assinatura de imagens com Cosign e rastreamento de dependências",
+        "Implantei o Falco para segurança em runtime nas cargas de trabalho Kubernetes"
       ],
       "keywords": [
         "Kubernetes",
@@ -74,23 +74,23 @@
     },
     {
       "name": "DOPIFY SOFTWARE & TECHNOLOGIES",
-      "position": "DevOps Engineer",
+      "position": "Engenheiro DevOps",
       "startDate": "2024-01",
       "endDate": "2024-04",
       "highlights": [
-        "Designed CI/CD pipelines for multiple teams with SAST, SCA, and secrets scanning in every build",
-        "Automated server provisioning across dev, staging, production with Ansible; eliminated manual drift",
-        "Set up Flux CD for GitOps-driven infrastructure; declarative, auditable environments",
-        "Deployed Grafana Loki for centralized log aggregation; faster root cause analysis",
-        "Zero-downtime deployments with blue-green and canary strategies using Kustomize overlays",
-        "Configured Nginx Ingress Controller with TLS termination for external routing",
-        "Provisioned self-hosted GitLab runners with Docker executor; CI queue times dropped",
-        "Alertmanager routed incidents to Slack and email; right people paged at the right time",
-        "Automated test scripts to validate infrastructure state after provisioning",
-        "Managed pipeline governance and cutover planning for production releases",
-        "Tracked down performance degradation via system and application logs",
-        "Documented infrastructure architecture, deployment procedures, known issues",
-        "Git branch protection with required reviews and status checks; quality gates before merge"
+        "Projetei pipelines CI/CD para várias equipes com SAST, SCA e escaneamento de segredos em cada build",
+        "Automatizei o provisionamento de servidores em dev, staging e produção com Ansible; eliminei desvios manuais",
+        "Configurei o Flux CD para infraestrutura orientada a GitOps; ambientes declarativos e auditáveis",
+        "Implantei o Grafana Loki para agregação centralizada de logs; análise de causa raiz mais rápida",
+        "Implantações sem downtime com estratégias blue-green e canary usando overlays Kustomize",
+        "Configurei o Nginx Ingress Controller com terminação TLS para roteamento externo",
+        "Provisionei runners GitLab auto-hospedados com executor Docker; filas de CI diminuíram",
+        "O Alertmanager encaminhou incidentes para Slack e e-mail; as pessoas certas acionadas no momento certo",
+        "Automatizei scripts de teste para validar o estado da infraestrutura após o provisionamento",
+        "Gerenciei a governança dos pipelines e o planejamento de cutover para releases de produção",
+        "Rastreei degradação de desempenho por meio de logs de sistema e aplicação",
+        "Documentei a arquitetura de infraestrutura, procedimentos de implantação e problemas conhecidos",
+        "Proteção de branches Git com revisões obrigatórias e status checks; gates de qualidade antes do merge"
       ],
       "keywords": [
         "AWS",
@@ -112,24 +112,24 @@
     },
     {
       "name": "GEO-TRACKING GROUP",
-      "position": "DevOps Engineer",
+      "position": "Engenheiro DevOps",
       "startDate": "2022-04",
       "endDate": "2023-10",
       "highlights": [
-        "Rebuilt CI/CD pipelines; deployment time from days to hours across 15+ microservices",
-        "Cut Docker image sizes by 60% with multi-stage builds; pull times and storage costs dropped",
-        "Provisioned AWS infrastructure with Terraform modules; version-controlled, reproducible",
-        "Integrated SonarQube for automated code quality checks and technical debt tracking",
-        "Wrote Prometheus alerting rules for proactive detection; unplanned outages dropped 40%",
-        "Automated dependency updates and security patching via GitOps across 200+ dependencies",
-        "Managed Docker images and Kubernetes manifests in Nexus as single source of truth",
-        "Automated database backup jobs with point-in-time recovery for PostgreSQL and MySQL",
-        "Hardened pod security with SecurityContext and network segmentation via IPTables/UFW",
-        "Built reusable Jenkins shared libraries to standardize pipeline templates",
-        "Ran installation and upgrade testing; documented results and flagged deviations",
-        "Monitored storage capacity and performance metrics; tuned configs for availability",
-        "Responded to incidents and wrote post-incident reports with remediation steps",
-        "Integrated LDAP for centralized authentication"
+        "Reconstruí pipelines CI/CD; tempo de implantação de dias para horas em mais de 15 microsserviços",
+        "Reduzi o tamanho das imagens Docker em 60% com builds multi-stage; tempos de pull e custos de armazenamento caíram",
+        "Provisionei infraestrutura AWS com módulos Terraform; versionada e reproduzível",
+        "Integrei o SonarQube para verificações automatizadas de qualidade de código e acompanhamento de débito técnico",
+        "Escrevi regras de alerta no Prometheus para detecção proativa; quedas não planejadas caíram 40%",
+        "Automatizei atualizações de dependências e patches de segurança via GitOps em mais de 200 dependências",
+        "Gerenciei imagens Docker e manifests Kubernetes no Nexus como fonte única de verdade",
+        "Automatizei rotinas de backup de banco de dados com recuperação point-in-time para PostgreSQL e MySQL",
+        "Reforcei a segurança dos pods com SecurityContext e segmentação de rede via IPTables/UFW",
+        "Criei bibliotecas compartilhadas do Jenkins reutilizáveis para padronizar templates de pipeline",
+        "Executei testes de instalação e upgrade; documentei resultados e sinalizei desvios",
+        "Monitorei capacidade de armazenamento e métricas de desempenho; ajustei configurações para disponibilidade",
+        "Respondi a incidentes e escrevi relatórios pós-incidente com etapas de remediação",
+        "Integrei o LDAP para autenticação centralizada"
       ],
       "keywords": [
         "Jenkins",
@@ -150,28 +150,28 @@
       ]
     },
     {
-      "name": "VARIOUS ORGANIZATIONS",
-      "position": "System Administrator",
+      "name": "DIVERSAS ORGANIZAÇÕES",
+      "position": "Administrador de Sistemas",
       "startDate": "2016-02",
       "endDate": "2022-01",
       "highlights": [
-        "Managed Linux servers (RHEL, Ubuntu, Debian) — patching, security updates, tuning",
-        "Automated VM provisioning with Ansible; new environment setup time dropped",
-        "Administered routers, switches, firewalls; maintained network policies",
-        "Set up NFS file sharing for centralized storage access across teams",
-        "Configured DNS, DHCP, internal network services",
-        "Designed and tested disaster recovery procedures with regular backup validation",
-        "Managed MySQL and PostgreSQL — backup, recovery, performance optimization",
-        "Configured IPTables and UFW firewall rules to segment network and restrict access",
-        "Deployed Apache and Nginx web servers for internal/external applications",
-        "Integrated Active Directory for centralized authentication across Linux/Windows",
-        "Managed user accounts, SSH keys, sudo policies across enterprise environments",
-        "Provided L2/L3 support with root cause analysis",
-        "Helped end-users with hardware, software, network problems; training sessions",
-        "Maintained documentation of IT processes, network configs, troubleshooting",
-        "Configured storage systems over IPv4 with proper addressing and routing",
-        "Worked with technical teams to plan infrastructure improvements and automation",
-        "Automated alert-to-ticket workflows with SLA-managed resolution"
+        "Administrei servidores Linux (RHEL, Ubuntu, Debian) — patches, atualizações de segurança e tuning",
+        "Automatizei o provisionamento de VMs com Ansible; tempo de configuração de novos ambientes diminuiu",
+        "Administrei roteadores, switches e firewalls; mantive políticas de rede",
+        "Configurei compartilhamento de arquivos NFS para acesso centralizado ao armazenamento entre equipes",
+        "Configurei DNS, DHCP e serviços de rede internos",
+        "Projetei e testei procedimentos de recuperação de desastres com validação regular de backups",
+        "Administrei MySQL e PostgreSQL — backup, recuperação e otimização de desempenho",
+        "Configurei regras de firewall IPTables e UFW para segmentar a rede e restringir acessos",
+        "Implantei servidores web Apache e Nginx para aplicações internas e externas",
+        "Integrei o Active Directory para autenticação centralizada em Linux/Windows",
+        "Gerenciei contas de usuários, chaves SSH e políticas de sudo em ambientes corporativos",
+        "Prestei suporte L2/L3 com análise de causa raiz",
+        "Auxiliei usuários finais com problemas de hardware, software e rede; conduzi treinamentos",
+        "Mantive a documentação de processos de TI, configurações de rede e troubleshooting",
+        "Configurei sistemas de armazenamento sobre IPv4 com endereçamento e roteamento adequados",
+        "Trabalhei com equipes técnicas para planejar melhorias de infraestrutura e automação",
+        "Automatizei fluxos de alerta para ticket com resolução gerenciada por SLA"
       ],
       "keywords": [
         "Linux",
@@ -195,14 +195,14 @@
   "education": [
     {
       "institution": "I.S.E.T.",
-      "area": "Information Technology (Computer Networks and Services)",
-      "studyType": "Bachelor's Degree",
+      "area": "Tecnologia da Informação (Redes e Serviços de Computação)",
+      "studyType": "Bacharelado",
       "startDate": "2011",
       "endDate": "2014"
     },
     {
-      "area": "Computer Science",
-      "studyType": "High School Baccalaureate",
+      "area": "Ciência da Computação",
+      "studyType": "Ensino Médio",
       "startDate": "2010",
       "endDate": "2011"
     }
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "Containers & Orchestration",
+      "name": "Contêineres & Orquestração",
       "keywords": [
         "Docker",
         "Kubernetes",
@@ -237,14 +237,14 @@
       ]
     },
     {
-      "name": "Infrastructure as Code",
+      "name": "Infraestrutura como Código",
       "keywords": [
         "Terraform",
         "Ansible"
       ]
     },
     {
-      "name": "Security",
+      "name": "Segurança",
       "keywords": [
         "Trivy",
         "GitLeaks",
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "name": "Monitoring & Logging",
+      "name": "Monitoramento & Logging",
       "keywords": [
         "Prometheus",
         "Grafana",
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "Networking · Scripting · DB · Storage",
+      "name": "Redes · Scripts · Banco de Dados · Armazenamento",
       "keywords": [
         "Nginx Ingress",
         "Traefik",
@@ -290,29 +290,29 @@
   ],
   "languages": [
     {
-      "language": "Arabic",
-      "fluency": "Native"
+      "language": "Árabe",
+      "fluency": "Nativo"
     },
     {
-      "language": "French",
-      "fluency": "Professional"
+      "language": "Francês",
+      "fluency": "Profissional"
     },
     {
-      "language": "English",
-      "fluency": "Professional"
+      "language": "Inglês",
+      "fluency": "Profissional"
     },
     {
-      "language": "Portuguese",
-      "fluency": "Basic / Learning (A2)"
+      "language": "Português",
+      "fluency": "Básico / Em aprendizado (A2)"
     }
   ],
   "meta": {
-    "language": "en",
+    "language": "pt",
     "canonical": "https://devops-devsecops.kdns.fr/cv.json",
     "timezone": "America/Sao_Paulo",
-    "workAuthorization": "Based in São Paulo – Brazil · CPF & CTPS Ready · Work Permit: Yes",
+    "workAuthorization": "Baseado em São Paulo – Brasil · CPF e CTPS Prontos · Permissão de Trabalho: Sim",
     "websiteRepository": "https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite",
-    "pdf": "https://devops-devsecops.kdns.fr/assets/cv/cv-en.pdf",
+    "pdf": "https://devops-devsecops.kdns.fr/assets/cv/cv-pt.pdf",
     "variants": {
       "en": "https://devops-devsecops.kdns.fr/cv-en.json",
       "fr": "https://devops-devsecops.kdns.fr/cv-fr.json",

@@ -230,6 +230,16 @@ body.rtl .name-title {
   border: 1px solid var(--highlight-border);
 }
 
+.hero-value {
+  margin: 0.6rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 70ch;
+}
+
+.footer-api a { color: var(--accent-dim); }
+
 /* ── Contact row ── */
 .contact-row {
   display: flex;
@@ -895,8 +905,9 @@ body.rtl .name-title {
 
   .fade-in { opacity: 1 !important; transform: none !important; }
 
-  /* footer visible in print; developer API helper is screen-only */
+  /* footer visible in print; developer API helper and screen-only hero are hidden */
   .footer-api { display: none; }
+  .hero-value { display: none; }
   .cv-footer {
     margin-top: 5pt;
     border-top: 0.5pt solid #ccc;
