@@ -175,11 +175,9 @@
     setText('nav-case-studies', t.navCaseStudies);
     setText('nav-privacy', t.navPrivacy);
 
-    /* JSON Resume link and curl snippet follow the active locale */
+    /* JSON Resume link follows the active locale */
     var apiLink = document.getElementById('cvApiLink');
-    var apiCommand = document.getElementById('cvApiCommand');
     if (apiLink) apiLink.href = 'cv-' + lang + '.json';
-    if (apiCommand) apiCommand.textContent = 'curl -fsSL https://devops-devsecops.kdns.fr/cv-' + lang + '.json | jq';
   }
 
   function setText(id, val) {
