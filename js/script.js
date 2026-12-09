@@ -193,7 +193,7 @@
     /* PDF download follows the active locale */
     var pdfLink = document.getElementById('downloadPdf');
     if (pdfLink) {
-      pdfLink.href = 'assets/cv/cv-' + lang + '.pdf';
+      pdfLink.href = '/assets/cv/cv-' + lang + '.pdf';
       pdfLink.setAttribute('download', 'Mohamed-Rafaa-Tounekti-CV-' + lang + '.pdf');
     }
 
@@ -222,7 +222,7 @@
 
     /* JSON Resume link follows the active locale */
     var apiLink = document.getElementById('cvApiLink');
-    if (apiLink) apiLink.href = 'cv-' + lang + '.json';
+    if (apiLink) apiLink.href = '/cv-' + lang + '.json';
   }
 
   function setText(id, val) {

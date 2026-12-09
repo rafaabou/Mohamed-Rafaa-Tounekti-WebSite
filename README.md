@@ -47,7 +47,7 @@ _headers                    — security headers for supported static hosts
 | Area | Tool / file | Owner role | Change rule |
 |---|---|---|---|
 | Page structure | `index.html` | Frontend maintainer | Keep element IDs stable; update cache query versions when linked assets change. |
-| Language home pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from `index.html` after template changes; each copy needs its own `<base>`, canonical, and OG image. |
+| Language home pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from `index.html` after template changes; each copy needs absolute asset paths, its own canonical, and OG image. Do not add `<base>` — the CSP (`base-uri 'none'`) blocks it. |
 | Translations | `js/translations.js` | Content maintainer | Update all four language blocks together. |
 | Runtime behavior | `js/script.js` | Frontend maintainer | Keep storage access guarded and avoid new global dependencies. |
 | Print output | `css/style.css` | Frontend maintainer | Preserve the two-page A4 print layout. |
