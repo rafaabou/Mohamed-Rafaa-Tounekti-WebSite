@@ -4,6 +4,17 @@ Mid-Level (Pleno) DevOps & DevSecOps Engineer based in São Paulo, Brazil (UTC�
 
 Languages: Arabic native, French professional, English professional, Portuguese basic/learning (A2).
 
+## Facts
+
+- Name: Mohamed Rafaa Tounekti
+- Role: Mid-Level (Pleno) DevOps & DevSecOps Engineer
+- Location: São Paulo, Brazil (UTC-3)
+- Work authorization: Fully authorized to work in Brazil; CPF and CTPS ready for CLT contracts. Document numbers are not published.
+- Availability: Remote roles in Brazil and internationally; hybrid roles in São Paulo.
+- Languages: Portuguese (basic, A2, learning), English (professional), French (professional), Arabic (native)
+- Contact: rafaabou@gmail.com · +55 11 92901-7154 · https://wa.me/5511929017154
+- Results: Docker image size reduced by 60%; CI/CD pipelines for 15+ microservices; unplanned outages reduced by 40% after alert-rule work.
+
 - [Site](https://devops-devsecops.kdns.fr/): DevOps & DevSecOps portfolio and CV (defaults to Portuguese)
 - Localized home pages: [Português](https://devops-devsecops.kdns.fr/pt/), [English](https://devops-devsecops.kdns.fr/en/), [Français](https://devops-devsecops.kdns.fr/fr/), [العربية](https://devops-devsecops.kdns.fr/ar/)
 - [Architecture](https://devops-devsecops.kdns.fr/architecture/): how this static portfolio is deployed and secured

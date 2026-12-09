@@ -207,6 +207,10 @@
     setText('nav-case-studies', t.navCaseStudies);
     setText('nav-privacy', t.navPrivacy);
     setText('availability-text', t.availabilityText);
+    setText('nav-article', t.navArticle);
+    setText('proof-docker-label', t.proofDockerLabel);
+    setText('proof-services-label', t.proofServicesLabel);
+    setText('proof-outages-label', t.proofOutagesLabel);
 
     /* recruiter FAQ */
     setText('faq-title', t.faqTitle);

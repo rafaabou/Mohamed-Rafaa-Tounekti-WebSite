@@ -22,6 +22,7 @@ index.html                  — main page (defaults to Portuguese)
 pt/, en/, fr/, ar/          — generated language home pages
 architecture/               — deployment and security overview
 case-studies/               — Problem → Intervention → Result highlights
+artigos/                    — long-form articles (Portuguese first)
 privacy/                    — privacy notice
 cli/                        — interactive client-side terminal
 css/style.css               — site and print styles
@@ -36,7 +37,7 @@ assets/og/                  — social preview images (1200×630, one per langua
 cv.json                     — default JSON Resume in Portuguese
 cv-{en,fr,ar,pt}.json       — localized JSON Resume variants
 llms.txt                    — concise machine-readable profile
-robots.txt                  — crawler rules and sitemap reference
+robots.txt                  — crawler rules (including AI crawlers) and sitemap reference
 sitemap.xml                 — HTML page sitemap
 _headers                    — security headers for supported static hosts
 .well-known/security.txt    — security contact
@@ -52,7 +53,7 @@ _headers                    — security headers for supported static hosts
 | Runtime behavior | `js/script.js` | Frontend maintainer | Keep storage access guarded and avoid new global dependencies. |
 | Print output | `css/style.css` | Frontend maintainer | Preserve the two-page A4 print layout. |
 | Terminal page | `js/terminal.js` | Frontend maintainer | Keep commands client-side and output text-only. |
-| Standalone pages | `architecture/`, `case-studies/`, `privacy/`, `cli/` | Content maintainer | Keep navigation paths correct and content evidence-based. |
+| Standalone pages | `architecture/`, `case-studies/`, `privacy/`, `cli/`, `artigos/` | Content maintainer | Keep navigation paths correct and content evidence-based. New articles need BlogPosting JSON-LD, sitemap entry, and a link from the related page. |
 | Downloadable assets | `assets/cv/`, `assets/contact/`, `assets/qr/` | Asset maintainer | Regenerate dependent assets after content changes. |
 | Machine-readable data | `cv.json`, `cv-{en,fr,ar,pt}.json`, `llms.txt` | Data maintainer | Keep JSON in sync with the corresponding language content. |
 | Deployment | Cloudflare | Release manager | Deploy from `main`; do not publish credentials or document numbers. |

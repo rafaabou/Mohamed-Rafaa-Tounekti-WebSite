@@ -36,11 +36,60 @@
     "sameAs": [
       "https://linkedin.com/in/mohamed-rafaa-tounekti",
       "https://github.com/rafaabou"
-    ]
+    ],
+    "telephone": "+55 11 92901-7154",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "São Paulo",
+      "addressRegion": "São Paulo",
+      "addressCountry": "BR"
+    },
+    "knowsAbout": ["CI/CD", "GitLab CI/CD", "Kubernetes", "Docker", "AWS", "Terraform", "Ansible", "GitOps", "ArgoCD", "DevSecOps", "Trivy", "HashiCorp Vault", "Prometheus", "Grafana", "Istio"],
+    "knowsLanguage": ["pt-BR", "en", "fr", "ar"]
   }
   </script>
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css?v=19" />
+<script type="application/ld+json" data-faq-schema>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Posso te contratar no Brasil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Tenho autorização completa para trabalhar no Brasil — CPF e CTPS prontos para contratos CLT. Os números dos documentos nunca são publicados neste site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Você trabalha remotamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Baseado em São Paulo (UTC−3), disponível para vagas remotas no Brasil e internacionalmente, e para vagas híbridas em São Paulo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é o seu nível?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Engenheiro DevOps & DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Em quais idiomas você trabalha?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Português (básico, A2 — em aprendizado), inglês e francês (profissional) e árabe (nativo). Este site está disponível nos quatro idiomas."
+      }
+    }
+  ]
+}
+</script>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css?v=20" />
 </head>
 <body>
 <div class="cv-wrapper">
@@ -66,6 +115,11 @@
     <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>Engenheiro DevOps & DevSecOps (Pleno)</span>
     <p class="hero-value" id="hero-text">Engenheiro DevOps & DevSecOps (Pleno) em São Paulo. Ajudo equipes a entregar mais rápido e com mais segurança por meio de infraestrutura em nuvem automatizada e pipelines de CI/CD seguros.</p>
     <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Aberto a vagas DevOps / DevSecOps (Pleno)</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
+    <div class="proof-strip" aria-label="Resultados mensuráveis">
+      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">tamanho das imagens Docker</span></span>
+      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">microsserviços em CI/CD</span></span>
+      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">quedas não planejadas (regras de alerta)</span></span>
+    </div>
   </div>
 
   <!-- contact -->
@@ -129,7 +183,10 @@
       <!-- profile -->
       <div class="profile-card fade-in">
         <div class="profile-photo">
-          <img src="Mohamed_Rafaa_Tounekti.jpg" alt="Mohamed Rafaa Tounekti" />
+          <picture>
+            <source srcset="assets/photo.webp" type="image/webp" />
+            <img src="Mohamed_Rafaa_Tounekti.jpg" alt="Mohamed Rafaa Tounekti" />
+          </picture>
         </div>
         <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">Profile</span></h3>
         <p id="profile-text">
@@ -298,13 +355,14 @@
       <a id="nav-cli" href="cli/">Terminal</a>
       <a id="nav-case-studies" href="case-studies/">Estudos de caso</a>
       <a id="nav-privacy" href="privacy/">Privacidade</a>
+      <a id="nav-article" href="artigos/ci-cd-seguro-gitlab-trivy/">Artigo</a>
       <a id="cvApiLink" href="cv-pt.json" type="application/json">JSON Resume</a>
     </div>
   </div>
 
 </div><!-- end cv-wrapper -->
 
-<script src="js/translations.js?v=19"></script>
-<script src="js/script.js?v=19"></script>
+<script src="js/translations.js?v=20"></script>
+<script src="js/script.js?v=20"></script>
 </body>
 </html>

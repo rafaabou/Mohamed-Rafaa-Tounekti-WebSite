@@ -271,6 +271,17 @@ body.rtl .name-title {
 }
 .avail-clock { color: var(--text-muted); font-weight: 400; }
 
+/* ── Proof strip (screen only) ── */
+.proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.proof-item strong { color: var(--accent); font-size: 1.05rem; }
+
 /* ── Recruiter FAQ (screen only) ── */
 .faq-card { margin-bottom: 1.6rem; }
 .faq-card details { border-top: 1px solid var(--border-color); padding: 0.55rem 0; }
@@ -948,6 +959,7 @@ body.rtl .name-title {
   .footer-api { display: none; }
   .hero-value { display: none; }
   .availability { display: none; }
+  .proof-strip { display: none; }
   .faq-card { display: none; }
   .cv-footer {
     margin-top: 5pt;
