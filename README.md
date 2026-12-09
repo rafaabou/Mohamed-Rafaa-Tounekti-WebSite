@@ -12,8 +12,10 @@ Read the repository in this order:
 4. `css/style.css` — screen and print styles.
 5. `architecture/` — deployment and security model.
 6. `case-studies/` — experience highlights in Problem → Intervention → Result form.
-7. `privacy/` — data storage and analytics notice.
-8. `cli/` — client-side interactive terminal.
+7. `artigos/` — long-form articles, starting with the Portuguese CI/CD security guide.
+8. `privacy/` — data storage and analytics notice.
+9. `cli/` and `js/terminal.js` — client-side interactive terminal with localized output.
+10. `pt/`, `en/`, `fr/`, `ar/` — generated copies of every page above; compare a copy against its source template to see the language-prefix rules.
 
 ## Repository map
 
@@ -34,6 +36,8 @@ assets/cv/                  — pre-generated PDFs
 assets/qr/                  — QR code SVGs
 assets/contact/             — downloadable vCard
 assets/og/                  — social preview images (1200×630, one per language)
+assets/photo.webp           — profile photo in WebP (JPG fallback at the repository root)
+exports/                    — CV exports in TeX and DOCX, one file per language
 cv.json                     — default JSON Resume in Portuguese
 cv-{en,fr,ar,pt}.json       — localized JSON Resume variants
 llms.txt                    — concise machine-readable profile
@@ -48,12 +52,12 @@ _headers                    — security headers for supported static hosts
 | Area | Tool / file | Owner role | Change rule |
 |---|---|---|---|
 | Page structure | `index.html` | Frontend maintainer | Keep element IDs stable; update cache query versions when linked assets change. |
-| Language pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from the source templates after changes; each copy needs absolute asset paths, its own canonical, and localized navigation, title, language, and direction. Home copies also need their OG image. Do not add `<base>` — the CSP (`base-uri 'none'`) blocks it. |
+| Language pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from the source templates after changes; each copy needs absolute asset paths, its own canonical, and fully localized body text, navigation, title, language, and direction. Home copies also need their OG image. Do not add `<base>` — the CSP (`base-uri 'none'`) blocks it. |
 | Translations | `js/translations.js` | Content maintainer | Update all four language blocks together. |
 | Runtime behavior | `js/script.js` | Frontend maintainer | Keep storage access guarded and avoid new global dependencies. |
 | Print output | `css/style.css` | Frontend maintainer | Preserve the two-page A4 print layout. |
-| Terminal page | `js/terminal.js` | Frontend maintainer | Keep commands client-side and output text-only. |
-| Standalone pages | `architecture/`, `case-studies/`, `privacy/`, `cli/`, `artigos/` | Content maintainer | Keep navigation paths correct and content evidence-based. New articles need BlogPosting JSON-LD, sitemap entry, and a link from the related page. |
+| Terminal page | `js/terminal.js` | Frontend maintainer | Keep commands client-side and output text-only; output language follows the URL language prefix. |
+| Standalone pages | `architecture/`, `case-studies/`, `privacy/`, `cli/`, `artigos/` | Content maintainer | Keep navigation paths correct, bodies fully translated in every language copy, and content evidence-based. New articles need BlogPosting JSON-LD, a sitemap entry, and a link from the related page. |
 | Downloadable assets | `assets/cv/`, `assets/contact/`, `assets/qr/` | Asset maintainer | Regenerate dependent assets after content changes. |
 | Machine-readable data | `cv.json`, `cv-{en,fr,ar,pt}.json`, `llms.txt` | Data maintainer | Keep JSON in sync with the corresponding language content. |
 | Deployment | Cloudflare | Release manager | Deploy from `main`; do not publish credentials or document numbers. |
@@ -62,13 +66,14 @@ _headers                    — security headers for supported static hosts
 ## Contribution guidance
 
 1. Create a feature branch.
-2. Update all four language blocks when changing user-facing CV text.
+2. Update all four language blocks when changing user-facing CV text, and translate the full body of any standalone page that changes — in the source template and in every `pt/`, `en/`, `fr/`, `ar/` copy.
 3. Regenerate all four PDFs when print-visible content changes.
 4. Keep `cv.json` in Portuguese and each `cv-<lang>.json` in its own language.
 5. Increment CSS/JS cache-query versions in `index.html` when those files change.
 6. Verify every page in a real browser after the update — root, each language prefix (`/pt/`, `/en/`, `/fr/`, `/ar/`) with every subpage under it, RTL layout, mobile overflow, print output, and browser errors. Fix any broken page before finishing.
 7. Do not commit secrets, API tokens, CPF/CTPS numbers, or private document data.
 8. Keep a changeset focused; separate content updates from structural changes.
+9. Base claims only on verifiable work already shown in the repository or CV; do not add invented clients, metrics, certifications, or employers.
 
 ## Releases
 
