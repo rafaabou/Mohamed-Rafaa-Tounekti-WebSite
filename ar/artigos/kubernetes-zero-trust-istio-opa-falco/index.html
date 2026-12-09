@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/ar/artigos/kubernetes-zero-trust-istio-opa-falco/" />
+  <title>Zero-Trust في Kubernetes مع Istio, OPA و Falco · محمد رافع التونكتي</title>
+  <meta name="description" content="دليل عملي لتأمين Zero-Trust في Kubernetes: mTLS في شبكة الخدمة، NetworkPolicies لكل namespace، التحقق بالقبول مع OPA Gatekeeper، اكتشاف في وقت التشغيل مع Falco، و الشهادات التلقائية مع Cert-Manager." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=21" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Zero-Trust في Kubernetes مع Istio, OPA و Falco",
+    "inLanguage": "ar",
+    "author": { "@type": "Person", "name": "Mohamed Rafaa Tounekti", "jobTitle": "DevOps & DevSecOps Engineer (Mid-Level)", "url": "https://devops-devsecops.kdns.fr/" },
+    "mainEntityOfPage": "https://devops-devsecops.kdns.fr/artigos/kubernetes-zero-trust-istio-opa-falco/"
+  }
+  </script>
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>محمد رافع التونكتي</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/architecture/">البنية</a>
+      <a href="/ar/cli/">الطرفية</a>
+      <a href="/ar/case-studies/">دراسات حالة</a>
+      <a href="/ar/privacy/">الخصوصية</a>
+      <a href="/ar/artigos/ci-cd-seguro-gitlab-trivy/">مقال</a>
+      <a href="/ar/projects/">المشاريع</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>Zero-Trust في Kubernetes مع Istio, OPA و Falco</h2>
+      <p>Zero-Trust في Kubernetes ليس منتجًا: إنه يجمع الهوية والتشفير والسياسة في كل طبقة. يوضح هذا الدليل القطع العملية — mTLS في شبكة الخدمة، NetworkPolicies لكل namespace، التحقق بالقبول مع OPA Gatekeeper، اكتشاف في وقت التشغيل مع Falco، و الشهادات التلقائية مع Cert-Manager.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>1. الهوية و mTLS مع Istio</h2>
+      <p>مع Istio، يحصل كل workload على هوية قابلة للتحقق (SPIFFE) و الاتصال بين الخدمات مشفر عبر mTLS. فعّل policy STRICT <code>PeerAuthentication</code> لتتطلب mTLS في namespace، واختبر اتصال الخدمات قبل فرضها في الإنتاج.</p>
+      <div class="terminal">
+<pre>apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: producao
+spec:
+  mtls:
+    mode: STRICT</pre>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <h2>2. NetworkPolicies لكل namespace</h2>
+      <p>mTLS يحمي القناة؛ NetworkPolicies تحدد من يمكنه التحدث مع من. ابدأ بسياسة default-deny في namespace واترك فقط التدفقات المطلوبة، باستخدام labels مستقرة. راجع القواعد لكل خدمة جديدة؛ فإذا نسي أحد policy ما، تصبح مسارًا مفتوحًا.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>3. التحكم بالقبول مع OPA Gatekeeper</h2>
+      <p>استخدم Gatekeeper لتحويل أفضل الممارسات إلى قواعد قبول: صور فقط من registries مسموحة، لا <code>privileged</code>، حدود موارد إلزامية. ابدأ بوضع audit لقياس التأثير، ثم انتقل إلى blocking.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>4. اكتشاف في وقت التشغيل مع Falco</h2>
+      <p>سياسة القبول لا تستطيع رؤية behavior في وقت التشغيل. Falco يراقب system calls وأحداث Kubernetes في الوقت الفعلي — shells غير متوقعة في containers، قراءات secrets خارج النمط، processes جديدة. وجّه التنبيهات إلى Alertmanager حتى تتحول إلى tickets تلقائيًا.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>5. الشهادات TLS التلقائية</h2>
+      <p>مع Cert-Manager، تُدار و تُجدَّد شهادات ingress تلقائيًا. لا مزيد من انتهاء صلاحية الشهادات يوم الجمعة: التجديد مستمر وقابل للتدقيق داخل cluster نفسه.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>ترتيب التطبيق</h2>
+      <ul class="page-list">
+        <li>مخزون الخدمات والتدفقات الحقيقية (سجلات mesh تساعد هنا).</li>
+        <li>mTLS في permissive mode أولًا، ثم STRICT لكل namespace.</li>
+        <li>NetworkPolicies default-deny و أقل تدفقات مسموح بها تم اختبارها.</li>
+        <li>Gatekeeper في audit mode أولًا، ثم enforce mode.</li>
+        <li>Falco مع التنبيهات الموجهة إلى triage.</li>
+        <li>HPA و PodDisruptionBudgets للعملية أثناء spikes.</li>
+      </ul>
+      <p class="footer-note">دليل عملي مبني على خبرة حقيقية في Kubernetes. عدّل policies حسب بيئتك و validate in staging before production.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>قراءة ذات صلة</h2>
+      <ul class="page-list">
+        <li><a href="/ar/case-studies/">دراسات حالة</a> — Zero-Trust في Kubernetes بصيغة المشكلة → التدخل → النتيجة.</li>
+        <li><a href="/ar/artigos/ci-cd-seguro-gitlab-trivy/">CI/CD آمن مع GitLab وTrivy وGitLeaks</a> — الطرف الآخر: ما الذي سيصل إلى cluster.</li>
+        <li><a href="/ar/">الرئيسية</a> — سيرة كاملة بالبرتغالية والإنجليزية والفرنسية والعربية، مع PDF وJSON.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">دليل عملي مبني على خبرة حقيقية في Kubernetes و DevSecOps — <a href="/ar/">العودة إلى الرئيسية</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

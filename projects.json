@@ -1,0 +1,153 @@
+{
+  "user": "rafaabou",
+  "profileUrl": "https://github.com/rafaabou",
+  "repos": [
+    {
+      "name": "Mohamed-Rafaa-Tounekti-WebSite",
+      "description": "",
+      "url": "https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-09T11:07:05Z",
+      "topics": []
+    },
+    {
+      "name": "talk-to-me-portugues",
+      "description": "",
+      "url": "https://github.com/rafaabou/talk-to-me-portugues",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-08T11:22:51Z",
+      "topics": []
+    },
+    {
+      "name": "talk-to-me-spanish",
+      "description": "",
+      "url": "https://github.com/rafaabou/talk-to-me-spanish",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-08T11:18:47Z",
+      "topics": []
+    },
+    {
+      "name": "docker-file-generator",
+      "description": "Production Dockerfile generator for 15 languages and targets, with a portable Agent Skill.",
+      "url": "https://github.com/rafaabou/docker-file-generator",
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T06:56:41Z",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "bash",
+        "code-generation",
+        "containers",
+        "devops",
+        "devsecops",
+        "docker",
+        "dockerfile",
+        "python"
+      ]
+    },
+    {
+      "name": "opencode-stack-guide",
+      "description": "Field guide for running OpenCode, oh-my-opencode-slim, OpenSpec, Ponytail, OpenWolf and Herdr as one AI coding workflow.",
+      "url": "https://github.com/rafaabou/opencode-stack-guide",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-27T21:06:02Z",
+      "topics": [
+        "ai-agents",
+        "ai-coding",
+        "automation",
+        "coding-agents",
+        "developer-tools",
+        "devops",
+        "devsecops",
+        "opencode"
+      ]
+    },
+    {
+      "name": "contoso-pet-store-devops",
+      "description": "",
+      "url": "https://github.com/rafaabou/contoso-pet-store-devops",
+      "language": "Go Template",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-20T12:20:49Z",
+      "topics": []
+    },
+    {
+      "name": "sonarqube-auth-forgejo",
+      "description": "",
+      "url": "https://github.com/rafaabou/sonarqube-auth-forgejo",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-20T11:49:11Z",
+      "topics": []
+    },
+    {
+      "name": "self-host-sso",
+      "description": "Self host sso  using Cloudflare tunnel + Traefik + Authelia + Vault + LLDAP + Radicale + Mail",
+      "url": "https://github.com/rafaabou/self-host-sso",
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-08-15T18:45:28Z",
+      "topics": []
+    },
+    {
+      "name": "job-match-finder",
+      "description": "",
+      "url": "https://github.com/rafaabou/job-match-finder",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-07-20T21:13:28Z",
+      "topics": []
+    },
+    {
+      "name": "linkedin-withdraw",
+      "description": "firefox userscript to auto-withdraw LinkedIn sent invitations",
+      "url": "https://github.com/rafaabou/linkedin-withdraw",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-07-09T17:48:01Z",
+      "topics": [
+        "automation",
+        "firefox",
+        "linkedin",
+        "linkedin-withdraw",
+        "userscript",
+        "violentmonkey"
+      ]
+    },
+    {
+      "name": "loveatfirstsight",
+      "description": "",
+      "url": "https://github.com/rafaabou/loveatfirstsight",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-06-21T17:41:17Z",
+      "topics": []
+    },
+    {
+      "name": "vagrant-libvirt",
+      "description": " configure vagrant-libvirt on Debian (kaisen linux)",
+      "url": "https://github.com/rafaabou/vagrant-libvirt",
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2025-02-16T06:45:11Z",
+      "topics": []
+    }
+  ]
+}

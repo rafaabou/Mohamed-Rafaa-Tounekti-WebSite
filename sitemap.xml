@@ -90,4 +90,49 @@
   <url>
     <loc>https://devops-devsecops.kdns.fr/ar/artigos/ci-cd-seguro-gitlab-trivy/</loc>
   </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/projects/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/pt/projects/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/pt/artigos/kubernetes-zero-trust-istio-opa-falco/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/pt/artigos/terraform-lgpd-checklist/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/en/projects/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/en/artigos/kubernetes-zero-trust-istio-opa-falco/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/en/artigos/terraform-lgpd-checklist/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/fr/projects/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/fr/artigos/kubernetes-zero-trust-istio-opa-falco/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/fr/artigos/terraform-lgpd-checklist/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/ar/projects/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/ar/artigos/kubernetes-zero-trust-istio-opa-falco/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/ar/artigos/terraform-lgpd-checklist/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/artigos/kubernetes-zero-trust-istio-opa-falco/</loc>
+  </url>
+  <url>
+    <loc>https://devops-devsecops.kdns.fr/artigos/terraform-lgpd-checklist/</loc>
+  </url>
 </urlset>

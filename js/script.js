@@ -135,6 +135,8 @@
       t.exp.forEach(function (exp, idx) {
         var block = document.createElement('div');
         block.className = 'exp-block fade-in';
+        var expRoles = [['devops', 'appsec', 'cloud'], ['devops', 'appsec', 'cloud'], ['devops', 'cloud'], ['cloud']];
+        block.dataset.role = (expRoles[idx] || []).join(' ');
 
         var header = document.createElement('div');
         header.className = 'exp-header';
@@ -168,6 +170,7 @@
 
       /* re-observe new fade-in elements */
       observeFadeIn();
+      applyRoleFilter(currentRole);
     }
 
     /* location & work authorization */
@@ -208,13 +211,21 @@
     setText('nav-privacy', t.navPrivacy);
     setText('availability-text', t.availabilityText);
     setText('nav-article', t.navArticle);
+    setText('nav-projects', t.navProjects);
+    setText('skip-link', t.skipText);
+    setText('role-filter-label', t.roleFilterLabel);
+    setText('role-all', t.roleAll);
+    setText('role-devops', t.roleDevops);
+    setText('role-appsec', t.roleAppsec);
+    setText('role-cloud', t.roleCloud);
     /* footer page links stay inside the active language prefix */
     var navPaths = {
       'nav-architecture': 'architecture/',
       'nav-cli': 'cli/',
       'nav-case-studies': 'case-studies/',
       'nav-privacy': 'privacy/',
-      'nav-article': 'artigos/ci-cd-seguro-gitlab-trivy/'
+      'nav-article': 'artigos/ci-cd-seguro-gitlab-trivy/',
+      'nav-projects': 'projects/'
     };
     Object.keys(navPaths).forEach(function (id) {
       var el = document.getElementById(id);
@@ -280,6 +291,24 @@
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       applyLang(this.dataset.lang, true);
+    });
+  });
+
+  /* ── Role highlight filter ── */
+  var currentRole = 'all';
+  function applyRoleFilter(role) {
+    currentRole = role;
+    document.querySelectorAll('.role-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.role === role);
+    });
+    document.querySelectorAll('[data-role]').forEach(function (el) {
+      var roles = (el.dataset.role || '').split(' ');
+      el.classList.toggle('is-dim', role !== 'all' && roles.indexOf(role) === -1);
+    });
+  }
+  document.querySelectorAll('.role-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyRoleFilter(this.dataset.role);
     });
   });
 

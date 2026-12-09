@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/ar/artigos/terraform-lgpd-checklist/" />
+  <title>قائمة تحقق LGPD مع Terraform و Kubernetes · محمد رافع التونكتي</title>
+  <meta name="description" content="قائمة تحقق عملية للبنية التحتية المتماشية مع LGPD مع Terraform: تقليل البيانات، التشفير، سجلات بدون بيانات شخصية، التحكم في الوصول، والتحقق من drift." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=21" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "قائمة تحقق LGPD مع Terraform و Kubernetes",
+    "inLanguage": "ar",
+    "author": { "@type": "Person", "name": "Mohamed Rafaa Tounekti", "jobTitle": "DevOps & DevSecOps Engineer (Mid-Level)", "url": "https://devops-devsecops.kdns.fr/" },
+    "mainEntityOfPage": "https://devops-devsecops.kdns.fr/artigos/terraform-lgpd-checklist/"
+  }
+  </script>
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>محمد رافع التونكتي</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/architecture/">البنية</a>
+      <a href="/ar/cli/">الطرفية</a>
+      <a href="/ar/case-studies/">دراسات حالة</a>
+      <a href="/ar/privacy/">الخصوصية</a>
+      <a href="/ar/artigos/ci-cd-seguro-gitlab-trivy/">مقال</a>
+      <a href="/ar/projects/">المشاريع</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>قائمة تحقق LGPD مع Terraform و Kubernetes</h2>
+      <p>الامتثال بالLGPD لا يتحقق بالسياسة المكتوبة وحدها: يجب أن يظهر في كود البنية التحتية. هذه القائمة التحققية تترجم المبادئ القانونية إلى ضوابط Terraform و Kubernetes قابلة للمراجعة — تقليل البيانات، التشفير، سجلات بدون بيانات شخصية، تحكم بحد أدنى الصلاحيات، وتتبع التدقيق. هذه ليست مشورة قانونية؛ إنها هندسة متوافقة مع القانون.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>تقليل البيانات من وحدات Terraform</h2>
+      <ul class="page-list">
+        <li>وحدات Terraform بمتغيرات صريحة: لا resources “just in case”.</li>
+        <li>Buckets و volumes بدون بيانات شخصية بشكل افتراضي؛ وقت الاحتفاظ (retention) محدد في الكود.</li>
+        <li>وسوم إلزامية purpose و owner على كل resource يحتوي بيانات.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>التشفير والأسرار</h2>
+      <ul class="page-list">
+        <li>تشفير at rest و in transit لقواعد البيانات، queues، و buckets.</li>
+        <li>الأسرار خارج الكود: Vault أو AWS Secrets Manager، مع تدوير تلقائي.</li>
+        <li>لا بيانات شخصية في variables أو plan logs أو Terraform outputs.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>سجلات بدون بيانات شخصية</h2>
+      <p>السجلات هي أكثر طريقة شائعة يحدث فيها انتشار البيانات الشخصية في البنية التحتية. اغطِ الحقول القابلة للتعرّف على الهوية عند collection، و separate بين بيانات telemetry التقنية و المحتوى التجاري، و set retention قصير لـ application logs. ما لا يُجمع أبدًا لا يحتاج إلى حماية.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Least privilege و التدقيق</h2>
+      <ul class="page-list">
+        <li>IAM بحد أدنى الصلاحيات (least-privilege) لكل workload؛ لا credentials مشتركة.</li>
+        <li>وصول humanos via SSO مع MFA و trail في CloudTrail (أو ما يعادله).</li>
+        <li>NetworkPolicies و mTLS تحددان من يمكنه الوصول إلى الخدمات التي تحمل بيانات.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>التحقق المستمر</h2>
+      <p>البنية التحتية المعلنة التي تختلف عن الواقع تمثل مخاطرة ساكنة. شغّل automated validation tests بعد كل provisioning و IaC scans (مثل Checkov) في pipeline — drift و out-of-policy resources تفشل job، لا audit.</p>
+      <div class="terminal">
+<pre>checkov -d terraform/ --framework terraform_plan
+terraform plan -detailed-exitcode</pre>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <h2>قائمة تحقق دنيا</h2>
+      <ul class="page-list">
+        <li>وحدات قابلة للمراجعة، بدون idle resources holding data.</li>
+        <li>التشفير at rest و in transit قابل للإثبات في plan.</li>
+        <li>الأسرار في vault مع rotation؛ صفر secrets في repository.</li>
+        <li>سجلات masked، مع retention محدد.</li>
+        <li>IAM minimal + SSO/MFA + audit trail.</li>
+        <li>IaC scanning و anti-drift validation في pipeline.</li>
+      </ul>
+      <p class="footer-note">دليل هندسي، ليس مشورة قانونية. Validate التصميم النهائي مع DPO و الفريق القانوني.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>قراءة ذات صلة</h2>
+      <ul class="page-list">
+        <li><a href="/ar/case-studies/">دراسات حالة</a> — GitOps، infrastructure validation، و drift في صيغة المشكلة → التدخل → النتيجة.</li>
+        <li><a href="/ar/artigos/kubernetes-zero-trust-istio-opa-falco/">Zero-Trust في Kubernetes مع Istio, OPA و Falco</a> — access control و runtime detection في cluster.</li>
+        <li><a href="/ar/privacy/">الخصوصية</a> — كيف يتعامل هذا الموقع مع بيانات الزوار.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">قائمة تحقق عملية مبنية على خبرة حقيقية في البنية التحتية — <a href="/ar/">العودة إلى الرئيسية</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

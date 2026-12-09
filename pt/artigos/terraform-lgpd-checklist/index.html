@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/pt/artigos/terraform-lgpd-checklist/" />
+  <title>Checklist LGPD para Terraform e Kubernetes · Mohamed Rafaa Tounekti</title>
+  <meta name="description" content="Checklist prático de infraestrutura alinhada à LGPD com Terraform: minimização de dados, criptografia, logs sem dados pessoais, controle de acesso e validação anti-drift." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=21" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Checklist LGPD para Terraform e Kubernetes",
+    "inLanguage": "pt-BR",
+    "author": { "@type": "Person", "name": "Mohamed Rafaa Tounekti", "jobTitle": "DevOps & DevSecOps Engineer (Mid-Level)", "url": "https://devops-devsecops.kdns.fr/" },
+    "mainEntityOfPage": "https://devops-devsecops.kdns.fr/artigos/terraform-lgpd-checklist/"
+  }
+  </script>
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>Mohamed Rafaa Tounekti</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/pt/">Início</a>
+      <a href="/pt/architecture/">Arquitetura</a>
+      <a href="/pt/cli/">Terminal</a>
+      <a href="/pt/case-studies/">Estudos de caso</a>
+      <a href="/pt/privacy/">Privacidade</a>
+      <a href="/pt/artigos/ci-cd-seguro-gitlab-trivy/">Artigo</a>
+      <a href="/pt/projects/">Projetos</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>Checklist LGPD para Terraform e Kubernetes</h2>
+      <p>A LGPD não se cumpre só com política escrita: ela precisa aparecer no código da infraestrutura. Este checklist traduz princípios da lei em controles revisáveis em Terraform e Kubernetes — minimização de dados, criptografia, logs sem dados pessoais, acesso mínimo e trilha de auditoria. Não é aconselhamento jurídico; é engenharia alinhada à lei.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Minimização desde o módulo</h2>
+      <ul class="page-list">
+        <li>Módulos Terraform com variáveis explícitas: nada de recurso “por garantia”.</li>
+        <li>Buckets e volumes sem dados pessoais por padrão; retenção definida em código.</li>
+        <li>Tags obrigatórias de finalidade e dono em todos os recursos com dados.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>Criptografia e segredos</h2>
+      <ul class="page-list">
+        <li>Criptografia em repouso e em trânsito em bancos, filas e buckets.</li>
+        <li>Segredos fora do código: Vault ou AWS Secrets Manager, com rotação automática.</li>
+        <li>Nenhum dado pessoal em variável, log de plano ou output do Terraform.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>Logs sem dados pessoais</h2>
+      <p>Logs são a forma mais comum de vazar dado pessoal em infraestrutura. Mascare campos identificáveis na coleta, separe telemetria técnica de conteúdo de negócio e defina retenção curta para logs de aplicação. O que não é coletado não precisa ser protegido.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Acesso mínimo e auditoria</h2>
+      <ul class="page-list">
+        <li>IAM com menor privilégio por workload; nada de credencial compartilhada.</li>
+        <li>Acesso humano via SSO com MFA e trilha em CloudTrail (ou equivalente).</li>
+        <li>NetworkPolicies e mTLS limitando quem alcança serviços com dados.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>Validação contínua</h2>
+      <p>Infraestrutura declarada que diverge da real é risco silencioso. Rode testes automatizados de validação após cada provisionamento e scans de IaC (por exemplo, Checkov) no pipeline — drift e recurso fora da política falham o job, não a auditoria.</p>
+      <div class="terminal">
+<pre>checkov -d terraform/ --framework terraform_plan
+terraform plan -detailed-exitcode</pre>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <h2>Checklist mínimo</h2>
+      <ul class="page-list">
+        <li>Módulos revisáveis, sem recursos ociosos com dados.</li>
+        <li>Criptografia em repouso e trânsito comprovável no plano.</li>
+        <li>Segredos em cofre com rotação; zero segredo no repositório.</li>
+        <li>Logs mascarados, com retenção definida.</li>
+        <li>IAM mínimo + SSO/MFA + trilha de auditoria.</li>
+        <li>Scan de IaC e validação anti-drift no pipeline.</li>
+      </ul>
+      <p class="footer-note">Guia de engenharia, não aconselhamento jurídico. Valide o desenho final com o DPO e o jurídico da sua organização.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Leitura relacionada</h2>
+      <ul class="page-list">
+        <li><a href="/pt/case-studies/">Estudos de caso</a> — GitOps, validação de infraestrutura e drift em formato Problema → Intervenção → Resultado.</li>
+        <li><a href="/pt/artigos/kubernetes-zero-trust-istio-opa-falco/">Kubernetes zero-trust com Istio, OPA e Falco</a> — controle de acesso e runtime no cluster.</li>
+        <li><a href="/pt/privacy/">Privacidade</a> — como este site trata dados de visitantes.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">Checklist prático baseado em experiência real de infraestrutura — <a href="/pt/">Voltar ao início</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -27,6 +27,9 @@ case-studies/               — Problem → Intervention → Result highlights
 artigos/                    — long-form articles (Portuguese first)
 privacy/                    — privacy notice
 cli/                        — interactive client-side terminal
+projects/                   — public GitHub repositories snapshot page
+scripts/update_projects.py  — refreshes projects.json from the GitHub API
+.github/workflows/          — weekly projects snapshot workflow
 css/style.css               — site and print styles
 assets/pages.css            — shared styles for standalone pages
 js/translations.js          — user-facing text in EN/FR/AR/PT
@@ -57,7 +60,8 @@ _headers                    — security headers for supported static hosts
 | Runtime behavior | `js/script.js` | Frontend maintainer | Keep storage access guarded and avoid new global dependencies. |
 | Print output | `css/style.css` | Frontend maintainer | Preserve the two-page A4 print layout. |
 | Terminal page | `js/terminal.js` | Frontend maintainer | Keep commands client-side and output text-only; output language follows the URL language prefix. |
-| Standalone pages | `architecture/`, `case-studies/`, `privacy/`, `cli/`, `artigos/` | Content maintainer | Keep navigation paths correct, bodies fully translated in every language copy, and content evidence-based. New articles need BlogPosting JSON-LD, a sitemap entry, and a link from the related page. |
+| Standalone pages | `architecture/`, `case-studies/`, `privacy/`, `cli/`, `projects/`, `artigos/` | Content maintainer | Keep navigation paths correct, bodies fully translated in every language copy, and content evidence-based. New articles need BlogPosting JSON-LD, a sitemap entry, and a link from the related page. |
+| Projects snapshot | `scripts/update_projects.py`, `projects.json`, `.github/workflows/update-projects.yml` | Release manager | Regenerate `projects.json` by running the script; the weekly workflow commits changes to `main`. |
 | Downloadable assets | `assets/cv/`, `assets/contact/`, `assets/qr/` | Asset maintainer | Regenerate dependent assets after content changes. |
 | Machine-readable data | `cv.json`, `cv-{en,fr,ar,pt}.json`, `llms.txt` | Data maintainer | Keep JSON in sync with the corresponding language content. |
 | Deployment | Cloudflare | Release manager | Deploy from `main`; do not publish credentials or document numbers. |

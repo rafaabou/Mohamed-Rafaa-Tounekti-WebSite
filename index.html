@@ -89,9 +89,10 @@
 }
 </script>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <link rel="stylesheet" href="css/style.css?v=22" />
 </head>
 <body>
+<a class="skip-link" href="#exp-container" id="skip-link">Pular para o conteúdo</a>
 <div class="cv-wrapper">
 
   <!-- header row with controls -->
@@ -174,6 +175,15 @@
     </details>
   </section>
 
+  <!-- role filter (screen only) -->
+  <div class="role-filter fade-in" role="group" aria-label="Highlight by role">
+    <span id="role-filter-label">Destacar por função:</span>
+    <button type="button" class="role-btn active" data-role="all" id="role-all">Tudo</button>
+    <button type="button" class="role-btn" data-role="devops" id="role-devops">DevOps e Cloud</button>
+    <button type="button" class="role-btn" data-role="appsec" id="role-appsec">DevSecOps · AppSec</button>
+    <button type="button" class="role-btn" data-role="cloud" id="role-cloud">Infra Cloud</button>
+  </div>
+
   <!-- grid -->
   <div class="grid-2">
 
@@ -197,7 +207,7 @@
       <!-- technical skills -->
       <div class="profile-card fade-in">
         <h3><i class="fas fa-code icon-left"></i> <span id="skills-title">Technical Skills</span></h3>
-        <div class="skill-group">
+        <div class="skill-group" data-role="cloud devops">
           <div class="skill-label text-muted" id="cloud-label">Cloud</div>
 
         <div class="skill-tags">
@@ -205,7 +215,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="devops cloud">
           <div class="skill-label text-muted" id="containers-label">Containers & Orchestration</div>
 
         <div class="skill-tags">
@@ -219,7 +229,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="devops appsec">
           <div class="skill-label text-muted" id="cicd-label">CI/CD & GitOps</div>
 
         <div class="skill-tags">
@@ -231,7 +241,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="devops cloud">
           <div class="skill-label text-muted" id="iac-label">Infrastructure as Code</div>
 
         <div class="skill-tags">
@@ -240,7 +250,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="appsec">
           <div class="skill-label text-muted" id="security-label">Security</div>
 
         <div class="skill-tags">
@@ -257,7 +267,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="devops">
           <div class="skill-label text-muted" id="monitoring-label">Monitoring & Logging</div>
 
         <div class="skill-tags">
@@ -268,7 +278,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="cloud devops">
           <div class="skill-label text-muted" id="networking-label">Networking · Scripting · DB · Storage</div>
 
         <div class="skill-tags">
@@ -287,7 +297,7 @@
         </div>
 
         </div>
-        <div class="skill-group">
+        <div class="skill-group" data-role="devops appsec">
           <div class="skill-label text-muted" id="virt-label">Virtualization · AI Tooling</div>
 
         <div class="skill-tags">
@@ -356,13 +366,14 @@
       <a id="nav-case-studies" href="case-studies/">Estudos de caso</a>
       <a id="nav-privacy" href="privacy/">Privacidade</a>
       <a id="nav-article" href="artigos/ci-cd-seguro-gitlab-trivy/">Artigo</a>
+      <a id="nav-projects" href="projects/">Projetos</a>
       <a id="cvApiLink" href="cv-pt.json" type="application/json">JSON Resume</a>
     </div>
   </div>
 
 </div><!-- end cv-wrapper -->
 
-<script src="js/translations.js?v=20"></script>
-<script src="js/script.js?v=20"></script>
+<script src="js/translations.js?v=21"></script>
+<script src="js/script.js?v=21"></script>
 </body>
 </html>

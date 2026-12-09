@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/en/artigos/kubernetes-zero-trust-istio-opa-falco/" />
+  <title>Kubernetes Zero-Trust with Istio, OPA and Falco · Mohamed Rafaa Tounekti</title>
+  <meta name="description" content="Practical Kubernetes zero-trust guide: Istio mTLS, NetworkPolicies, OPA Gatekeeper, runtime Falco, and automatic certificates with Cert-Manager." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=21" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Kubernetes Zero-Trust with Istio, OPA and Falco",
+    "inLanguage": "en",
+    "author": { "@type": "Person", "name": "Mohamed Rafaa Tounekti", "jobTitle": "DevOps & DevSecOps Engineer (Mid-Level)", "url": "https://devops-devsecops.kdns.fr/" },
+    "mainEntityOfPage": "https://devops-devsecops.kdns.fr/artigos/kubernetes-zero-trust-istio-opa-falco/"
+  }
+  </script>
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>Mohamed Rafaa Tounekti</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/en/">Home</a>
+      <a href="/en/architecture/">Architecture</a>
+      <a href="/en/cli/">CLI</a>
+      <a href="/en/case-studies/">Case studies</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/artigos/ci-cd-seguro-gitlab-trivy/">Article</a>
+      <a href="/en/projects/">Projects</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>Kubernetes Zero-Trust with Istio, OPA and Falco</h2>
+      <p>Zero-trust in Kubernetes is not a product: it combines identity, encryption, and policy at every layer. This guide shows the practical pieces — mTLS in the service mesh, NetworkPolicies per namespace, admission with OPA Gatekeeper, runtime detection with Falco, and automatic certificates with Cert-Manager.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>1. Identity and mTLS with Istio</h2>
+      <p>With Istio, each workload receives a verifiable identity (SPIFFE) and traffic between services becomes encrypted with mTLS. Enable a STRICT <code>PeerAuthentication</code> policy to require mTLS in the namespace, and test service communication before enforcing it in production.</p>
+      <div class="terminal">
+<pre>apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: producao
+spec:
+  mtls:
+    mode: STRICT</pre>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <h2>2. NetworkPolicies per namespace</h2>
+      <p>mTLS protects the channel; NetworkPolicies decide who may talk to whom. Start with a default-deny policy in the namespace and allow only the required flows, using stable labels. Review rules for every new service: a forgotten policy becomes an open path.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>3. Admission control with OPA Gatekeeper</h2>
+      <p>Use Gatekeeper to turn best practices into admission rules: images only from allowed registries, no <code>privileged</code>, mandatory resource limits. Start in audit mode to measure impact, then switch to blocking.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>4. Runtime detection with Falco</h2>
+      <p>Admission policy cannot see runtime behavior. Falco monitors system calls and Kubernetes events in real time — unexpected shells in containers, out-of-pattern secret reads, new processes. Route alerts to Alertmanager so they become tickets automatically.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>5. Automatic TLS certificates</h2>
+      <p>With Cert-Manager, ingress certificates are provisioned and renewed automatically. No more expired certificates on Friday: renewal is continuous and auditable inside the cluster itself.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Rollout order</h2>
+      <ul class="page-list">
+        <li>Inventory of services and real flows (mesh logs help here).</li>
+        <li>mTLS in permissive mode first, then STRICT per namespace.</li>
+        <li>Default-deny NetworkPolicies plus tested minimum allowances.</li>
+        <li>Gatekeeper in audit mode first, then enforce mode.</li>
+        <li>Falco with alerts routed to triage.</li>
+        <li>HPA and PodDisruptionBudgets for resilience during spikes.</li>
+      </ul>
+      <p class="footer-note">Practical guide based on real Kubernetes cluster experience. Adapt policies to your environment and validate in staging before production.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Related reading</h2>
+      <ul class="page-list">
+        <li><a href="/en/case-studies/">Case studies</a> — Kubernetes zero-trust in Problem → Intervention → Result format.</li>
+        <li><a href="/en/artigos/ci-cd-seguro-gitlab-trivy/">CI/CD seguro com GitLab, Trivy e GitLeaks</a> — the other half: what gets into the cluster.</li>
+        <li><a href="/en/">Home</a> — Full CV in Portuguese, English, French, and Arabic, with PDF and JSON.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">Practical guide based on real Kubernetes and DevSecOps experience — <a href="/en/">Back to home</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

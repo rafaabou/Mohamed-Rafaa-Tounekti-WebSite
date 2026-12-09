@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/fr/artigos/kubernetes-zero-trust-istio-opa-falco/" />
+  <title>Kubernetes Zero-Trust avec Istio, OPA et Falco · Mohamed Rafaa Tounekti</title>
+  <meta name="description" content="Guide pratique de la sécurité zero-trust dans Kubernetes : mTLS Istio, NetworkPolicies, OPA Gatekeeper, détection runtime avec Falco, et certificats automatiques avec Cert-Manager." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=21" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Kubernetes Zero-Trust avec Istio, OPA et Falco",
+    "inLanguage": "fr",
+    "author": { "@type": "Person", "name": "Mohamed Rafaa Tounekti", "jobTitle": "DevOps & DevSecOps Engineer (Mid-Level)", "url": "https://devops-devsecops.kdns.fr/" },
+    "mainEntityOfPage": "https://devops-devsecops.kdns.fr/artigos/kubernetes-zero-trust-istio-opa-falco/"
+  }
+  </script>
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>Mohamed Rafaa Tounekti</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/fr/">Accueil</a>
+      <a href="/fr/architecture/">Architecture</a>
+      <a href="/fr/cli/">Terminal</a>
+      <a href="/fr/case-studies/">Études de cas</a>
+      <a href="/fr/privacy/">Confidentialité</a>
+      <a href="/fr/artigos/ci-cd-seguro-gitlab-trivy/">Article</a>
+      <a href="/fr/projects/">Projets</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>Kubernetes Zero-Trust avec Istio, OPA et Falco</h2>
+      <p>La sécurité zero-trust dans Kubernetes n’est pas un produit : elle combine identité, chiffrement et politique à chaque couche. Ce guide montre les éléments pratiques — le mTLS dans le service mesh, les NetworkPolicies par namespace, l’admission avec OPA Gatekeeper, la détection runtime avec Falco, et les certificats automatiques avec Cert-Manager.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>1. Identité et mTLS avec Istio</h2>
+      <p>Avec Istio, chaque workload reçoit une identité vérifiable (SPIFFE) et le trafic entre les services est chiffré avec le mTLS. Activez une politique STRICT <code>PeerAuthentication</code> pour exiger le mTLS dans le namespace, puis testez la communication entre services avant de l’imposer en production.</p>
+      <div class="terminal">
+<pre>apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: producao
+spec:
+  mtls:
+    mode: STRICT</pre>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <h2>2. NetworkPolicies par namespace</h2>
+      <p>Le mTLS protège le canal ; les NetworkPolicies décident qui peut communiquer avec qui. Commencez par une politique default-deny dans le namespace et n’autorisez que les flux nécessaires, en utilisant des labels stables. Revoyez les règles pour chaque nouveau service : une politique oubliée devient un chemin ouvert.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>3. Contrôle d’admission avec OPA Gatekeeper</h2>
+      <p>Utilisez Gatekeeper pour transformer les bonnes pratiques en règles d’admission : les images ne doivent venir que de registres autorisés, pas de <code>privileged</code>, avec des limites de ressources obligatoires. Commencez en mode audit pour mesurer l’impact, puis passez en mode bloquant.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>4. Détection runtime avec Falco</h2>
+      <p>La politique d’admission ne peut pas observer le comportement en runtime. Falco surveille les appels système et les événements Kubernetes en temps réel — les shells inattendus dans les conteneurs, les lectures de secrets inhabituelles, les nouveaux processus. Dirigez les alertes vers Alertmanager pour qu’elles deviennent des tickets automatiquement.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>5. Certificats TLS automatiques</h2>
+      <p>Avec Cert-Manager, les certificats d’ingress sont provisionnés et renouvelés automatiquement. Plus de certificats expirés le vendredi : le renouvellement est continu et auditable dans le cluster lui-même.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Ordre de déploiement</h2>
+      <ul class="page-list">
+        <li>Inventaire des services et flux réels (les logs du mesh aident ici).</li>
+        <li>Le mTLS d’abord en mode permissif, puis STRICT par namespace.</li>
+        <li>NetworkPolicies default-deny plus les autorisations minimales testées.</li>
+        <li>Gatekeeper en mode audit d’abord, puis en mode bloquant.</li>
+        <li>Falco avec les alertes routées vers le triage.</li>
+        <li>HPA et PodDisruptionBudgets pour la résilience pendant les pics.</li>
+      </ul>
+      <p class="footer-note">Guide pratique basé sur une expérience réelle de Kubernetes. Adaptez les politiques à votre environnement et validez en staging avant la production.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Lecture connexe</h2>
+      <ul class="page-list">
+        <li><a href="/fr/case-studies/">Études de cas</a> — Kubernetes zero-trust au format Problème → Intervention → Résultat.</li>
+        <li><a href="/fr/artigos/ci-cd-seguro-gitlab-trivy/">CI/CD sécurisé avec GitLab, Trivy et GitLeaks</a> — l’autre moitié : ce qui entre dans le cluster.</li>
+        <li><a href="/fr/">Accueil</a> — CV complet en portugais, anglais, français et arabe, avec PDF et JSON.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">Guide pratique basé sur une expérience réelle de Kubernetes et DevSecOps — <a href="/fr/">Retour à l’accueil</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
