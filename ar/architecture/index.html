@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/ar/architecture/" />
+  <title>البنية · محمد رافع التونكتي · DevSecOps</title>
+  <meta name="description" content="Architecture of the static DevOps portfolio site: Cloudflare edge, static assets, JSON Resume endpoints, PDFs, and implemented security controls." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=20" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>محمد رافع التونكتي</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/architecture/">البنية</a>
+      <a href="/ar/cli/">الطرفية</a>
+      <a href="/ar/case-studies/">دراسات حالة</a>
+      <a href="/ar/privacy/">الخصوصية</a>
+      <a href="/ar/artigos/ci-cd-seguro-gitlab-trivy/">مقال</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>موقع المحفظة الثابت</h2>
+      <p>This portfolio site is fully static. The browser renders the page from static HTML, CSS and JavaScript, and the Cloudflare edge serves the same static assets to visitors worldwide. There is no backend serving the site itself, no database and no session layer.</p>
+      <ul class="page-list">
+        <li><strong>Browser</strong> renders the static page markup.</li>
+        <li><strong>Cloudflare edge</strong> serves the static assets.</li>
+        <li><strong>JSON Resume</strong> endpoints (<code>cv.json</code> plus localized variants) are static JSON files, with Portuguese as the default locale.</li>
+        <li><strong>PDFs</strong> are pre-generated in <code>assets/cv/</code> and downloaded per locale, with Portuguese as the default locale.</li>
+        <li><strong>vCard</strong> and <strong>QR assets</strong> live in <code>assets/</code> as static files.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>ضوابط الأمان المطبقة</h2>
+      <ul class="page-list">
+        <li>Strict Content Security Policy delivered via the page meta tag and the <code>_headers</code> file.</li>
+        <li>Subresource Integrity (SRI) on the external Font Awesome stylesheet.</li>
+        <li>Security headers file at the repository root: nosniff, frame denial, referrer policy, permissions policy and HSTS.</li>
+        <li>Security contact file at <code>/.well-known/security.txt</code>.</li>
+        <li>Privacy notice at <a href="/ar/privacy/">/privacy/</a>.</li>
+        <li>No backend session or database; storage-safe JavaScript bootstrap only.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>المستودع وملفات PDF وبطاقة vCard ورموز QR</h2>
+      <p>The source of truth is the GitHub repository; the published site is built from the same static files.</p>
+      <ul class="page-list">
+        <li><a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub repository</a> hosts the source.</li>
+        <li><code>assets/cv/</code> holds the four pre-generated localized PDFs.</li>
+        <li><code>assets/contact/</code> holds the downloadable vCard.</li>
+        <li><code>assets/qr/</code> holds QR codes for WhatsApp, website, LinkedIn and repository.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>النشر اليدوي مقابل الآلي</h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Manual</th>
+            <th scope="col">Automated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Deployment</td>
+            <td>Ad-hoc server changes</td>
+            <td>Versioned IaC</td>
+          </tr>
+          <tr>
+            <td>Image security</td>
+            <td>Unscanned images</td>
+            <td>Pipeline security gates (Trivy, GitLeaks, Semgrep)</td>
+          </tr>
+          <tr>
+            <td>Secrets</td>
+            <td>Unmanaged secrets</td>
+            <td>Centralized secret management</td>
+          </tr>
+          <tr>
+            <td>Rollback</td>
+            <td>Manual rollback</td>
+            <td>GitOps rollback</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="footer-note">This table describes the candidate's working approach, not a claim about this specific site's production infrastructure.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>نقاط نهاية JSON Resume</h2>
+      <ul class="page-list">
+        <li><a href="/cv.json">/cv.json</a> — default Portuguese resume</li>
+        <li><a href="/cv-en.json">/cv-en.json</a> — English resume</li>
+        <li><a href="/cv-fr.json">/cv-fr.json</a> — French resume</li>
+        <li><a href="/cv-ar.json">/cv-ar.json</a> — Arabic resume</li>
+        <li><a href="/cv-pt.json">/cv-pt.json</a> — Portuguese resume</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">Static site, no backend — <a href="/ar/">Back to home</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>

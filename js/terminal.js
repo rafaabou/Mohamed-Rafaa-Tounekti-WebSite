@@ -13,6 +13,12 @@
     out.appendChild(document.createTextNode(text));
   }
 
+  /* language prefix of the current URL (/ar/cli/ -> /ar), empty at the root */
+  function langPrefix() {
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    return ['pt', 'en', 'fr', 'ar'].indexOf(seg) !== -1 ? '/' + seg : '';
+  }
+
   function emitLine(text, linkLabel, href) {
     emit(text);
     if (linkLabel) {
@@ -91,20 +97,20 @@
   function contact() {
     emit('Contact:\n');
     emitLine('  Email: rafaabou@gmail.com');
-    emitLine('  vCard: ../assets/contact/Mohamed-Rafaa-Tounekti.vcf');
+    emitLine('  vCard: /assets/contact/Mohamed-Rafaa-Tounekti.vcf');
   }
 
   function cv() {
     emit('CV resources — English:\n');
-    emitLine('  PDF: ', '../assets/cv/cv-en.pdf', '../assets/cv/cv-en.pdf');
-    emitLine('  JSON Resume: ', '../cv-en.json', '../cv-en.json');
+    emitLine('  PDF: ', '/assets/cv/cv-en.pdf', '/assets/cv/cv-en.pdf');
+    emitLine('  JSON Resume: ', '/cv-en.json', '/cv-en.json');
     emitLine('  Site: https://devops-devsecops.kdns.fr/');
   }
 
   function architecture() {
     emit('Site architecture:\n');
-    emitLine('  Home: ../');
-    emitLine('  Architecture: ', '../architecture/', '../architecture/');
+    emitLine('  Home: ' + langPrefix() + '/');
+    emitLine('  Architecture: ', langPrefix() + '/architecture/', langPrefix() + '/architecture/');
   }
 
   function repo() {

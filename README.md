@@ -6,7 +6,7 @@ A static, multilingual CV and portfolio site built with vanilla HTML, CSS, and J
 
 Read the repository in this order:
 
-1. `index.html` — page structure and the IDs used by translations and behavior. The `pt/`, `en/`, `fr/`, and `ar/` folders contain generated copies of this page for language URLs; regenerate them after changing the template.
+1. `index.html` — page structure and the IDs used by translations and behavior. The `pt/`, `en/`, `fr/`, and `ar/` folders contain generated copies of this page and of every standalone page for language-prefixed URLs (for example `/ar/architecture/`); regenerate them after changing any template.
 2. `js/translations.js` — all user-facing text in Portuguese, English, French, and Arabic.
 3. `js/script.js` — language switching, theme persistence, downloads, and animations.
 4. `css/style.css` — screen and print styles.
@@ -19,7 +19,7 @@ Read the repository in this order:
 
 ```text
 index.html                  — main page (defaults to Portuguese)
-pt/, en/, fr/, ar/          — generated language home pages
+pt/, en/, fr/, ar/          — generated language pages (home plus architecture, cli, case-studies, privacy, artigos)
 architecture/               — deployment and security overview
 case-studies/               — Problem → Intervention → Result highlights
 artigos/                    — long-form articles (Portuguese first)
@@ -48,7 +48,7 @@ _headers                    — security headers for supported static hosts
 | Area | Tool / file | Owner role | Change rule |
 |---|---|---|---|
 | Page structure | `index.html` | Frontend maintainer | Keep element IDs stable; update cache query versions when linked assets change. |
-| Language home pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from `index.html` after template changes; each copy needs absolute asset paths, its own canonical, and OG image. Do not add `<base>` — the CSP (`base-uri 'none'`) blocks it. |
+| Language pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from the source templates after changes; each copy needs absolute asset paths, its own canonical, and localized navigation, title, language, and direction. Home copies also need their OG image. Do not add `<base>` — the CSP (`base-uri 'none'`) blocks it. |
 | Translations | `js/translations.js` | Content maintainer | Update all four language blocks together. |
 | Runtime behavior | `js/script.js` | Frontend maintainer | Keep storage access guarded and avoid new global dependencies. |
 | Print output | `css/style.css` | Frontend maintainer | Preserve the two-page A4 print layout. |
@@ -66,7 +66,7 @@ _headers                    — security headers for supported static hosts
 3. Regenerate all four PDFs when print-visible content changes.
 4. Keep `cv.json` in Portuguese and each `cv-<lang>.json` in its own language.
 5. Increment CSS/JS cache-query versions in `index.html` when those files change.
-6. Check all languages, RTL layout, mobile overflow, print output, and browser errors.
+6. Verify every page in a real browser after the update — root, each language prefix (`/pt/`, `/en/`, `/fr/`, `/ar/`) with every subpage under it, RTL layout, mobile overflow, print output, and browser errors. Fix any broken page before finishing.
 7. Do not commit secrets, API tokens, CPF/CTPS numbers, or private document data.
 8. Keep a changeset focused; separate content updates from structural changes.
 

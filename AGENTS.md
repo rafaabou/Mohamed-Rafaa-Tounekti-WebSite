@@ -4,7 +4,7 @@
 
 ## Key architecture
 
-- **`index.html`** — template with `id=` attributes on every translatable element; `pt/`, `en/`, `fr/`, `ar/index.html` are generated copies for language URLs using absolute asset paths (no `<base>` — CSP `base-uri 'none'` blocks it) — regenerate them after template edits
+- **`index.html`** — template with `id=` attributes on every translatable element; `pt/`, `en/`, `fr/`, `ar/` contain generated copies of the home page and every standalone page (architecture, cli, case-studies, privacy, artigos) using absolute asset paths (no `<base>` — CSP `base-uri 'none'` blocks it) — regenerate them after template edits and verify every language URL in a browser
 - **`assets/og/og-<lang>.png`** — 1200×630 social preview images, one per language
 - **`js/translations.js`** — single `const i18n = { en, fr, ar, pt }` object
 - **`js/script.js`** — IIFE that calls `applyLang(lang)`, which reads `i18n[lang]` and writes DOM via `setText(id, val)`

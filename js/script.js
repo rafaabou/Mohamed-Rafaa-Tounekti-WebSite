@@ -208,6 +208,18 @@
     setText('nav-privacy', t.navPrivacy);
     setText('availability-text', t.availabilityText);
     setText('nav-article', t.navArticle);
+    /* footer page links stay inside the active language prefix */
+    var navPaths = {
+      'nav-architecture': 'architecture/',
+      'nav-cli': 'cli/',
+      'nav-case-studies': 'case-studies/',
+      'nav-privacy': 'privacy/',
+      'nav-article': 'artigos/ci-cd-seguro-gitlab-trivy/'
+    };
+    Object.keys(navPaths).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.href = '/' + lang + '/' + navPaths[id];
+    });
     setText('proof-docker-label', t.proofDockerLabel);
     setText('proof-services-label', t.proofServicesLabel);
     setText('proof-outages-label', t.proofOutagesLabel);

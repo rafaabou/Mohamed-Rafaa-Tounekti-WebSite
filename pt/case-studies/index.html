@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/pt/case-studies/" />
+  <title>Estudos de caso · Mohamed Rafaa Tounekti · DevOps &amp; DevSecOps</title>
+  <meta name="description" content="Problem, intervention and result case studies from DevOps and DevSecOps engineering experience." />
+  <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=20" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="page-header">
+    <h1>Mohamed Rafaa TOUNEKTI</h1>
+    <nav class="page-nav" aria-label="Site">
+      <a href="/pt/">Início</a>
+      <a href="/pt/architecture/">Arquitetura</a>
+      <a href="/pt/cli/">Terminal</a>
+      <a href="/pt/case-studies/">Estudos de caso</a>
+      <a href="/pt/privacy/">Privacidade</a>
+      <a href="/pt/artigos/ci-cd-seguro-gitlab-trivy/">Artigo</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-card">
+      <h2>Sobre estes estudos de caso</h2>
+      <p>Three case studies distilled from the experience entries in the CV. They use only facts already present in the CV and do not add clients, metrics or certifications.</p>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-header">
+        <span><span class="role">Gates de segurança no GitLab CI/CD</span> <span class="company">· TUNISIE SOFTWARE FACTORY &amp; BE-SOFTILYS</span></span>
+        <span class="period">Oct 2024 – Jun 2025</span>
+      </div>
+      <div class="exp-desc">
+        <ul>
+          <li><strong>Problem:</strong> Vulnerable images could progress through the pipeline without automated blocking.</li>
+          <li><strong>Intervention:</strong> Built GitLab CI/CD pipelines with Trivy, GitLeaks and Semgrep scanning; enforced vulnerability thresholds so pipelines failed when thresholds were breached; centralized tracking in DefectDojo; added SBOM generation and Cosign image signing.</li>
+          <li><strong>Result:</strong> Vulnerable images blocked before staging.</li>
+        </ul>
+        <div class="tech-stack">
+          <span>GitLab CI/CD</span>
+          <span>Trivy</span>
+          <span>GitLeaks</span>
+          <span>Semgrep</span>
+          <span>DefectDojo</span>
+          <span>SBOM</span>
+          <span>Cosign</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-header">
+        <span><span class="role">Kubernetes zero-trust</span> <span class="company">· TUNISIE SOFTWARE FACTORY &amp; BE-SOFTILYS</span></span>
+        <span class="period">Oct 2024 – Jun 2025</span>
+      </div>
+      <div class="exp-desc">
+        <ul>
+          <li><strong>Problem:</strong> Kubernetes clusters were not running zero-trust security controls.</li>
+          <li><strong>Intervention:</strong> Deployed zero-trust security across Kubernetes clusters with Istio mTLS, NetworkPolicies and OPA Gatekeeper; deployed Falco for runtime security; automated TLS certificate provisioning with Cert-Manager; configured HPA and PodDisruptionBudgets.</li>
+          <li><strong>Result:</strong> Zero-trust security deployed across the Kubernetes clusters.</li>
+        </ul>
+        <div class="tech-stack">
+          <span>Istio</span>
+          <span>NetworkPolicies</span>
+          <span>OPA Gatekeeper</span>
+          <span>Falco</span>
+          <span>Cert-Manager</span>
+          <span>HPA</span>
+          <span>PodDisruptionBudgets</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-header">
+        <span><span class="role">Provisionamento GitOps e redução de drift</span> <span class="company">· DOPIFY SOFTWARE &amp; TECHNOLOGIES</span></span>
+        <span class="period">Jan 2024 – Apr 2024</span>
+      </div>
+      <div class="exp-desc">
+        <ul>
+          <li><strong>Problem:</strong> Server provisioning was manual and led to environment drift.</li>
+          <li><strong>Intervention:</strong> Automated server provisioning across dev, staging and production with Ansible; set up Flux CD for GitOps-driven infrastructure; automated test scripts to validate infrastructure state after provisioning.</li>
+          <li><strong>Result:</strong> Manual drift eliminated; environments became declarative and auditable.</li>
+        </ul>
+        <div class="tech-stack">
+          <span>Ansible</span>
+          <span>Flux CD</span>
+        </div>
+      </div>
+    </div>
+    <div class="page-card">
+      <h2>Leitura relacionada (português)</h2>
+      <p><a href="/pt/artigos/ci-cd-seguro-gitlab-trivy/">CI/CD seguro com GitLab, Trivy e GitLeaks</a> — step-by-step pipeline security gates with commands and checklist.</p>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">Derived from CV experience entries — <a href="/pt/">Back to home</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>

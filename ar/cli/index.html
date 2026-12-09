@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://devops-devsecops.kdns.fr/ar/cli/" />
+  <title>الطرفية · محمد رافع التونكتي · DevOps و DevSecOps</title>
+  <meta name="description" content="Interactive terminal for Mohamed Rafaa Tounekti — DevOps & DevSecOps commands: help, whoami, skills, experience, security-audit, contact, cv, architecture, repo, clear." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/style.css?v=20" />
+  <link rel="stylesheet" href="/assets/pages.css?v=18" />
+</head>
+<body>
+<div class="cv-wrapper">
+  <header class="page-header">
+    <h1>محمد رافع التونكتي</h1>
+    <nav class="page-nav" aria-label="Site navigation">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/architecture/">البنية</a>
+      <a href="/ar/cli/">الطرفية</a>
+      <a href="/ar/case-studies/">دراسات حالة</a>
+      <a href="/ar/privacy/">الخصوصية</a>
+      <a href="/ar/artigos/ci-cd-seguro-gitlab-trivy/">مقال</a>
+      <a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-card">
+      <h2>الطرفية التفاعلية</h2>
+      <div class="terminal">
+        <pre id="terminal-output" aria-live="polite"></pre>
+        <form id="terminal-form" autocomplete="off">
+          <label class="sr-only" for="terminal-input">Terminal command</label>
+          <input id="terminal-input" type="text" class="terminal-input" autocomplete="off" spellcheck="false" />
+        </form>
+        <div class="terminal-buttons">
+          <button type="button" data-command="help">help</button>
+          <button type="button" data-command="whoami">whoami</button>
+          <button type="button" data-command="skills">skills</button>
+          <button type="button" data-command="experience">experience</button>
+          <button type="button" data-command="security-audit">security-audit</button>
+          <button type="button" data-command="contact">contact</button>
+          <button type="button" data-command="cv">cv</button>
+          <button type="button" data-command="architecture">architecture</button>
+          <button type="button" data-command="repo">repo</button>
+          <button type="button" data-command="clear">clear</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cv-footer">
+    <p class="footer-note">No backend — commands run client-side. <a href="/ar/">Back to home</a>.</p>
+  </footer>
+
+  <noscript>
+    <div class="terminal">
+      <p>Interactive terminal unavailable — available commands:</p>
+      <ul>
+        <li><code>help</code> — show available commands</li>
+        <li><code>whoami</code> — show the operator profile</li>
+        <li><code>skills</code> — list technical skills</li>
+        <li><code>experience</code> — list work experience</li>
+        <li><code>security-audit</code> — run the security posture audit</li>
+        <li><code>contact</code> — show contact details</li>
+        <li><code>cv</code> — show CV resources</li>
+        <li><code>architecture</code> — show site architecture</li>
+        <li><code>repo</code> — show the source repository</li>
+        <li><code>clear</code> — clear the terminal</li>
+      </ul>
+    </div>
+  </noscript>
+</div>
+
+<script src="/js/terminal.js?v=18"></script>
+</body>
+</html>
