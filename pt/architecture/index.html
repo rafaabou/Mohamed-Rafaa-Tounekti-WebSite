@@ -33,36 +33,36 @@
   <main>
     <div class="page-card">
       <h2>Site estático de portfólio</h2>
-      <p>This portfolio site is fully static. The browser renders the page from static HTML, CSS and JavaScript, and the Cloudflare edge serves the same static assets to visitors worldwide. There is no backend serving the site itself, no database and no session layer.</p>
+      <p>Este site de portfólio é totalmente estático. O navegador renderiza a página a partir de HTML, CSS e JavaScript estáticos, e a borda do Cloudflare entrega os mesmos arquivos estáticos a visitantes no mundo todo. Não há backend servindo o site, nem banco de dados, nem camada de sessão.</p>
       <ul class="page-list">
-        <li><strong>Browser</strong> renders the static page markup.</li>
-        <li><strong>Cloudflare edge</strong> serves the static assets.</li>
-        <li><strong>JSON Resume</strong> endpoints (<code>cv.json</code> plus localized variants) are static JSON files, with Portuguese as the default locale.</li>
-        <li><strong>PDFs</strong> are pre-generated in <code>assets/cv/</code> and downloaded per locale, with Portuguese as the default locale.</li>
-        <li><strong>vCard</strong> and <strong>QR assets</strong> live in <code>assets/</code> as static files.</li>
+        <li>O <strong>navegador</strong> renderiza a marcação estática da página.</li>
+        <li>A <strong>borda do Cloudflare</strong> entrega os arquivos estáticos.</li>
+        <li><strong>JSON Resume</strong> endpoints (<code>cv.json</code> e variantes localizadas) são arquivos JSON estáticos, com o português como idioma padrão.</li>
+        <li><strong>PDFs</strong> são pré-gerados em <code>assets/cv/</code> e baixados por idioma, com o português como idioma padrão.</li>
+        <li>O <strong>vCard</strong> e os <strong>códigos QR</strong> ficam em <code>assets/</code> como arquivos estáticos.</li>
       </ul>
     </div>
 
     <div class="page-card">
       <h2>Controles de segurança implementados</h2>
       <ul class="page-list">
-        <li>Strict Content Security Policy delivered via the page meta tag and the <code>_headers</code> file.</li>
-        <li>Subresource Integrity (SRI) on the external Font Awesome stylesheet.</li>
-        <li>Security headers file at the repository root: nosniff, frame denial, referrer policy, permissions policy and HSTS.</li>
-        <li>Security contact file at <code>/.well-known/security.txt</code>.</li>
-        <li>Privacy notice at <a href="/pt/privacy/">/privacy/</a>.</li>
-        <li>No backend session or database; storage-safe JavaScript bootstrap only.</li>
+        <li>Content Security Policy (CSP) estrita entregue pela meta tag da página e pelo arquivo <code>_headers</code>.</li>
+        <li>Subresource Integrity (SRI) na folha de estilos externa do Font Awesome.</li>
+        <li>Arquivo de cabeçalhos de segurança na raiz do repositório: nosniff, bloqueio de framing, referrer policy, permissions policy e HSTS.</li>
+        <li>Arquivo de contato de segurança em <code>/.well-known/security.txt</code>.</li>
+        <li>Aviso de privacidade em <a href="/pt/privacy/">/privacy/</a>.</li>
+        <li>Sem sessão ou banco de dados no backend; apenas bootstrap JavaScript seguro para armazenamento.</li>
       </ul>
     </div>
 
     <div class="page-card">
       <h2>Repositório, PDFs, vCard e QR codes</h2>
-      <p>The source of truth is the GitHub repository; the published site is built from the same static files.</p>
+      <p>A fonte da verdade é o repositório no GitHub; o site publicado é gerado a partir dos mesmos arquivos estáticos.</p>
       <ul class="page-list">
-        <li><a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub repository</a> hosts the source.</li>
-        <li><code>assets/cv/</code> holds the four pre-generated localized PDFs.</li>
-        <li><code>assets/contact/</code> holds the downloadable vCard.</li>
-        <li><code>assets/qr/</code> holds QR codes for WhatsApp, website, LinkedIn and repository.</li>
+        <li><a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">Repositório no GitHub</a> hospeda o código-fonte.</li>
+        <li><code>assets/cv/</code> guarda os quatro PDFs localizados pré-gerados.</li>
+        <li><code>assets/contact/</code> guarda o vCard para download.</li>
+        <li><code>assets/qr/</code> guarda QR codes de WhatsApp, site, LinkedIn e repositório.</li>
       </ul>
     </div>
 
@@ -71,51 +71,51 @@
       <table class="comparison-table">
         <thead>
           <tr>
-            <th scope="col">Area</th>
+            <th scope="col">Área</th>
             <th scope="col">Manual</th>
-            <th scope="col">Automated</th>
+            <th scope="col">Automatizado</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Deployment</td>
-            <td>Ad-hoc server changes</td>
-            <td>Versioned IaC</td>
+            <td>Implantação</td>
+            <td>Alterações ad-hoc no servidor</td>
+            <td>IaC versionada</td>
           </tr>
           <tr>
-            <td>Image security</td>
-            <td>Unscanned images</td>
-            <td>Pipeline security gates (Trivy, GitLeaks, Semgrep)</td>
+            <td>Segurança de imagem</td>
+            <td>Imagens sem scan</td>
+            <td>Gates de segurança no pipeline (Trivy, GitLeaks, Semgrep)</td>
           </tr>
           <tr>
-            <td>Secrets</td>
-            <td>Unmanaged secrets</td>
-            <td>Centralized secret management</td>
+            <td>Segredos</td>
+            <td>Segredos não gerenciados</td>
+            <td>Gestão centralizada de segredos</td>
           </tr>
           <tr>
             <td>Rollback</td>
-            <td>Manual rollback</td>
-            <td>GitOps rollback</td>
+            <td>Rollback manual</td>
+            <td>Rollback GitOps</td>
           </tr>
         </tbody>
       </table>
-      <p class="footer-note">This table describes the candidate's working approach, not a claim about this specific site's production infrastructure.</p>
+      <p class="footer-note">Esta tabela descreve a abordagem de trabalho do candidato, não uma afirmação sobre a infraestrutura de produção deste site específico.</p>
     </div>
 
     <div class="page-card">
       <h2>Endpoints JSON Resume</h2>
       <ul class="page-list">
-        <li><a href="/cv.json">/cv.json</a> — default Portuguese resume</li>
-        <li><a href="/cv-en.json">/cv-en.json</a> — English resume</li>
-        <li><a href="/cv-fr.json">/cv-fr.json</a> — French resume</li>
-        <li><a href="/cv-ar.json">/cv-ar.json</a> — Arabic resume</li>
-        <li><a href="/cv-pt.json">/cv-pt.json</a> — Portuguese resume</li>
+        <li><a href="/cv.json">/cv.json</a> — currículo padrão em português</li>
+        <li><a href="/cv-en.json">/cv-en.json</a> — currículo em inglês</li>
+        <li><a href="/cv-fr.json">/cv-fr.json</a> — currículo em francês</li>
+        <li><a href="/cv-ar.json">/cv-ar.json</a> — currículo em árabe</li>
+        <li><a href="/cv-pt.json">/cv-pt.json</a> — currículo em português</li>
       </ul>
     </div>
   </main>
 
   <footer class="cv-footer">
-    <p class="footer-note">Static site, no backend — <a href="/pt/">Back to home</a></p>
+    <p class="footer-note">Site estático, sem backend — <a href="/pt/">Voltar ao início</a></p>
   </footer>
 
 </div>

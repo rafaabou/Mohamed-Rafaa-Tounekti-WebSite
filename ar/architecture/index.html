@@ -33,36 +33,36 @@
   <main>
     <div class="page-card">
       <h2>موقع المحفظة الثابت</h2>
-      <p>This portfolio site is fully static. The browser renders the page from static HTML, CSS and JavaScript, and the Cloudflare edge serves the same static assets to visitors worldwide. There is no backend serving the site itself, no database and no session layer.</p>
+      <p>هذا الموقع للمحفظة ثابت بالكامل. يعرض المتصفح الصفحة من HTML وCSS وJavaScript ثابتة، وتقدم حافة Cloudflare نفس الملفات الثابتة للزوار حول العالم. لا يوجد خادم خلفي يخدم الموقع نفسه، ولا قاعدة بيانات، ولا طبقة جلسات.</p>
       <ul class="page-list">
-        <li><strong>Browser</strong> renders the static page markup.</li>
-        <li><strong>Cloudflare edge</strong> serves the static assets.</li>
-        <li><strong>JSON Resume</strong> endpoints (<code>cv.json</code> plus localized variants) are static JSON files, with Portuguese as the default locale.</li>
-        <li><strong>PDFs</strong> are pre-generated in <code>assets/cv/</code> and downloaded per locale, with Portuguese as the default locale.</li>
-        <li><strong>vCard</strong> and <strong>QR assets</strong> live in <code>assets/</code> as static files.</li>
+        <li>يعرض <strong>المتصفح</strong> بنية الصفحة الثابتة.</li>
+        <li>تقدم <strong>حافة Cloudflare</strong> الملفات الثابتة.</li>
+        <li><strong>JSON Resume</strong> endpoints (<code>cv.json</code> والنسخ المترجمة) هي ملفات JSON ثابتة، والبرتغالية هي اللغة الافتراضية.</li>
+        <li><strong>PDFs</strong> تُنشأ مسبقًا في <code>assets/cv/</code> وتُنزّل حسب اللغة، والبرتغالية هي اللغة الافتراضية.</li>
+        <li>توجد <strong>vCard</strong> و<strong>رموز QR</strong> في <code>assets/</code> كملفات ثابتة.</li>
       </ul>
     </div>
 
     <div class="page-card">
       <h2>ضوابط الأمان المطبقة</h2>
       <ul class="page-list">
-        <li>Strict Content Security Policy delivered via the page meta tag and the <code>_headers</code> file.</li>
-        <li>Subresource Integrity (SRI) on the external Font Awesome stylesheet.</li>
-        <li>Security headers file at the repository root: nosniff, frame denial, referrer policy, permissions policy and HSTS.</li>
-        <li>Security contact file at <code>/.well-known/security.txt</code>.</li>
-        <li>Privacy notice at <a href="/ar/privacy/">/privacy/</a>.</li>
-        <li>No backend session or database; storage-safe JavaScript bootstrap only.</li>
+        <li>سياسة أمان محتوى صارمة (CSP) تُسلّم عبر وسم meta في الصفحة وملف <code>_headers</code>.</li>
+        <li>Subresource Integrity (SRI) على ملف أنماط Font Awesome الخارجي.</li>
+        <li>ملف ترويسات أمان في جذر المستودع: nosniff ومنع الإطارات وreferrer policy وpermissions policy وHSTS.</li>
+        <li>ملف جهة اتصال الأمان في <code>/.well-known/security.txt</code>.</li>
+        <li>إشعار الخصوصية في <a href="/ar/privacy/">/privacy/</a>.</li>
+        <li>لا جلسة ولا قاعدة بيانات في الخلفية؛ فقط تهيئة JavaScript آمنة للتخزين.</li>
       </ul>
     </div>
 
     <div class="page-card">
       <h2>المستودع وملفات PDF وبطاقة vCard ورموز QR</h2>
-      <p>The source of truth is the GitHub repository; the published site is built from the same static files.</p>
+      <p>المصدر الأساسي هو مستودع GitHub؛ والموقع المنشور يُبنى من نفس الملفات الثابتة.</p>
       <ul class="page-list">
-        <li><a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">GitHub repository</a> hosts the source.</li>
-        <li><code>assets/cv/</code> holds the four pre-generated localized PDFs.</li>
-        <li><code>assets/contact/</code> holds the downloadable vCard.</li>
-        <li><code>assets/qr/</code> holds QR codes for WhatsApp, website, LinkedIn and repository.</li>
+        <li><a href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer">مستودع GitHub</a> يستضيف الكود المصدر.</li>
+        <li><code>assets/cv/</code> يحتوي على ملفات PDF المترجمة الأربعة المنشأة مسبقًا.</li>
+        <li><code>assets/contact/</code> يحتوي على vCard القابل للتنزيل.</li>
+        <li><code>assets/qr/</code> يحتوي على رموز QR لـ WhatsApp والموقع وLinkedIn والمستودع.</li>
       </ul>
     </div>
 
@@ -71,51 +71,51 @@
       <table class="comparison-table">
         <thead>
           <tr>
-            <th scope="col">Area</th>
+            <th scope="col">المجال</th>
             <th scope="col">Manual</th>
-            <th scope="col">Automated</th>
+            <th scope="col">آلي</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Deployment</td>
-            <td>Ad-hoc server changes</td>
-            <td>Versioned IaC</td>
+            <td>النشر</td>
+            <td>تغييرات خادم ارتجالية</td>
+            <td>IaC بإصدارات</td>
           </tr>
           <tr>
-            <td>Image security</td>
-            <td>Unscanned images</td>
-            <td>Pipeline security gates (Trivy, GitLeaks, Semgrep)</td>
+            <td>أمان الصور</td>
+            <td>صور غير مفحوصة</td>
+            <td>بوابات أمان خط الأنابيب (Trivy, GitLeaks, Semgrep)</td>
           </tr>
           <tr>
-            <td>Secrets</td>
-            <td>Unmanaged secrets</td>
-            <td>Centralized secret management</td>
+            <td>الأسرار</td>
+            <td>أسرار غير مُدارة</td>
+            <td>إدارة مركزية للأسرار</td>
           </tr>
           <tr>
             <td>Rollback</td>
-            <td>Manual rollback</td>
-            <td>GitOps rollback</td>
+            <td>تراجع يدوي</td>
+            <td>تراجع GitOps</td>
           </tr>
         </tbody>
       </table>
-      <p class="footer-note">This table describes the candidate's working approach, not a claim about this specific site's production infrastructure.</p>
+      <p class="footer-note">يصف هذا الجدول منهج عمل المرشح، وليس ادعاءً عن البنية الإنتاجية لهذا الموقع تحديدًا.</p>
     </div>
 
     <div class="page-card">
       <h2>نقاط نهاية JSON Resume</h2>
       <ul class="page-list">
-        <li><a href="/cv.json">/cv.json</a> — default Portuguese resume</li>
-        <li><a href="/cv-en.json">/cv-en.json</a> — English resume</li>
-        <li><a href="/cv-fr.json">/cv-fr.json</a> — French resume</li>
-        <li><a href="/cv-ar.json">/cv-ar.json</a> — Arabic resume</li>
-        <li><a href="/cv-pt.json">/cv-pt.json</a> — Portuguese resume</li>
+        <li><a href="/cv.json">/cv.json</a> — السيرة الافتراضية بالبرتغالية</li>
+        <li><a href="/cv-en.json">/cv-en.json</a> — السيرة بالإنجليزية</li>
+        <li><a href="/cv-fr.json">/cv-fr.json</a> — السيرة بالفرنسية</li>
+        <li><a href="/cv-ar.json">/cv-ar.json</a> — السيرة بالعربية</li>
+        <li><a href="/cv-pt.json">/cv-pt.json</a> — السيرة بالبرتغالية</li>
       </ul>
     </div>
   </main>
 
   <footer class="cv-footer">
-    <p class="footer-note">Static site, no backend — <a href="/ar/">Back to home</a></p>
+    <p class="footer-note">موقع ثابت، بدون خادم خلفي — <a href="/ar/">العودة إلى الرئيسية</a></p>
   </footer>
 
 </div>

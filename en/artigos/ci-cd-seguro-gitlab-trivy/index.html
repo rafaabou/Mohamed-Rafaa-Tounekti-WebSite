@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://devops-devsecops.kdns.fr/en/artigos/ci-cd-seguro-gitlab-trivy/" />
-  <title>CI/CD seguro com GitLab, Trivy e GitLeaks · Mohamed Rafaa Tounekti</title>
-  <meta name="description" content="Guia prático de DevSecOps: gates de segurança no GitLab CI/CD com GitLeaks, Semgrep e Trivy, SBOM, Cosign e DefectDojo — sem bloquear o time de desenvolvimento." />
+  <title>Secure CI/CD with GitLab, Trivy and GitLeaks · Mohamed Rafaa Tounekti</title>
+  <meta name="description" content="Practical DevSecOps guide: security gates in GitLab CI/CD with GitLeaks, Semgrep and Trivy, SBOM, Cosign and DefectDojo — without blocking the development team." />
   <meta name="author" content="Mohamed Rafaa Tounekti" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
@@ -41,30 +41,30 @@
 
   <main>
     <div class="page-card">
-      <h2>CI/CD seguro com GitLab, Trivy e GitLeaks</h2>
-      <p>Um pipeline rápido que publica qualquer coisa não é um problema de velocidade — é um problema de confiança. Este guia mostra como adicionar gates de segurança ao GitLab CI/CD sem travar o fluxo do time: segredos vazados, código vulnerável e imagens inseguras são bloqueados antes do staging, com relatório para corrigir.</p>
-      <p>É a abordagem usada em pipelines reais de produção: descoberta contínua, bloqueio por limiar (threshold) e rastreamento centralizado das correções.</p>
+      <h2>Secure CI/CD with GitLab, Trivy and GitLeaks</h2>
+      <p>A fast pipeline that publishes anything is not a speed problem — it is a trust problem. This guide shows how to add security gates to GitLab CI/CD without slowing the team down: leaked secrets, vulnerable code, and insecure images are blocked before staging, with a report to fix them.</p>
+      <p>This is the approach used in real production pipelines: continuous discovery, threshold-based blocking, and centralized tracking of fixes.</p>
     </div>
 
     <div class="page-card">
-      <h2>O problema</h2>
+      <h2>The problem</h2>
       <ul class="page-list">
-        <li>Sem scan, uma imagem vulnerável chega ao staging sem ninguém perceber.</li>
-        <li>Segredos commitados por engano ficam no histórico do Git para sempre.</li>
-        <li>Relatórios espalhados (um JSON aqui, outro ali) não viram correção.</li>
+        <li>Without scanning, a vulnerable image reaches staging unnoticed.</li>
+        <li>Secrets committed by accident stay in Git history forever.</li>
+        <li>Scattered reports (one JSON here, another there) never become fixes.</li>
       </ul>
     </div>
 
     <div class="page-card">
-      <h2>Etapas do pipeline</h2>
+      <h2>Pipeline stages</h2>
       <ul class="page-list">
-        <li><strong>Segredos — GitLeaks:</strong> falha o job se detectar credencial no diff. Comece em modo “warning” por uma semana para medir ruído, depois bloqueie.</li>
-        <li><strong>SAST — Semgrep:</strong> regras versionadas no repositório, com baseline para dívida antiga.</li>
-        <li><strong>Build da imagem:</strong> gerar a imagem e um SBOM (lista de componentes) junto.</li>
-        <li><strong>Scan de imagem — Trivy:</strong> procurar CVEs no sistema e nas dependências da imagem.</li>
-        <li><strong>Gate por limiar:</strong> o job falha se severidade crítica (ou o número combinado) passar do limite definido — exemplo abaixo.</li>
-        <li><strong>Assinatura — Cosign:</strong> assinar apenas imagens aprovadas; o cluster só roda imagem assinada.</li>
-        <li><strong>Correção centralizada — DefectDojo:</strong> importar os relatórios de cada scan para um único lugar, com dono e prazo.</li>
+        <li><strong>Secrets — GitLeaks:</strong> fails the job if it detects a credential in the diff. Start in “warning” mode for a week to measure noise, then enforce blocking.</li>
+        <li><strong>SAST — Semgrep:</strong> rules versioned in the repository, with a baseline for legacy debt.</li>
+        <li><strong>Image build:</strong> generate the image and an SBOM (component inventory) together.</li>
+        <li><strong>Image scan — Trivy:</strong> look for CVEs in the operating system and image dependencies.</li>
+        <li><strong>Threshold gate:</strong> the job fails if critical severity (or the agreed count) exceeds the defined limit — example below.</li>
+        <li><strong>Signing — Cosign:</strong> sign only approved images; the cluster runs signed images only.</li>
+        <li><strong>Centralized remediation — DefectDojo:</strong> import every scan report into one place, with an owner and a deadline.</li>
       </ul>
       <div class="terminal">
 <pre>container_scan:
@@ -76,39 +76,39 @@
     - trivy image --severity HIGH,CRITICAL --exit-code 1 $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
   allow_failure: false</pre>
       </div>
-      <p class="footer-note">Exemplo ilustrativo: ajuste severidade, registro e política ao seu ambiente. O ponto importante é o gate ser código versionado, não configuração manual no runner.</p>
+      <p class="footer-note">Illustrative example: adjust severity, registry, and policy to your environment. The key point is that the gate is versioned code, not manual runner configuration.</p>
     </div>
 
     <div class="page-card">
-      <h2>Validação pós-provisionamento (anti-drift)</h2>
-      <p>Segurança também é saber se a infraestrutura continua como foi declarada. Depois de cada ciclo de provisionamento (Terraform/Ansible), rode testes automatizados de validação do estado real. Drift detectado no pipeline é corrigido antes de virar incidente — esta etapa fecha o ciclo “declarado × real”.</p>
+      <h2>Post-provisioning validation (anti-drift)</h2>
+      <p>Security also means knowing whether infrastructure still matches its declaration. After each provisioning cycle (Terraform/Ansible), run automated tests that validate the real state. Drift detected in the pipeline is fixed before it becomes an incident — this step closes the “declared vs. real” loop.</p>
     </div>
 
     <div class="page-card">
-      <h2>Checklist mínimo</h2>
+      <h2>Minimum checklist</h2>
       <ul class="page-list">
-        <li>GitLeaks bloqueando segredo conhecido no commit.</li>
-        <li>Semgrep com regras no repositório e baseline registrado.</li>
-        <li>Trivy escaneando imagem de cada build, gate com <code>exit-code</code>.</li>
-        <li>SBOM gerado por build; imagem promovida somente após aprovação.</li>
-        <li>Cosign assinando imagens liberadas; cluster recusando não assinadas.</li>
-        <li>DefectDojo recebendo todos os scans, com responsáveis definidos.</li>
-        <li>Testes de validação de infraestrutura após provisionar.</li>
+        <li>GitLeaks blocking known secrets in commits.</li>
+        <li>Semgrep rules in the repository with a recorded baseline.</li>
+        <li>Trivy scanning every build image, gated with <code>exit-code</code>.</li>
+        <li>SBOM generated per build; image promoted only after approval.</li>
+        <li>Cosign signing released images; cluster rejecting unsigned ones.</li>
+        <li>DefectDojo receiving every scan, with defined owners.</li>
+        <li>Infrastructure validation tests after provisioning.</li>
       </ul>
     </div>
 
     <div class="page-card">
-      <h2>Leitura relacionada</h2>
+      <h2>Related reading</h2>
       <ul class="page-list">
-        <li><a href="/en/case-studies/">Estudos de caso</a> — os pipelines e controles descritos acima em formato Problema → Intervenção → Resultado.</li>
-        <li><a href="/en/architecture/">Arquitetura deste site</a> — como este portfólio estático aplica CSP, SRI e headers.</li>
-        <li><a href="/en/">Início</a> — CV completo em português, inglês, francês e árabe, com PDF e JSON.</li>
+        <li><a href="/en/case-studies/">Case studies</a> — the pipelines and controls described above in Problem → Intervention → Result format.</li>
+        <li><a href="/en/architecture/">This site’s architecture</a> — how this static portfolio applies CSP, SRI, and headers.</li>
+        <li><a href="/en/">Home</a> — full CV in Portuguese, English, French, and Arabic, with PDF and JSON.</li>
       </ul>
     </div>
   </main>
 
   <footer class="cv-footer">
-    <p class="footer-note">Guia prático baseado em experiência real de CI/CD e DevSecOps — <a href="/en/">Voltar ao início</a></p>
+    <p class="footer-note">Practical guide based on real CI/CD and DevSecOps experience — <a href="/en/">Back to home</a></p>
   </footer>
 
 </div>

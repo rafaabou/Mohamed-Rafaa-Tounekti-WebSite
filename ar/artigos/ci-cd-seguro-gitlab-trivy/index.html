@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://devops-devsecops.kdns.fr/ar/artigos/ci-cd-seguro-gitlab-trivy/" />
-  <title>CI/CD seguro com GitLab, Trivy e GitLeaks · محمد رافع التونكتي</title>
-  <meta name="description" content="Guia prático de DevSecOps: gates de segurança no GitLab CI/CD com GitLeaks, Semgrep e Trivy, SBOM, Cosign e DefectDojo — sem bloquear o time de desenvolvimento." />
+  <title>CI/CD آمن مع GitLab وTrivy وGitLeaks · محمد رافع التونكتي</title>
+  <meta name="description" content="دليل عملي في DevSecOps: بوابات أمان في GitLab CI/CD مع GitLeaks وSemgrep وTrivy وSBOM وCosign وDefectDojo — دون إعاقة فريق التطوير." />
   <meta name="author" content="Mohamed Rafaa Tounekti" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
@@ -41,30 +41,30 @@
 
   <main>
     <div class="page-card">
-      <h2>CI/CD seguro com GitLab, Trivy e GitLeaks</h2>
-      <p>Um pipeline rápido que publica qualquer coisa não é um problema de velocidade — é um problema de confiança. Este guia mostra como adicionar gates de segurança ao GitLab CI/CD sem travar o fluxo do time: segredos vazados, código vulnerável e imagens inseguras são bloqueados antes do staging, com relatório para corrigir.</p>
-      <p>É a abordagem usada em pipelines reais de produção: descoberta contínua, bloqueio por limiar (threshold) e rastreamento centralizado das correções.</p>
+      <h2>CI/CD آمن مع GitLab وTrivy وGitLeaks</h2>
+      <p>الخط السريع الذي ينشر أي شيء ليس مشكلة سرعة — بل مشكلة ثقة. يوضح هذا الدليل كيفية إضافة بوابات أمان إلى GitLab CI/CD دون إعاقة عمل الفريق: تُحظر الأسرار المسربة والكود الضعيف والصور غير الآمنة قبل staging، مع تقرير للإصلاح.</p>
+      <p>هذا هو النهج المستخدم في خطوط إنتاج حقيقية: اكتشاف مستمر، وحظر حسب الحدود، وتتبع مركزي للإصلاحات.</p>
     </div>
 
     <div class="page-card">
-      <h2>O problema</h2>
+      <h2>المشكلة</h2>
       <ul class="page-list">
-        <li>Sem scan, uma imagem vulnerável chega ao staging sem ninguém perceber.</li>
-        <li>Segredos commitados por engano ficam no histórico do Git para sempre.</li>
-        <li>Relatórios espalhados (um JSON aqui, outro ali) não viram correção.</li>
+        <li>بدون فحص، تصل الصورة الضعيفة إلى staging دون أن يلاحظ أحد.</li>
+        <li>الأسرار المُودعة بالخطأ تبقى في سجل Git إلى الأبد.</li>
+        <li>التقارير المشتتة (JSON هنا وآخر هناك) لا تتحول أبدًا إلى إصلاحات.</li>
       </ul>
     </div>
 
     <div class="page-card">
-      <h2>Etapas do pipeline</h2>
+      <h2>مراحل خط الأنابيب</h2>
       <ul class="page-list">
-        <li><strong>Segredos — GitLeaks:</strong> falha o job se detectar credencial no diff. Comece em modo “warning” por uma semana para medir ruído, depois bloqueie.</li>
-        <li><strong>SAST — Semgrep:</strong> regras versionadas no repositório, com baseline para dívida antiga.</li>
-        <li><strong>Build da imagem:</strong> gerar a imagem e um SBOM (lista de componentes) junto.</li>
-        <li><strong>Scan de imagem — Trivy:</strong> procurar CVEs no sistema e nas dependências da imagem.</li>
-        <li><strong>Gate por limiar:</strong> o job falha se severidade crítica (ou o número combinado) passar do limite definido — exemplo abaixo.</li>
-        <li><strong>Assinatura — Cosign:</strong> assinar apenas imagens aprovadas; o cluster só roda imagem assinada.</li>
-        <li><strong>Correção centralizada — DefectDojo:</strong> importar os relatórios de cada scan para um único lugar, com dono e prazo.</li>
+        <li><strong>الأسرار — GitLeaks:</strong> يُفشل المهمة إذا اكتشف بيانات اعتماد في الفرق. ابدأ بوضع «warning» لأسبوع لقياس الضوضاء، ثم احظر.</li>
+        <li><strong>SAST — Semgrep:</strong> قواعد مُصدرة في المستودع، مع خط أساس للدين القديم.</li>
+        <li><strong>بناء الصورة:</strong> توليد الصورة وSBOM (قائمة المكونات) معًا.</li>
+        <li><strong>فحص الصورة — Trivy:</strong> البحث عن CVE في النظام وتبعيات الصورة.</li>
+        <li><strong>بوابة حسب الحد:</strong> تفشل المهمة إذا تجاوزت الخطورة الحرجة (أو العدد المتفق عليه) الحد المحدد — مثال أدناه.</li>
+        <li><strong>التوقيع — Cosign:</strong> توقيع الصور المعتمدة فقط؛ يشغّل العنقود الصور الموقعة فقط.</li>
+        <li><strong>إصلاح مركزي — DefectDojo:</strong> استيراد تقارير كل فحص إلى مكان واحد، مع مسؤول وموعد نهائي.</li>
       </ul>
       <div class="terminal">
 <pre>container_scan:
@@ -76,39 +76,39 @@
     - trivy image --severity HIGH,CRITICAL --exit-code 1 $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
   allow_failure: false</pre>
       </div>
-      <p class="footer-note">Exemplo ilustrativo: ajuste severidade, registro e política ao seu ambiente. O ponto importante é o gate ser código versionado, não configuração manual no runner.</p>
+      <p class="footer-note">مثال توضيحي: اضبط الخطورة والسجل والسياسة حسب بيئتك. النقطة المهمة أن تكون البوابة كودًا مُصدرًا، لا إعدادًا يدويًا في المشغّل.</p>
     </div>
 
     <div class="page-card">
-      <h2>Validação pós-provisionamento (anti-drift)</h2>
-      <p>Segurança também é saber se a infraestrutura continua como foi declarada. Depois de cada ciclo de provisionamento (Terraform/Ansible), rode testes automatizados de validação do estado real. Drift detectado no pipeline é corrigido antes de virar incidente — esta etapa fecha o ciclo “declarado × real”.</p>
+      <h2>التحقق بعد التزويد (مضاد للانحراف)</h2>
+      <p>الأمان يعني أيضًا معرفة ما إذا كانت البنية مطابقة لما أُعلن. بعد كل دورة تزويد (Terraform/Ansible)، شغّل اختبارات آلية للتحقق من الحالة الحقيقية. الانحراف المكتشف في الخط يُصلح قبل أن يصبح حادثًا — هذه الخطوة تغلق دورة «المُعلن × الواقعي».</p>
     </div>
 
     <div class="page-card">
-      <h2>Checklist mínimo</h2>
+      <h2>قائمة تحقق دنيا</h2>
       <ul class="page-list">
-        <li>GitLeaks bloqueando segredo conhecido no commit.</li>
-        <li>Semgrep com regras no repositório e baseline registrado.</li>
-        <li>Trivy escaneando imagem de cada build, gate com <code>exit-code</code>.</li>
-        <li>SBOM gerado por build; imagem promovida somente após aprovação.</li>
-        <li>Cosign assinando imagens liberadas; cluster recusando não assinadas.</li>
-        <li>DefectDojo recebendo todos os scans, com responsáveis definidos.</li>
-        <li>Testes de validação de infraestrutura após provisionar.</li>
+        <li>GitLeaks يحظر الأسرار المعروفة في الإيداعات.</li>
+        <li>Semgrep بقواعد في المستودع وخط أساس مسجل.</li>
+        <li>Trivy يفحص صورة كل بناء، مع بوابة <code>exit-code</code>.</li>
+        <li>SBOM يُولّد لكل بناء؛ تُرقّى الصورة بعد الاعتماد فقط.</li>
+        <li>Cosign يوقّع الصور المحررة؛ والعنقود يرفض غير الموقعة.</li>
+        <li>DefectDojo يستقبل كل الفحوصات، مع مسؤولين محددين.</li>
+        <li>اختبارات تحقق من البنية بعد التزويد.</li>
       </ul>
     </div>
 
     <div class="page-card">
-      <h2>Leitura relacionada</h2>
+      <h2>قراءة ذات صلة</h2>
       <ul class="page-list">
-        <li><a href="/ar/case-studies/">Estudos de caso</a> — os pipelines e controles descritos acima em formato Problema → Intervenção → Resultado.</li>
-        <li><a href="/ar/architecture/">Arquitetura deste site</a> — como este portfólio estático aplica CSP, SRI e headers.</li>
-        <li><a href="/ar/">Início</a> — CV completo em português, inglês, francês e árabe, com PDF e JSON.</li>
+        <li><a href="/ar/case-studies/">Estudos de caso</a> — الخطوط والضوابط الموصوفة أعلاه بصيغة المشكلة → التدخل → النتيجة.</li>
+        <li><a href="/ar/architecture/">Arquitetura deste site</a> — كيف يطبق هذا الموقع الثابت CSP وSRI والترويسات.</li>
+        <li><a href="/ar/">Início</a> — سيرة كاملة بالبرتغالية والإنجليزية والفرنسية والعربية، مع PDF وJSON.</li>
       </ul>
     </div>
   </main>
 
   <footer class="cv-footer">
-    <p class="footer-note">Guia prático baseado em experiência real de CI/CD e DevSecOps — <a href="/ar/">Voltar ao início</a></p>
+    <p class="footer-note">دليل عملي مبني على خبرة حقيقية في CI/CD وDevSecOps — <a href="/ar/">العودة إلى الرئيسية</a></p>
   </footer>
 
 </div>
