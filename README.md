@@ -6,7 +6,7 @@ A static, multilingual CV and portfolio site built with vanilla HTML, CSS, and J
 
 Read the repository in this order:
 
-1. `index.html` — page structure and the IDs used by translations and behavior.
+1. `index.html` — page structure and the IDs used by translations and behavior. The `pt/`, `en/`, `fr/`, and `ar/` folders contain generated copies of this page for language URLs; regenerate them after changing the template.
 2. `js/translations.js` — all user-facing text in Portuguese, English, French, and Arabic.
 3. `js/script.js` — language switching, theme persistence, downloads, and animations.
 4. `css/style.css` — screen and print styles.
@@ -18,7 +18,8 @@ Read the repository in this order:
 ## Repository map
 
 ```text
-index.html                  — main page
+index.html                  — main page (defaults to Portuguese)
+pt/, en/, fr/, ar/          — generated language home pages
 architecture/               — deployment and security overview
 case-studies/               — Problem → Intervention → Result highlights
 privacy/                    — privacy notice
@@ -31,6 +32,7 @@ js/terminal.js              — terminal page behavior
 assets/cv/                  — pre-generated PDFs
 assets/qr/                  — QR code SVGs
 assets/contact/             — downloadable vCard
+assets/og/                  — social preview images (1200×630, one per language)
 cv.json                     — default JSON Resume in Portuguese
 cv-{en,fr,ar,pt}.json       — localized JSON Resume variants
 llms.txt                    — concise machine-readable profile
@@ -45,6 +47,7 @@ _headers                    — security headers for supported static hosts
 | Area | Tool / file | Owner role | Change rule |
 |---|---|---|---|
 | Page structure | `index.html` | Frontend maintainer | Keep element IDs stable; update cache query versions when linked assets change. |
+| Language home pages | `pt/`, `en/`, `fr/`, `ar/` | Frontend maintainer | Regenerate from `index.html` after template changes; each copy needs its own `<base>`, canonical, and OG image. |
 | Translations | `js/translations.js` | Content maintainer | Update all four language blocks together. |
 | Runtime behavior | `js/script.js` | Frontend maintainer | Keep storage access guarded and avoid new global dependencies. |
 | Print output | `css/style.css` | Frontend maintainer | Preserve the two-page A4 print layout. |

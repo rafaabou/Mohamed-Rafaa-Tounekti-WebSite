@@ -4,7 +4,8 @@
 
 ## Key architecture
 
-- **`index.html`** — template with `id=` attributes on every translatable element
+- **`index.html`** — template with `id=` attributes on every translatable element; `pt/`, `en/`, `fr/`, `ar/index.html` are generated copies for language URLs (with `<base href="../">`) — regenerate them after template edits
+- **`assets/og/og-<lang>.png`** — 1200×630 social preview images, one per language
 - **`js/translations.js`** — single `const i18n = { en, fr, ar, pt }` object
 - **`js/script.js`** — IIFE that calls `applyLang(lang)`, which reads `i18n[lang]` and writes DOM via `setText(id, val)`
 - **`css/style.css`** — screen styles + `@media print` at the bottom

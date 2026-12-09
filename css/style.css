@@ -240,6 +240,45 @@ body.rtl .name-title {
 
 .footer-api a { color: var(--accent-dim); }
 
+/* ── Availability + live BRT clock (screen only) ── */
+.availability {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.7rem 0 0;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--lang-btn-border);
+  border-radius: 40px;
+  background: var(--lang-btn-bg);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.avail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex: 0 0 auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avail-dot { animation: avail-pulse 2s ease-in-out infinite; }
+}
+@keyframes avail-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.avail-clock { color: var(--text-muted); font-weight: 400; }
+
+/* ── Recruiter FAQ (screen only) ── */
+.faq-card { margin-bottom: 1.6rem; }
+.faq-card details { border-top: 1px solid var(--border-color); padding: 0.55rem 0; }
+.faq-card details:first-of-type { border-top: 0; }
+.faq-card summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
+.faq-card summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.faq-card p { margin: 0.45rem 0 0.2rem; color: var(--text-secondary); line-height: 1.55; font-size: 0.92rem; }
+
 /* ── Contact row ── */
 .contact-row {
   display: flex;
@@ -908,6 +947,8 @@ body.rtl .name-title {
   /* footer visible in print; developer API helper and screen-only hero are hidden */
   .footer-api { display: none; }
   .hero-value { display: none; }
+  .availability { display: none; }
+  .faq-card { display: none; }
   .cv-footer {
     margin-top: 5pt;
     border-top: 0.5pt solid #ccc;

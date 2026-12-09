@@ -7,14 +7,45 @@
     try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  /* ── Current language (pt-BR by default, explicit choice wins) ── */
+  /* ── Current language (URL /<lang>/ wins, then ?lang=, then saved, else pt-BR) ── */
+  function langFromPath() {
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    return Object.prototype.hasOwnProperty.call(i18n, seg) ? seg : null;
+  }
+  function langFromQuery() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      return Object.prototype.hasOwnProperty.call(i18n, q) ? q : null;
+    } catch (e) { return null; }
+  }
   var storedLang = getStore('cv-lang');
-  let currentLang = Object.prototype.hasOwnProperty.call(i18n, storedLang) ? storedLang : 'pt';
+  let currentLang = langFromPath() || langFromQuery() ||
+    (Object.prototype.hasOwnProperty.call(i18n, storedLang) ? storedLang : 'pt');
+
+  /* ── Live São Paulo (BRT) clock ── */
+  var clockTimer = null;
+  function updateClock() {
+    var el = document.getElementById('brt-clock');
+    if (!el) return;
+    var locale = currentLang === 'pt' ? 'pt-BR' : currentLang === 'fr' ? 'fr-FR' : currentLang === 'ar' ? 'ar-EG' : 'en-US';
+    try {
+      var time = new Intl.DateTimeFormat(locale, { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).format(new Date());
+      el.textContent = '· São Paulo ' + time + ' BRT';
+    } catch (e) { el.textContent = ''; }
+  }
 
   /* ── I18n: apply translations to DOM ── */
-  function applyLang(lang) {
+  function applyLang(lang, updateUrl) {
     currentLang = lang;
     setStore('cv-lang', lang);
+
+    /* keep home language URLs in sync when switching with the buttons */
+    if (updateUrl && location.protocol.indexOf('http') === 0) {
+      var first = location.pathname.split('/').filter(Boolean)[0];
+      if (!first || Object.prototype.hasOwnProperty.call(i18n, first)) {
+        try { history.pushState(null, '', '/' + lang + '/'); } catch (e) {}
+      }
+    }
 
     const t = i18n[lang];
     if (!t) return;
@@ -31,6 +62,7 @@
 
     /* name */
     setText('name-text', t.nameText);
+    document.title = t.pageTitle || document.title;
 
     /* name badge */
     var badgeEl = document.getElementById('badge');
@@ -174,6 +206,19 @@
     setText('nav-cli', t.navCli);
     setText('nav-case-studies', t.navCaseStudies);
     setText('nav-privacy', t.navPrivacy);
+    setText('availability-text', t.availabilityText);
+
+    /* recruiter FAQ */
+    setText('faq-title', t.faqTitle);
+    setText('faq-work-q', t.faqWorkQ);
+    setText('faq-work-a', t.faqWorkA);
+    setText('faq-remote-q', t.faqRemoteQ);
+    setText('faq-remote-a', t.faqRemoteA);
+    setText('faq-level-q', t.faqLevelQ);
+    setText('faq-level-a', t.faqLevelA);
+    setText('faq-langs-q', t.faqLangsQ);
+    setText('faq-langs-a', t.faqLangsA);
+    updateClock();
 
     /* JSON Resume link follows the active locale */
     var apiLink = document.getElementById('cvApiLink');
@@ -218,7 +263,7 @@
   /* ── Language switcher ── */
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyLang(this.dataset.lang);
+      applyLang(this.dataset.lang, true);
     });
   });
 
@@ -246,6 +291,8 @@
   /* ── Init ── */
   applyLang(currentLang);
   observeFadeIn();
+  updateClock();
+  clockTimer = setInterval(updateClock, 20000);
 
   /* ── Photo lightbox ── */
   var photo = document.querySelector('.profile-photo img');
