@@ -200,6 +200,16 @@
       pdfLink.setAttribute('download', 'Mohamed-Rafaa-Tounekti-CV-' + lang + '.pdf');
     }
 
+    /* mobile sticky CTA */
+    setText('mobile-wa-label', t.qrWhatsapp);
+    var mobileWa = document.getElementById('mobileWhatsapp');
+    if (mobileWa) mobileWa.href = 'https://wa.me/5511929017154?text=' + encodeURIComponent(t.whatsappMsg);
+    var mobilePdf = document.getElementById('mobilePdf');
+    if (mobilePdf && pdfLink) {
+      mobilePdf.href = pdfLink.href;
+      mobilePdf.setAttribute('download', pdfLink.getAttribute('download') || '');
+    }
+
     var vcardLink = document.getElementById('downloadVcard');
     if (vcardLink) vcardLink.setAttribute('aria-label', t.downloadVcard);
 

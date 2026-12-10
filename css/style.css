@@ -327,6 +327,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .role-btn:hover { background: var(--lang-btn-hover); }
 .role-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ── Mobile sticky CTA (mobile only) ── */
+.mobile-cta { display: none; }
 [data-role] { transition: opacity 0.25s ease, filter 0.25s ease; }
 [data-role].is-dim { opacity: 0.32; filter: saturate(0.4); }
 
@@ -734,10 +737,42 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* ── Responsive ── */
 @media (max-width: 850px) {
+  body { padding-bottom: 74px; }
   .grid-2 {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
   }
+  .main-content { order: -1; }
+  .sidebar { order: 0; }
+  .mobile-cta {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 999;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: var(--bg-wrapper);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+  }
+  .mobile-cta a {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--lang-btn-border);
+    background: var(--lang-btn-bg);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mobile-cta a.mobile-cta-wa { background: #22c55e; border-color: #22c55e; color: #fff; }
   .name-title {
     flex-direction: column;
     align-items: start;
@@ -766,16 +801,35 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .cv-wrapper {
     padding: 1rem;
   }
+  .name-title h1 { font-size: 1.9rem; }
+  .name-title .badge { font-size: 0.85rem; padding: 0.25rem 0.8rem; line-height: 1.35; }
+  .hero-value { font-size: 1rem; }
+  .profile-photo img { width: 96px; height: 96px; }
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    border-radius: 20px;
+  }
+  .contact-row a, .contact-row span {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+    min-width: 0;
+  }
+  .contact-row a { overflow-wrap: anywhere; }
+  .contact-row > a:nth-child(3),
+  .contact-row > a:nth-child(7) { display: none; }
   .qr-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
   .qr-item {
-    padding: 0.3rem 0.5rem;
-    font-size: 0.7rem;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.72rem;
   }
   .qr-item img {
-    width: 64px;
-    height: 64px;
+    width: 52px;
+    height: 52px;
   }
   .exp-header {
     flex-direction: column;
@@ -1010,6 +1064,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .proof-strip { display: none; }
   .proof-basis { display: none; }
   .role-filter { display: none; }
+  .mobile-cta { display: none !important; }
+  .main-content { order: 0 !important; }
+  .sidebar { order: 0 !important; }
   .skip-link { display: none; }
   [data-role].is-dim { opacity: 1 !important; filter: none !important; }
   .faq-card { display: none; }
