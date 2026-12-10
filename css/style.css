@@ -281,6 +281,7 @@ body.rtl .name-title {
   color: var(--text-secondary);
 }
 .proof-item strong { color: var(--accent); font-size: 1.05rem; }
+.proof-basis { margin: 0.35rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
 
 /* ── Skip link + focus visibility ── */
 .skip-link {
@@ -1007,6 +1008,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .hero-value { display: none; }
   .availability { display: none; }
   .proof-strip { display: none; }
+  .proof-basis { display: none; }
   .role-filter { display: none; }
   .skip-link { display: none; }
   [data-role].is-dim { opacity: 1 !important; filter: none !important; }
@@ -1028,7 +1030,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   body.rtl .exp-desc li::before { left: auto; right: 0; }
 
   /* FR/PT run slightly long: tighten bullets a touch */
-  html[lang="fr"] .exp-desc li, html[lang="pt-BR"] .exp-desc li { line-height: 1.12; }
+  html[lang="fr"] .exp-desc li, html[lang="pt-BR"] .exp-desc li { line-height: 1.08; }
 
   /* PT/AR have the longest combined location/work text: keep the contact pill
      on two lines so the footer still fits on page 2 */
@@ -1046,7 +1048,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   html[lang="en"] .edu-item .meta { font-size: 9pt; }
   html[lang="en"] .exp-header .role { font-size: 12.5pt; }
   html[lang="en"] .exp-header .company { font-size: 10.5pt; }
-  html[lang="en"] .exp-desc li { font-size: 9.5pt; line-height: 1.2; padding: 0.5pt 0 0.5pt 7pt; }
+  html[lang="en"] .exp-desc li { font-size: 9.5pt; line-height: 1.15; padding: 0.5pt 0 0.5pt 7pt; }
   html[lang="en"] .exp-desc .tech-stack span { font-size: 9pt; padding: 0.5pt 3pt; }
   html[lang="en"] .exp-block { margin-bottom: 5pt; }
   html[lang="en"] .cv-footer { font-size: 9pt; }

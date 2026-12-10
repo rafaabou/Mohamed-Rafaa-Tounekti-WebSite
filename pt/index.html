@@ -89,7 +89,7 @@
 }
 </script>
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/css/style.css?v=22" />
+  <link rel="stylesheet" href="/css/style.css?v=24" />
 </head>
 <body>
 <a class="skip-link" href="#exp-container" id="skip-link">Pular para o conteúdo</a>
@@ -120,6 +120,7 @@
       <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">quedas não planejadas (regras de alerta)</span></span>
       <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">tamanho das imagens Docker</span></span>
     </div>
+    <p class="proof-basis" id="proof-basis">Baseado em experiência anterior em produção</p>
   </div>
 
   <!-- contact -->
@@ -153,26 +154,6 @@
     </a>
   </div>
 
-  <!-- recruiter FAQ (screen only) -->
-  <section class="profile-card faq-card fade-in" aria-labelledby="faq-title">
-    <h3><i class="fas fa-question-circle icon-left"></i> <span id="faq-title">Perguntas de recrutadores</span></h3>
-    <details open>
-      <summary id="faq-work-q">Posso te contratar no Brasil?</summary>
-      <p id="faq-work-a">Sim. Tenho autorização completa para trabalhar no Brasil — CPF e CTPS prontos para contratos CLT. Os números dos documentos nunca são publicados neste site.</p>
-    </details>
-    <details>
-      <summary id="faq-remote-q">Você trabalha remotamente?</summary>
-      <p id="faq-remote-a">Sim. Baseado em São Paulo (UTC−3), disponível para vagas remotas no Brasil e internacionalmente, para vagas híbridas em São Paulo e aberto a conversar sobre oportunidades interessantes em outros locais.</p>
-    </details>
-    <details>
-      <summary id="faq-level-q">Qual é o seu nível?</summary>
-      <p id="faq-level-a">Engenheiro DevOps & DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
-    </details>
-    <details>
-      <summary id="faq-langs-q">Em quais idiomas você trabalha?</summary>
-      <p id="faq-langs-a">Português (básico, A2 — em aprendizado), inglês e francês (profissional) e árabe (nativo). Este site está disponível nos quatro idiomas.</p>
-    </details>
-  </section>
 
   <!-- role filter (screen only) -->
   <div class="role-filter fade-in" role="group" aria-label="Highlight by role">
@@ -218,7 +199,7 @@
           <div class="skill-label text-muted" id="containers-label">Containers & Orchestration</div>
 
         <div class="skill-tags">
-          <span class="skill-tag highlight">Docker</span>
+          <span class="skill-tag">Docker</span>
           <span class="skill-tag highlight">Kubernetes</span>
           <span class="skill-tag">Helm</span>
           <span class="skill-tag">Kustomize</span>
@@ -315,7 +296,7 @@
       <div class="profile-card fade-in">
         <h3><i class="fas fa-language icon-left"></i> <span id="lang-title">Languages</span></h3>
         <div class="lang-item"><span class="lang-name" id="lang-arabic-name">Arabic</span><span class="lang-level" id="lang-arabic-level">Native</span></div>
-        <div class="lang-item"><span class="lang-name" id="lang-french-name">French</span><span class="lang-level" id="lang-french-level">Fluent</span></div>
+        <div class="lang-item"><span class="lang-name" id="lang-french-name">French</span><span class="lang-level" id="lang-french-level">Professional</span></div>
         <div class="lang-item"><span class="lang-name" id="lang-english-name">English</span><span class="lang-level" id="lang-english-level">Professional</span></div>
         <div class="lang-item"><span class="lang-name" id="lang-portuguese-name">Portuguese</span><span class="lang-level" id="lang-portuguese-level">Basic / Learning (A2)</span></div>
       </div>
@@ -357,6 +338,28 @@
 
   </div><!-- end grid -->
 
+  <!-- recruiter FAQ (screen only) -->
+  <section class="profile-card faq-card fade-in" aria-labelledby="faq-title">
+    <h3><i class="fas fa-question-circle icon-left"></i> <span id="faq-title">Perguntas de recrutadores</span></h3>
+    <details open>
+      <summary id="faq-work-q">Posso te contratar no Brasil?</summary>
+      <p id="faq-work-a">Sim. Tenho autorização completa para trabalhar no Brasil — CPF e CTPS prontos para contratos CLT. Os números dos documentos nunca são publicados neste site.</p>
+    </details>
+    <details>
+      <summary id="faq-remote-q">Você trabalha remotamente?</summary>
+      <p id="faq-remote-a">Sim. Baseado em São Paulo (UTC−3), disponível para vagas remotas no Brasil e internacionalmente, para vagas híbridas em São Paulo e aberto a conversar sobre oportunidades interessantes em outros locais.</p>
+    </details>
+    <details>
+      <summary id="faq-level-q">Qual é o seu nível?</summary>
+      <p id="faq-level-a">Engenheiro DevOps & DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
+    </details>
+    <details>
+      <summary id="faq-langs-q">Em quais idiomas você trabalha?</summary>
+      <p id="faq-langs-a">Português (básico, A2 — em aprendizado), inglês e francês (profissional) e árabe (nativo). Este site está disponível nos quatro idiomas.</p>
+    </details>
+  </section>
+
+
   <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Aberto a vagas Cloud Native Platform / DevOps & DevSecOps</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
 
   <div class="cv-footer">
@@ -374,7 +377,7 @@
 
 </div><!-- end cv-wrapper -->
 
-<script src="/js/translations.js?v=22"></script>
-<script src="/js/script.js?v=21"></script>
+<script src="/js/translations.js?v=23"></script>
+<script src="/js/script.js?v=22"></script>
 </body>
 </html>

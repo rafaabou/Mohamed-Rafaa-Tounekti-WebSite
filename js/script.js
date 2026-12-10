@@ -234,6 +234,7 @@
     setText('proof-docker-label', t.proofDockerLabel);
     setText('proof-services-label', t.proofServicesLabel);
     setText('proof-outages-label', t.proofOutagesLabel);
+    setText('proof-basis', t.proofBasis);
 
     /* recruiter FAQ */
     setText('faq-title', t.faqTitle);
