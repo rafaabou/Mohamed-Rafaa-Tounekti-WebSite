@@ -90,7 +90,7 @@
 }
 </script>
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/css/style.css?v=29" />
+  <link rel="stylesheet" href="/css/style.css?v=30" />
 </head>
 <body>
 <a class="skip-link" href="#exp-container" id="skip-link">تخطي إلى المحتوى</a>
@@ -116,7 +116,8 @@
   <div class="name-title">
     <h1><span id="name-text">محمد رافع التونكتي</span></h1>
     <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>مهندس منصات سحابية أصيلة مع اهتمام بالأمن</span>
-    <p class="hero-value" id="hero-text">في ساو باولو — أساعد الفرق على الإطلاق بشكل أسرع وأفضل وأكثر أمانًا على Kubernetes عبر خطوط CI/CD آلية وآمنة في بيئات سحابية وهجينة وداخلية.</p>
+    <p class="hero-value" id="hero-text">في ساو باولو — أساعد الفرق على الإطلاق بشكل أسرع وأفضل وأكثر أمانًا على Kubernetes عبر بناء منصات ذاتية الخدمة آمنة ومسارات ذهبية آلية في CI/CD ضمن بيئات سحابية وهجينة وداخلية.</p>
+  <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">ساو باولو (هجين) / عن بُعد · CLT جاهز</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
   </div>
 
   <!-- contact -->
@@ -158,31 +159,51 @@
           </picture>
         </div>
         <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">الملف الشخصي</span></h3>
-        <p id="profile-text">مهندس منصات سحابية أصيلة مع اهتمام بالأمن، متخصص في بناء خطوط CI/CD موثوقة وتأمين مجموعات Kubernetes وأتمتة البنية التحتية على نطاق واسع. أعمل على AWS وأنظمة Linux والبيئات الحاوية — سحابية وهجينة وداخلية — مع خبرة عميقة في GitLab CI/CD وTerraform وAnsible ومنظومات المراقبة.</p>
+        <p id="profile-text">مهندس منصات سحابية أصيلة يركز على بناء منصات مطور آمنة ذاتية الخدمة على Kubernetes. أمكّن فرق الهندسة من الإطلاق بسرعة أكبر عبر أتمتة المسارات الذهبية وسير عمل GitOps وحواجز أمان الثقة الصفرية في بيئات AWS والبيئات الهجينة. خبرة عميقة في GitLab CI/CD وTerraform وAnsible ومنظومات المراقبة.</p>
       </div>
 
       <!-- technical skills -->
       <div class="profile-card fade-in">
         <h3><i class="fas fa-code icon-left"></i> <span id="skills-title">المهارات التقنية</span></h3>
-        <div class="skill-group" data-role="cloud devops">
-          <div class="skill-label text-muted" id="cloud-label">السحابة</div>
+        <div class="skill-group" data-role="devops cloud appsec">
+          <div class="skill-label text-muted" id="containers-label">Kubernetes ومنصة الأساس</div>
 
         <div class="skill-tags">
-          <span class="skill-tag">AWS (EC2, EKS, ECR, IAM, S3, VPC, Lambda)</span>
-        </div>
-
-        </div>
-        <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="containers-label">الحاويات والتنسيق</div>
-
-        <div class="skill-tags">
-          <span class="skill-tag">Docker</span>
           <span class="skill-tag highlight">Kubernetes</span>
           <span class="skill-tag">Helm</span>
           <span class="skill-tag">Kustomize</span>
           <span class="skill-tag">Istio</span>
-          <span class="skill-tag">OPA</span>
+          <span class="skill-tag highlight">ArgoCD</span>
+          <span class="skill-tag">Flux CD</span>
+        </div>
+
+        </div>
+        <div class="skill-group" data-role="appsec">
+          <div class="skill-label text-muted" id="security-label">الأمان وPolicy-as-Code</div>
+
+        <div class="skill-tags">
+          <span class="skill-tag highlight">OPA</span>
           <span class="skill-tag">Kyverno</span>
+          <span class="skill-tag">Falco</span>
+          <span class="skill-tag">HashiCorp Vault</span>
+          <span class="skill-tag">Trivy</span>
+          <span class="skill-tag">Semgrep</span>
+          <span class="skill-tag">GitLeaks</span>
+          <span class="skill-tag">SonarQube</span>
+          <span class="skill-tag">Checkov</span>
+          <span class="skill-tag">KubeLinter</span>
+          <span class="skill-tag">OWASP ZAP</span>
+          <span class="skill-tag">AWS Secrets Manager</span>
+        </div>
+
+        </div>
+        <div class="skill-group" data-role="devops cloud">
+          <div class="skill-label text-muted" id="iac-label">IaC والسحابة</div>
+
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Terraform</span>
+          <span class="skill-tag highlight">Ansible</span>
+          <span class="skill-tag">AWS (EC2, EKS, ECR, IAM, S3, VPC, Lambda)</span>
         </div>
 
         </div>
@@ -192,35 +213,7 @@
         <div class="skill-tags">
           <span class="skill-tag highlight">GitLab CI/CD</span>
           <span class="skill-tag">Jenkins</span>
-          <span class="skill-tag highlight">ArgoCD</span>
-          <span class="skill-tag">Flux CD</span>
           <span class="skill-tag">GitLab Runners</span>
-        </div>
-
-        </div>
-        <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="iac-label">البنية التحتية ككود</div>
-
-        <div class="skill-tags">
-          <span class="skill-tag highlight">Terraform</span>
-          <span class="skill-tag highlight">Ansible</span>
-        </div>
-
-        </div>
-        <div class="skill-group" data-role="appsec">
-          <div class="skill-label text-muted" id="security-label">الأمان</div>
-
-        <div class="skill-tags">
-          <span class="skill-tag">Trivy</span>
-          <span class="skill-tag">GitLeaks</span>
-          <span class="skill-tag">Semgrep</span>
-          <span class="skill-tag">OWASP ZAP</span>
-          <span class="skill-tag">SonarQube</span>
-          <span class="skill-tag">Checkov</span>
-          <span class="skill-tag">KubeLinter</span>
-          <span class="skill-tag">Falco</span>
-          <span class="skill-tag">HashiCorp Vault</span>
-          <span class="skill-tag">AWS Secrets Manager</span>
         </div>
 
         </div>
@@ -283,8 +276,8 @@
         <h3><i class="fas fa-trophy icon-left"></i> <span id="ach-title">الإنجازات الرئيسية</span></h3>
         <ul class="achievement-list" id="ach-list">
           <li>بنية أمان Zero-Trust على Kubernetes</li>
-          <li>الفحص الأمني الآلي في خطوط CI/CD</li>
-          <li>GitOps باستخدام ArgoCD و Flux CD</li>
+          <li>حواجز أمان كسياسة ككود: فرض الثقة الصفرية على Kubernetes عبر OPA/Kyverno وTrivy</li>
+          <li>سير عمل GitOps ذاتي الخدمة: نشر مستقل لأكثر من 15 خدمة مصغرة عبر ArgoCD وFlux CD</li>
           <li>توفر عالي مع PDB والتوسع التلقائي</li>
           <li>مجموعة متكاملة للمراقبة والتنبيهات</li>
         </ul>
@@ -311,9 +304,9 @@
     <!-- RIGHT MAIN: EXPERIENCE -->
     <div class="main-content">
           <div class="proof-strip" aria-label="Resultados mensuráveis">
-      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">خدمات مصغرة في CI/CD</span></span>
-      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">أعطال غير مخطط لها (قواعد التنبيه)</span></span>
-      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">حجم صور Docker</span></span>
+      <div class="proof-card"><strong>15+</strong><span id="proof-services-label">خدمات مصغرة مؤتمتة</span></div>
+      <div class="proof-card"><strong>−40%</strong><span id="proof-outages-label">أعطال غير مخطط لها</span><small id="proof-outages-sub">عبر تنبيهات Prometheus الاستباقية</small></div>
+      <div class="proof-card"><strong>−60%</strong><span id="proof-docker-label">حجم صور Docker</span><small id="proof-docker-sub">بناء أسرع وسطح هجوم أقل</small></div>
     </div>
     <p class="proof-basis" id="proof-basis">بناءً على خبرة إنتاجية سابقة</p>
       <div id="exp-container"></div>
@@ -350,7 +343,6 @@
   </section>
 
 
-    <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">متاح لوظائف هندسة المنصات السحابية / DevOps &amp; DevSecOps</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
 
   <div class="cv-footer">
     <i class="fas fa-robot"></i> <span id="footer-text">تحليل السجلات بمساعدة الذكاء الاصطناعي · فرز الحوادث · تشخيص البنية التحتية · خوادم MCP</span>
@@ -395,7 +387,7 @@
   <a href="/assets/contact/Mohamed-Rafaa-Tounekti.vcf" download="Mohamed-Rafaa-Tounekti.vcf" id="mobileVcard"><i class="fas fa-address-card"></i> vCard</a>
 </div>
 
-<script src="/js/translations.js?v=25"></script>
-<script src="/js/script.js?v=24"></script>
+<script src="/js/translations.js?v=26"></script>
+<script src="/js/script.js?v=25"></script>
 </body>
 </html>

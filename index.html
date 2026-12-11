@@ -90,7 +90,7 @@
 }
 </script>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css?v=29" />
+  <link rel="stylesheet" href="css/style.css?v=30" />
 </head>
 <body>
 <a class="skip-link" href="#exp-container" id="skip-link">Pular para o conteúdo</a>
@@ -117,6 +117,7 @@
     <h1><span id="name-text">Mohamed Rafaa TOUNEKTI</span></h1>
     <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>Engenheiro de Plataforma Cloud Native com afinidade por segurança</span>
     <p class="hero-value" id="hero-text">Baseado em São Paulo — ajudo equipes a entregar mais rápido, melhor e com mais segurança no Kubernetes, com pipelines CI/CD automatizados e seguros em ambientes cloud, híbridos e on-premise.</p>
+  <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">São Paulo (Híbrido) / Remoto · CLT Pronto</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
   </div>
 
   <!-- contact -->
@@ -159,32 +160,52 @@
         </div>
         <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">Profile</span></h3>
         <p id="profile-text">
-          Cloud Native Platform Engineer with affinity to security, focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments — cloud, hybrid, and on-premise — with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.
+          Cloud Native Platform Engineer focused on building secure, self-service developer platforms on Kubernetes. I empower engineering teams to ship faster by automating golden paths, GitOps workflows, and zero-trust security guardrails across AWS and hybrid environments. Deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.
         </p>
       </div>
 
       <!-- technical skills -->
       <div class="profile-card fade-in">
         <h3><i class="fas fa-code icon-left"></i> <span id="skills-title">Technical Skills</span></h3>
-        <div class="skill-group" data-role="cloud devops">
-          <div class="skill-label text-muted" id="cloud-label">Cloud</div>
+        <div class="skill-group" data-role="devops cloud appsec">
+          <div class="skill-label text-muted" id="containers-label">Kubernetes & Plataforma</div>
 
         <div class="skill-tags">
-          <span class="skill-tag">AWS (EC2, EKS, ECR, IAM, S3, VPC, Lambda)</span>
-        </div>
-
-        </div>
-        <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="containers-label">Containers & Orchestration</div>
-
-        <div class="skill-tags">
-          <span class="skill-tag">Docker</span>
           <span class="skill-tag highlight">Kubernetes</span>
           <span class="skill-tag">Helm</span>
           <span class="skill-tag">Kustomize</span>
           <span class="skill-tag">Istio</span>
-          <span class="skill-tag">OPA</span>
+          <span class="skill-tag highlight">ArgoCD</span>
+          <span class="skill-tag">Flux CD</span>
+        </div>
+
+        </div>
+        <div class="skill-group" data-role="appsec">
+          <div class="skill-label text-muted" id="security-label">Segurança & Policy-as-Code</div>
+
+        <div class="skill-tags">
+          <span class="skill-tag highlight">OPA</span>
           <span class="skill-tag">Kyverno</span>
+          <span class="skill-tag">Falco</span>
+          <span class="skill-tag">HashiCorp Vault</span>
+          <span class="skill-tag">Trivy</span>
+          <span class="skill-tag">Semgrep</span>
+          <span class="skill-tag">GitLeaks</span>
+          <span class="skill-tag">SonarQube</span>
+          <span class="skill-tag">Checkov</span>
+          <span class="skill-tag">KubeLinter</span>
+          <span class="skill-tag">OWASP ZAP</span>
+          <span class="skill-tag">AWS Secrets Manager</span>
+        </div>
+
+        </div>
+        <div class="skill-group" data-role="devops cloud">
+          <div class="skill-label text-muted" id="iac-label">IaC & Cloud</div>
+
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Terraform</span>
+          <span class="skill-tag highlight">Ansible</span>
+          <span class="skill-tag">AWS (EC2, EKS, ECR, IAM, S3, VPC, Lambda)</span>
         </div>
 
         </div>
@@ -194,35 +215,7 @@
         <div class="skill-tags">
           <span class="skill-tag highlight">GitLab CI/CD</span>
           <span class="skill-tag">Jenkins</span>
-          <span class="skill-tag highlight">ArgoCD</span>
-          <span class="skill-tag">Flux CD</span>
           <span class="skill-tag">GitLab Runners</span>
-        </div>
-
-        </div>
-        <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="iac-label">Infrastructure as Code</div>
-
-        <div class="skill-tags">
-          <span class="skill-tag highlight">Terraform</span>
-          <span class="skill-tag highlight">Ansible</span>
-        </div>
-
-        </div>
-        <div class="skill-group" data-role="appsec">
-          <div class="skill-label text-muted" id="security-label">Security</div>
-
-        <div class="skill-tags">
-          <span class="skill-tag">Trivy</span>
-          <span class="skill-tag">GitLeaks</span>
-          <span class="skill-tag">Semgrep</span>
-          <span class="skill-tag">OWASP ZAP</span>
-          <span class="skill-tag">SonarQube</span>
-          <span class="skill-tag">Checkov</span>
-          <span class="skill-tag">KubeLinter</span>
-          <span class="skill-tag">Falco</span>
-          <span class="skill-tag">HashiCorp Vault</span>
-          <span class="skill-tag">AWS Secrets Manager</span>
         </div>
 
         </div>
@@ -313,9 +306,9 @@
     <!-- RIGHT MAIN: EXPERIENCE -->
     <div class="main-content">
           <div class="proof-strip" aria-label="Resultados mensuráveis">
-      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">microsserviços em CI/CD</span></span>
-      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">quedas não planejadas (regras de alerta)</span></span>
-      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">tamanho das imagens Docker</span></span>
+      <div class="proof-card"><strong>15+</strong><span id="proof-services-label">Microsserviços Automatizados</span></div>
+      <div class="proof-card"><strong>−40%</strong><span id="proof-outages-label">Quedas Não Planejadas</span><small id="proof-outages-sub">via alertas proativos no Prometheus</small></div>
+      <div class="proof-card"><strong>−60%</strong><span id="proof-docker-label">Pegada de Imagem Docker</span><small id="proof-docker-sub">builds mais rápidos e menor superfície de ataque</small></div>
     </div>
     <p class="proof-basis" id="proof-basis">Baseado em experiência anterior em produção</p>
       <div id="exp-container"></div>
@@ -352,7 +345,6 @@
   </section>
 
 
-    <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Aberto a vagas Cloud Native Platform / DevOps & DevSecOps</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
 
   <div class="cv-footer">
     <i class="fas fa-robot"></i> <span id="footer-text">Análise de logs assistida por IA · triagem de incidentes · diagnóstico de infraestrutura · servidores MCP</span>
@@ -397,7 +389,7 @@
   <a href="assets/contact/Mohamed-Rafaa-Tounekti.vcf" download="Mohamed-Rafaa-Tounekti.vcf" id="mobileVcard"><i class="fas fa-address-card"></i> vCard</a>
 </div>
 
-<script src="js/translations.js?v=25"></script>
-<script src="js/script.js?v=24"></script>
+<script src="js/translations.js?v=26"></script>
+<script src="js/script.js?v=25"></script>
 </body>
 </html>

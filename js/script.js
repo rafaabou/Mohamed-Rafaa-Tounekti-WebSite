@@ -81,11 +81,10 @@
 
     /* skills headings */
     setText('skills-title', t.technicalSkills);
-    setText('cloud-label', t.cloud);
-    setText('containers-label', t.containers);
+    setText('containers-label', t.platformLabel);
     setText('cicd-label', t.cicd);
-    setText('iac-label', t.iac);
-    setText('security-label', t.security);
+    setText('iac-label', t.cloudIacLabel);
+    setText('security-label', t.securityGuardrailsLabel);
     setText('monitoring-label', t.monitoring);
     setText('networking-label', t.networking);
     setText('virt-label', t.virt);
@@ -256,6 +255,8 @@
     setText('proof-services-label', t.proofServicesLabel);
     setText('proof-outages-label', t.proofOutagesLabel);
     setText('proof-basis', t.proofBasis);
+    setText('proof-outages-sub', t.proofOutagesSub);
+    setText('proof-docker-sub', t.proofDockerSub);
 
     /* recruiter FAQ */
     setText('faq-title', t.faqTitle);
