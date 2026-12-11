@@ -1,4 +1,5 @@
 Contact: mailto:rafaabou@gmail.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, fr, ar, pt
+Policy: https://devops-devsecops.kdns.fr/privacy/
 Canonical: https://devops-devsecops.kdns.fr/.well-known/security.txt

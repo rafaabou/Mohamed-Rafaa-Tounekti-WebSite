@@ -136,6 +136,9 @@ body.rtl .name-title {
 }
 
 .header-row {
+  position: sticky;
+  top: 8px;
+  z-index: 900;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -333,6 +336,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 [data-role] { transition: opacity 0.25s ease, filter 0.25s ease; }
 [data-role].is-dim { opacity: 0.32; filter: saturate(0.4); }
 
+/* ── Share QR dialog + feature cards (screen only) ── */
+.qr-dialog {
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: var(--bg-wrapper);
+  color: var(--text-primary);
+  padding: 1.2rem 1.4rem;
+  max-width: min(560px, 92vw);
+}
+.qr-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.qr-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+.qr-dialog-head h3 { margin: 0; font-size: 1.05rem; }
+.qr-close {
+  background: var(--lang-btn-bg);
+  border: 1px solid var(--lang-btn-border);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.qr-dialog .qr-strip { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.6rem;
+}
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1rem 1.1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover, .feature-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.feature-card i { color: var(--accent); font-size: 1.3rem; }
+.feature-card strong { color: var(--text-primary); font-size: 1rem; }
+.feature-card span { font-size: 0.88rem; line-height: 1.5; }
+
 /* ── Recruiter FAQ (screen only) ── */
 .faq-card { margin-bottom: 1.6rem; }
 .faq-card details { border-top: 1px solid var(--border-color); padding: 0.55rem 0; }
@@ -376,10 +425,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   color: var(--accent-dim);
 }
 
-/* ── QR codes: visually in the footer on screen, DOM order kept for print ── */
+/* ── QR codes live in the share dialog (screen) ── */
 @media screen {
-  .cv-wrapper { display: flex; flex-direction: column; }
-  .qr-strip { order: 99; }
+  .contact-row a.tel-link { display: none !important; }
 }
 .qr-strip {
   display: grid;
@@ -1075,6 +1123,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .proof-basis { display: none; }
   .role-filter { display: none; }
   .mobile-cta { display: none !important; }
+  .qr-dialog { display: none !important; }
+  .feature-cards { display: none !important; }
   .main-content { order: 0 !important; }
   .sidebar { order: 0 !important; }
   .skip-link { display: none; }

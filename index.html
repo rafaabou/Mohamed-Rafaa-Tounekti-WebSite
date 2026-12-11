@@ -7,6 +7,7 @@
   <meta name="description" content="DevOps & DevSecOps engineer — CI/CD, Kubernetes, AWS, Terraform, Ansible, security automation." />
   <meta name="keywords" content="DevOps, DevSecOps, Kubernetes, AWS, CI/CD, Terraform, Ansible, Docker" />
   <meta name="author" content="Mohamed Rafaa Tounekti" />
+  <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://use.fontawesome.com; font-src https://use.fontawesome.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>" />
@@ -89,7 +90,7 @@
 }
 </script>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css?v=28" />
+  <link rel="stylesheet" href="css/style.css?v=29" />
 </head>
 <body>
 <a class="skip-link" href="#exp-container" id="skip-link">Pular para o conteúdo</a>
@@ -107,6 +108,7 @@
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i> <span id="themeLabel">Dark</span></button>
       <a href="assets/cv/cv-pt.pdf" download="Mohamed-Rafaa-Tounekti-CV-pt.pdf" class="btn-icon" id="downloadPdf" aria-label="Download as PDF"><i class="fas fa-download"></i> PDF</a>
       <a href="assets/contact/Mohamed-Rafaa-Tounekti.vcf" download="Mohamed-Rafaa-Tounekti.vcf" class="btn-icon" id="downloadVcard" aria-label="Baixar cartão de contato"><i class="fas fa-address-card"></i> vCard</a>
+      <button type="button" class="btn-icon" id="shareBtn" aria-haspopup="dialog"><i class="fas fa-share-alt"></i> <span id="share-label">Compartilhar</span></button>
     </div>
   </div>
 
@@ -120,8 +122,8 @@
   <!-- contact -->
   <div class="contact-row fade-in">
     <a href="https://linkedin.com/in/mohamed-rafaa-tounekti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in"></i> <bdi dir="ltr">linkedin.com/in/mohamed-rafaa-tounekti</bdi></a>
-    <a href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"><i class="fab fa-whatsapp"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
-    <a href="tel:+5511929017154" aria-label="Call mobile"><i class="fas fa-mobile-alt"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
+    <a href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"><i class="fab fa-whatsapp"></i> <span id="wa-chip-label">WhatsApp</span></a>
+    <a class="tel-link" href="tel:+5511929017154" aria-label="Call mobile"><i class="fas fa-mobile-alt"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
     <a href="mailto:rafaabou@gmail.com" aria-label="Send email"><i class="fas fa-envelope"></i> <bdi dir="ltr">rafaabou@gmail.com</bdi></a>
     <span aria-label="Location and work authorization"><i class="fas fa-map-marker-alt"></i> <span id="location-text">Baseado em São Paulo – Brasil · CPF e CTPS Prontos · Permissão de Trabalho: Sim</span></span>
     <a href="https://github.com/rafaabou" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github"></i> <bdi dir="ltr">github.com/rafaabou</bdi></a>
@@ -131,24 +133,6 @@
   <!-- QR assets encode WhatsApp, portfolio, LinkedIn and the website repository — regenerate if any URL changes -->
 
 
-  <div class="qr-strip fade-in">
-    <a class="qr-item" id="qr-whatsapp-link" href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-      <img src="assets/qr/whatsapp.svg?v=2" alt="" width="72" height="72" />
-      <span id="qr-whatsapp-label">WhatsApp</span>
-    </a>
-    <a class="qr-item" id="qr-portfolio-link" href="https://devops-devsecops.kdns.fr/" target="_blank" rel="noopener noreferrer" aria-label="Website">
-      <img src="assets/qr/portfolio.svg?v=2" alt="" width="72" height="72" />
-      <span id="qr-portfolio-label">Website</span>
-    </a>
-    <a class="qr-item" id="qr-linkedin-link" href="https://linkedin.com/in/mohamed-rafaa-tounekti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <img src="assets/qr/linkedin.svg?v=2" alt="" width="72" height="72" />
-      <span id="qr-linkedin-label">LinkedIn</span>
-    </a>
-    <a class="qr-item" id="qr-repository-link" href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer" aria-label="Repositório">
-      <img src="assets/qr/repository.svg?v=1" alt="" width="72" height="72" />
-      <span id="qr-repository-label">Repositório</span>
-    </a>
-  </div>
 
   <!-- role filter (screen only) -->
   <div class="role-filter fade-in" role="group" aria-label="Highlight by role">
@@ -175,7 +159,7 @@
         </div>
         <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">Profile</span></h3>
         <p id="profile-text">
-          DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.
+          Cloud Native Platform Engineer with affinity to security, focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments — cloud, hybrid, and on-premise — with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.
         </p>
       </div>
 
@@ -339,6 +323,13 @@
 
   </div><!-- end grid -->
 
+  <!-- feature cards: strongest pages (screen only) -->
+  <section class="feature-cards" aria-label="Destaques">
+    <a class="feature-card" href="architecture/"><i class="fas fa-sitemap"></i><strong id="feat-arch-t">Arquitetura</strong><span id="feat-arch-d">Como este site estático é implantado e protegido — headers, CSP e cache de borda.</span></a>
+    <a class="feature-card" href="cli/"><i class="fas fa-terminal"></i><strong id="feat-cli-t">Terminal Interativo</strong><span id="feat-cli-d">Experimente o terminal no navegador: whoami, skills, security-audit.</span></a>
+    <a class="feature-card" href="case-studies/"><i class="fas fa-briefcase"></i><strong id="feat-case-t">Estudos de Caso</strong><span id="feat-case-d">Trabalho real em formato Problema → Intervenção → Resultado, com métricas.</span></a>
+  </section>
+
   <!-- recruiter FAQ (screen only) -->
   <section class="profile-card faq-card fade-in" aria-labelledby="faq-title">
     <h3><i class="fas fa-question-circle icon-left"></i> <span id="faq-title">Perguntas de recrutadores</span></h3>
@@ -348,15 +339,15 @@
     </details>
     <details>
       <summary id="faq-remote-q">Você trabalha remotamente?</summary>
-      <p id="faq-remote-a">Sim. Baseado em São Paulo (UTC−3), disponível para vagas remotas no Brasil e internacionalmente, para vagas híbridas em São Paulo e aberto a conversar sobre oportunidades interessantes em outros locais.</p>
+      <p id="faq-remote-a">Sim. Baseado em São Paulo (UTC−3), disponível para vagas remotas no Brasil e internacionalmente, para vagas híbridas em São Paulo e aberto a conversar sobre oportunidades interessantes em outros locais. Bairro exato em São Paulo disponível mediante solicitação para planejamento de vagas híbridas.</p>
     </details>
     <details>
       <summary id="faq-level-q">Qual é o seu nível?</summary>
-      <p id="faq-level-a">Engenheiro DevOps & DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
+      <p id="faq-level-a">Engenheiro de Plataforma Cloud Native com afinidade por segurança — DevOps & DevSecOps focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
     </details>
     <details>
       <summary id="faq-langs-q">Em quais idiomas você trabalha?</summary>
-      <p id="faq-langs-a">Português (básico, A2 — em aprendizado), inglês e francês (profissional) e árabe (nativo). Este site está disponível nos quatro idiomas.</p>
+      <p id="faq-langs-a">Português (básico, A2 — em aprendizado), inglês e francês (profissional) e árabe (nativo). Confortável trabalhando em ambientes internacionais em inglês e capaz de me comunicar tecnicamente em português. Este site está disponível nos quatro idiomas.</p>
     </details>
   </section>
 
@@ -378,13 +369,35 @@
 
 </div><!-- end cv-wrapper -->
 
+
+<dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+  <div class="qr-dialog-head"><h3 id="qr-dialog-title">Compartilhar</h3><button type="button" class="qr-close" id="qrClose" aria-label="Fechar">×</button></div>
+  <div class="qr-strip">
+    <a class="qr-item" id="qr-whatsapp-link" href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <img src="assets/qr/whatsapp.svg?v=2" alt="" width="72" height="72" />
+      <span id="qr-whatsapp-label">WhatsApp</span>
+    </a>
+    <a class="qr-item" id="qr-portfolio-link" href="https://devops-devsecops.kdns.fr/" target="_blank" rel="noopener noreferrer" aria-label="Website">
+      <img src="assets/qr/portfolio.svg?v=2" alt="" width="72" height="72" />
+      <span id="qr-portfolio-label">Website</span>
+    </a>
+    <a class="qr-item" id="qr-linkedin-link" href="https://linkedin.com/in/mohamed-rafaa-tounekti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <img src="assets/qr/linkedin.svg?v=2" alt="" width="72" height="72" />
+      <span id="qr-linkedin-label">LinkedIn</span>
+    </a>
+    <a class="qr-item" id="qr-repository-link" href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer" aria-label="Repositório">
+      <img src="assets/qr/repository.svg?v=1" alt="" width="72" height="72" />
+      <span id="qr-repository-label">Repositório</span>
+    </a>
+  </div>
+</dialog>
 <div class="mobile-cta">
   <a class="mobile-cta-wa" id="mobileWhatsapp" href="https://wa.me/5511929017154?text=Ol%C3%A1%20Mohamed%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20vaga." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> <span id="mobile-wa-label">WhatsApp</span></a>
   <a href="assets/cv/cv-pt.pdf" download="Mohamed-Rafaa-Tounekti-CV-pt.pdf" id="mobilePdf"><i class="fas fa-download"></i> PDF</a>
   <a href="assets/contact/Mohamed-Rafaa-Tounekti.vcf" download="Mohamed-Rafaa-Tounekti.vcf" id="mobileVcard"><i class="fas fa-address-card"></i> vCard</a>
 </div>
 
-<script src="js/translations.js?v=24"></script>
-<script src="js/script.js?v=23"></script>
+<script src="js/translations.js?v=25"></script>
+<script src="js/script.js?v=24"></script>
 </body>
 </html>

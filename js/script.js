@@ -202,6 +202,17 @@
 
     /* mobile sticky CTA */
     setText('mobile-wa-label', t.qrWhatsapp);
+    setText('wa-chip-label', t.qrWhatsapp);
+    setText('share-label', t.shareLabel);
+    setText('qr-dialog-title', t.shareLabel);
+    setText('feat-arch-t', t.featArchT);
+    setText('feat-arch-d', t.featArchD);
+    setText('feat-cli-t', t.featCliT);
+    setText('feat-cli-d', t.featCliD);
+    setText('feat-case-t', t.featCaseT);
+    setText('feat-case-d', t.featCaseD);
+    var qrClose = document.getElementById('qrClose');
+    if (qrClose) qrClose.setAttribute('aria-label', t.closeDialog);
     var mobileWa = document.getElementById('mobileWhatsapp');
     if (mobileWa) mobileWa.href = 'https://wa.me/5511929017154?text=' + encodeURIComponent(t.whatsappMsg);
     var mobilePdf = document.getElementById('mobilePdf');
@@ -304,6 +315,23 @@
       applyLang(this.dataset.lang, true);
     });
   });
+
+  /* ── Share / QR dialog ── */
+  var qrDialog = document.getElementById('qr-dialog');
+  var shareBtn = document.getElementById('shareBtn');
+  var qrCloseBtn = document.getElementById('qrClose');
+  if (shareBtn && qrDialog) {
+    shareBtn.addEventListener('click', function () {
+      if (typeof qrDialog.showModal === 'function') qrDialog.showModal();
+      else qrDialog.setAttribute('open', '');
+    });
+  }
+  if (qrCloseBtn && qrDialog) {
+    qrCloseBtn.addEventListener('click', function () { qrDialog.close(); });
+  }
+  if (qrDialog) {
+    qrDialog.addEventListener('click', function (e) { if (e.target === qrDialog) qrDialog.close(); });
+  }
 
   /* ── Role highlight filter ── */
   var currentRole = 'all';
