@@ -376,7 +376,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   color: var(--accent-dim);
 }
 
-/* ── QR codes ── */
+/* ── QR codes: visually in the footer on screen, DOM order kept for print ── */
+@media screen {
+  .cv-wrapper { display: flex; flex-direction: column; }
+  .qr-strip { order: 99; }
+}
 .qr-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -406,8 +410,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 .qr-item img {
   display: block;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   border-radius: 4px;
 }
 
@@ -688,6 +692,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   transform: translateY(0);
 }
 
+/* without JavaScript the observer never runs: show everything */
+@media (scripting: none) {
+  .fade-in { opacity: 1 !important; transform: none !important; }
+}
+
 /* ── Footer ── */
 .cv-footer {
   margin-top: 1.6rem;
@@ -929,6 +938,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
      (floats ignore break-inside, grid is monolithic) */
   .grid-2 {
     display: flex;
+    flex-direction: row !important;
     align-items: flex-start;
     margin-top: 0;
   }

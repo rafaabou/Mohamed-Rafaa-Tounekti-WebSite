@@ -89,10 +89,10 @@
 }
 </script>
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/css/style.css?v=26" />
+  <link rel="stylesheet" href="/css/style.css?v=28" />
 </head>
 <body>
-<a class="skip-link" href="#exp-container" id="skip-link">Pular para o conteúdo</a>
+<a class="skip-link" href="#exp-container" id="skip-link">Skip to content</a>
 <div class="cv-wrapper">
 
   <!-- header row with controls -->
@@ -113,14 +113,8 @@
   <!-- name & title -->
   <div class="name-title">
     <h1><span id="name-text">Mohamed Rafaa TOUNEKTI</span></h1>
-    <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>Engenheiro de Plataforma Cloud Native com afinidade por segurança</span>
-    <p class="hero-value" id="hero-text">Baseado em São Paulo — ajudo equipes a entregar mais rápido, melhor e com mais segurança no Kubernetes, com pipelines CI/CD automatizados e seguros em ambientes cloud, híbridos e on-premise.</p>
-    <div class="proof-strip" aria-label="Resultados mensuráveis">
-      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">microsserviços em CI/CD</span></span>
-      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">quedas não planejadas (regras de alerta)</span></span>
-      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">tamanho das imagens Docker</span></span>
-    </div>
-    <p class="proof-basis" id="proof-basis">Baseado em experiência anterior em produção</p>
+    <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>Cloud Native Platform Engineer with affinity to security</span>
+    <p class="hero-value" id="hero-text">Based in São Paulo — I help teams ship faster, better, and safer on Kubernetes with automated, secure CI/CD pipelines across cloud, hybrid, and on-premise environments.</p>
   </div>
 
   <!-- contact -->
@@ -129,12 +123,14 @@
     <a href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"><i class="fab fa-whatsapp"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
     <a href="tel:+5511929017154" aria-label="Call mobile"><i class="fas fa-mobile-alt"></i> <bdi dir="ltr">+55 11 92901-7154</bdi></a>
     <a href="mailto:rafaabou@gmail.com" aria-label="Send email"><i class="fas fa-envelope"></i> <bdi dir="ltr">rafaabou@gmail.com</bdi></a>
-    <span aria-label="Location and work authorization"><i class="fas fa-map-marker-alt"></i> <span id="location-text">Baseado em São Paulo – Brasil · CPF e CTPS Prontos · Permissão de Trabalho: Sim</span></span>
+    <span aria-label="Location and work authorization"><i class="fas fa-map-marker-alt"></i> <span id="location-text">Based in São Paulo – Brazil · CPF &amp; CTPS Ready · Work Permit: Yes</span></span>
     <a href="https://github.com/rafaabou" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github"></i> <bdi dir="ltr">github.com/rafaabou</bdi></a>
     <a href="https://devops-devsecops.kdns.fr/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website"><i class="fas fa-globe"></i> <bdi dir="ltr">devops-devsecops.kdns.fr</bdi></a>
   </div>
 
   <!-- QR assets encode WhatsApp, portfolio, LinkedIn and the website repository — regenerate if any URL changes -->
+
+
   <div class="qr-strip fade-in">
     <a class="qr-item" id="qr-whatsapp-link" href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <img src="/assets/qr/whatsapp.svg?v=2" alt="" width="72" height="72" />
@@ -150,18 +146,17 @@
     </a>
     <a class="qr-item" id="qr-repository-link" href="https://github.com/rafaabou/Mohamed-Rafaa-Tounekti-WebSite" target="_blank" rel="noopener noreferrer" aria-label="Repositório">
       <img src="/assets/qr/repository.svg?v=1" alt="" width="72" height="72" />
-      <span id="qr-repository-label">Repositório</span>
+      <span id="qr-repository-label">Repository</span>
     </a>
   </div>
 
-
   <!-- role filter (screen only) -->
   <div class="role-filter fade-in" role="group" aria-label="Highlight by role">
-    <span id="role-filter-label">Destacar por função:</span>
-    <button type="button" class="role-btn active" data-role="all" id="role-all">Tudo</button>
-    <button type="button" class="role-btn" data-role="devops" id="role-devops">DevOps e Cloud</button>
+    <span id="role-filter-label">Highlight by role:</span>
+    <button type="button" class="role-btn active" data-role="all" id="role-all">All</button>
+    <button type="button" class="role-btn" data-role="devops" id="role-devops">DevOps &amp; Cloud</button>
     <button type="button" class="role-btn" data-role="appsec" id="role-appsec">DevSecOps · AppSec</button>
-    <button type="button" class="role-btn" data-role="cloud" id="role-cloud">Infra Cloud</button>
+    <button type="button" class="role-btn" data-role="cloud" id="role-cloud">Cloud Infra</button>
   </div>
 
   <!-- grid -->
@@ -179,9 +174,7 @@
           </picture>
         </div>
         <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">Profile</span></h3>
-        <p id="profile-text">
-          DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.
-        </p>
+        <p id="profile-text">DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.</p>
       </div>
 
       <!-- technical skills -->
@@ -196,7 +189,7 @@
 
         </div>
         <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="containers-label">Containers & Orchestration</div>
+          <div class="skill-label text-muted" id="containers-label">Containers &amp; Orchestration</div>
 
         <div class="skill-tags">
           <span class="skill-tag">Docker</span>
@@ -210,7 +203,7 @@
 
         </div>
         <div class="skill-group" data-role="devops appsec">
-          <div class="skill-label text-muted" id="cicd-label">CI/CD & GitOps</div>
+          <div class="skill-label text-muted" id="cicd-label">CI/CD &amp; GitOps</div>
 
         <div class="skill-tags">
           <span class="skill-tag highlight">GitLab CI/CD</span>
@@ -248,7 +241,7 @@
 
         </div>
         <div class="skill-group" data-role="devops">
-          <div class="skill-label text-muted" id="monitoring-label">Monitoring & Logging</div>
+          <div class="skill-label text-muted" id="monitoring-label">Monitoring &amp; Logging</div>
 
         <div class="skill-tags">
           <span class="skill-tag">Prometheus</span>
@@ -318,7 +311,7 @@
         <h3><i class="fas fa-graduation-cap icon-left"></i> <span id="edu-title">Education</span></h3>
         <div id="edu-container">
           <div class="edu-item">
-            <strong>Bachelor's Degree</strong><br />
+            <strong>Bachelor&#x27;s Degree</strong><br />
             <span class="meta">Information Technology (Computer Networks and Services)</span>
             <span class="meta">I.S.E.T. · 2011 – 2014</span>
           </div>
@@ -333,6 +326,12 @@
 
     <!-- RIGHT MAIN: EXPERIENCE -->
     <div class="main-content">
+          <div class="proof-strip" aria-label="Resultados mensuráveis">
+      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">microservices in CI/CD</span></span>
+      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">unplanned outages (alert rules)</span></span>
+      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">Docker image size</span></span>
+    </div>
+    <p class="proof-basis" id="proof-basis">Based on previous production experience</p>
       <div id="exp-container"></div>
     </div>
 
@@ -340,37 +339,37 @@
 
   <!-- recruiter FAQ (screen only) -->
   <section class="profile-card faq-card fade-in" aria-labelledby="faq-title">
-    <h3><i class="fas fa-question-circle icon-left"></i> <span id="faq-title">Perguntas de recrutadores</span></h3>
+    <h3><i class="fas fa-question-circle icon-left"></i> <span id="faq-title">Recruiter FAQ</span></h3>
     <details open>
-      <summary id="faq-work-q">Posso te contratar no Brasil?</summary>
-      <p id="faq-work-a">Sim. Tenho autorização completa para trabalhar no Brasil — CPF e CTPS prontos para contratos CLT. Os números dos documentos nunca são publicados neste site.</p>
+      <summary id="faq-work-q">Can you hire me in Brazil?</summary>
+      <p id="faq-work-a">Yes. I am fully authorized to work in Brazil — CPF and CTPS are ready for CLT contracts. Document numbers are never published on this site.</p>
     </details>
     <details>
-      <summary id="faq-remote-q">Você trabalha remotamente?</summary>
-      <p id="faq-remote-a">Sim. Baseado em São Paulo (UTC−3), disponível para vagas remotas no Brasil e internacionalmente, para vagas híbridas em São Paulo e aberto a conversar sobre oportunidades interessantes em outros locais.</p>
+      <summary id="faq-remote-q">Do you work remotely?</summary>
+      <p id="faq-remote-a">Yes. Based in São Paulo (UTC−3), available for remote roles across Brazil and internationally, for hybrid roles in São Paulo, and open to discussing interesting opportunities in other locations.</p>
     </details>
     <details>
-      <summary id="faq-level-q">Qual é o seu nível?</summary>
-      <p id="faq-level-a">Engenheiro DevOps & DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
+      <summary id="faq-level-q">What is your seniority level?</summary>
+      <p id="faq-level-a">Mid-Level (Pleno) DevOps &amp; DevSecOps Engineer, focused on CI/CD, Kubernetes, cloud infrastructure, and security automation.</p>
     </details>
     <details>
-      <summary id="faq-langs-q">Em quais idiomas você trabalha?</summary>
-      <p id="faq-langs-a">Português (básico, A2 — em aprendizado), inglês e francês (profissional) e árabe (nativo). Este site está disponível nos quatro idiomas.</p>
+      <summary id="faq-langs-q">Which languages do you work in?</summary>
+      <p id="faq-langs-a">Portuguese (basic, A2 — learning), English and French (professional), and Arabic (native). This site is available in all four languages.</p>
     </details>
   </section>
 
 
-  <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Aberto a vagas Cloud Native Platform / DevOps & DevSecOps</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
+    <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Open to Cloud Native Platform / DevOps &amp; DevSecOps roles</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
 
   <div class="cv-footer">
-    <i class="fas fa-robot"></i> <span id="footer-text">Análise de logs assistida por IA · triagem de incidentes · diagnóstico de infraestrutura · servidores MCP</span>
+    <i class="fas fa-robot"></i> <span id="footer-text">AI-assisted log analysis · incident triage · infrastructure diagnostics · MCP servers</span>
     <div class="footer-api">
-      <a id="nav-architecture" href="/architecture/">Arquitetura</a>
-      <a id="nav-cli" href="/cli/">Terminal</a>
-      <a id="nav-case-studies" href="/case-studies/">Estudos de caso</a>
-      <a id="nav-privacy" href="/privacy/">Privacidade</a>
-      <a id="nav-article" href="/artigos/ci-cd-seguro-gitlab-trivy/">Artigo</a>
-      <a id="nav-projects" href="/projects/">Projetos</a>
+      <a id="nav-architecture" href="/architecture/">Architecture</a>
+      <a id="nav-cli" href="/cli/">CLI</a>
+      <a id="nav-case-studies" href="/case-studies/">Case studies</a>
+      <a id="nav-privacy" href="/privacy/">Privacy</a>
+      <a id="nav-article" href="/artigos/ci-cd-seguro-gitlab-trivy/">Article</a>
+      <a id="nav-projects" href="/projects/">Projects</a>
       <a id="cvApiLink" href="/cv-en.json" type="application/json">JSON Resume</a>
     </div>
   </div>

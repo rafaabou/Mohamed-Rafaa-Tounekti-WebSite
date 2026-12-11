@@ -89,7 +89,7 @@
 }
 </script>
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/css/style.css?v=26" />
+  <link rel="stylesheet" href="/css/style.css?v=28" />
 </head>
 <body>
 <a class="skip-link" href="#exp-container" id="skip-link">Pular para o conteúdo</a>
@@ -104,7 +104,7 @@
       <button class="lang-btn" data-lang="ar">AR</button>
     </div>
     <div class="header-controls">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i> <span id="themeLabel">Dark</span></button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i> <span id="themeLabel">Escuro</span></button>
       <a href="/assets/cv/cv-pt.pdf" download="Mohamed-Rafaa-Tounekti-CV-pt.pdf" class="btn-icon" id="downloadPdf" aria-label="Download as PDF"><i class="fas fa-download"></i> PDF</a>
       <a href="/assets/contact/Mohamed-Rafaa-Tounekti.vcf" download="Mohamed-Rafaa-Tounekti.vcf" class="btn-icon" id="downloadVcard" aria-label="Baixar cartão de contato"><i class="fas fa-address-card"></i> vCard</a>
     </div>
@@ -115,12 +115,6 @@
     <h1><span id="name-text">Mohamed Rafaa TOUNEKTI</span></h1>
     <span class="badge" id="badge"><i class="fas fa-cloud icon-left-sm"></i>Engenheiro de Plataforma Cloud Native com afinidade por segurança</span>
     <p class="hero-value" id="hero-text">Baseado em São Paulo — ajudo equipes a entregar mais rápido, melhor e com mais segurança no Kubernetes, com pipelines CI/CD automatizados e seguros em ambientes cloud, híbridos e on-premise.</p>
-    <div class="proof-strip" aria-label="Resultados mensuráveis">
-      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">microsserviços em CI/CD</span></span>
-      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">quedas não planejadas (regras de alerta)</span></span>
-      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">tamanho das imagens Docker</span></span>
-    </div>
-    <p class="proof-basis" id="proof-basis">Baseado em experiência anterior em produção</p>
   </div>
 
   <!-- contact -->
@@ -135,6 +129,8 @@
   </div>
 
   <!-- QR assets encode WhatsApp, portfolio, LinkedIn and the website repository — regenerate if any URL changes -->
+
+
   <div class="qr-strip fade-in">
     <a class="qr-item" id="qr-whatsapp-link" href="https://wa.me/5511929017154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <img src="/assets/qr/whatsapp.svg?v=2" alt="" width="72" height="72" />
@@ -142,7 +138,7 @@
     </a>
     <a class="qr-item" id="qr-portfolio-link" href="https://devops-devsecops.kdns.fr/" target="_blank" rel="noopener noreferrer" aria-label="Website">
       <img src="/assets/qr/portfolio.svg?v=2" alt="" width="72" height="72" />
-      <span id="qr-portfolio-label">Website</span>
+      <span id="qr-portfolio-label">Site</span>
     </a>
     <a class="qr-item" id="qr-linkedin-link" href="https://linkedin.com/in/mohamed-rafaa-tounekti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <img src="/assets/qr/linkedin.svg?v=2" alt="" width="72" height="72" />
@@ -153,7 +149,6 @@
       <span id="qr-repository-label">Repositório</span>
     </a>
   </div>
-
 
   <!-- role filter (screen only) -->
   <div class="role-filter fade-in" role="group" aria-label="Highlight by role">
@@ -178,15 +173,13 @@
             <img src="/Mohamed_Rafaa_Tounekti.jpg" alt="Mohamed Rafaa Tounekti" />
           </picture>
         </div>
-        <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">Profile</span></h3>
-        <p id="profile-text">
-          DevOps and DevSecOps engineer focused on building reliable CI/CD pipelines, securing Kubernetes clusters, and automating infrastructure at scale. I work across AWS, Linux systems, and containerized environments, with deep experience in GitLab CI/CD, Terraform, Ansible, and monitoring stacks.
-        </p>
+        <h3><i class="fas fa-user-astronaut icon-left"></i> <span id="profile-title">Perfil</span></h3>
+        <p id="profile-text">Engenheiro DevOps e DevSecOps focado na construção de pipelines CI/CD confiáveis, na segurança de clusters Kubernetes e na automação de infraestrutura em escala. Atuo com AWS, sistemas Linux e ambientes conteinerizados, com experiência aprofundada em GitLab CI/CD, Terraform, Ansible e stacks de monitoramento.</p>
       </div>
 
       <!-- technical skills -->
       <div class="profile-card fade-in">
-        <h3><i class="fas fa-code icon-left"></i> <span id="skills-title">Technical Skills</span></h3>
+        <h3><i class="fas fa-code icon-left"></i> <span id="skills-title">Competências Técnicas</span></h3>
         <div class="skill-group" data-role="cloud devops">
           <div class="skill-label text-muted" id="cloud-label">Cloud</div>
 
@@ -196,7 +189,7 @@
 
         </div>
         <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="containers-label">Containers & Orchestration</div>
+          <div class="skill-label text-muted" id="containers-label">Contêineres &amp; Orquestração</div>
 
         <div class="skill-tags">
           <span class="skill-tag">Docker</span>
@@ -210,7 +203,7 @@
 
         </div>
         <div class="skill-group" data-role="devops appsec">
-          <div class="skill-label text-muted" id="cicd-label">CI/CD & GitOps</div>
+          <div class="skill-label text-muted" id="cicd-label">CI/CD &amp; GitOps</div>
 
         <div class="skill-tags">
           <span class="skill-tag highlight">GitLab CI/CD</span>
@@ -222,7 +215,7 @@
 
         </div>
         <div class="skill-group" data-role="devops cloud">
-          <div class="skill-label text-muted" id="iac-label">Infrastructure as Code</div>
+          <div class="skill-label text-muted" id="iac-label">Infraestrutura como Código</div>
 
         <div class="skill-tags">
           <span class="skill-tag highlight">Terraform</span>
@@ -231,7 +224,7 @@
 
         </div>
         <div class="skill-group" data-role="appsec">
-          <div class="skill-label text-muted" id="security-label">Security</div>
+          <div class="skill-label text-muted" id="security-label">Segurança</div>
 
         <div class="skill-tags">
           <span class="skill-tag">Trivy</span>
@@ -248,7 +241,7 @@
 
         </div>
         <div class="skill-group" data-role="devops">
-          <div class="skill-label text-muted" id="monitoring-label">Monitoring & Logging</div>
+          <div class="skill-label text-muted" id="monitoring-label">Monitoramento &amp; Logging</div>
 
         <div class="skill-tags">
           <span class="skill-tag">Prometheus</span>
@@ -259,7 +252,7 @@
 
         </div>
         <div class="skill-group" data-role="cloud devops">
-          <div class="skill-label text-muted" id="networking-label">Networking · Scripting · DB · Storage</div>
+          <div class="skill-label text-muted" id="networking-label">Redes · Scripts · Banco de Dados · Armazenamento</div>
 
         <div class="skill-tags">
           <span class="skill-tag">Nginx Ingress</span>
@@ -278,7 +271,7 @@
 
         </div>
         <div class="skill-group" data-role="devops appsec">
-          <div class="skill-label text-muted" id="virt-label">Virtualization · AI Tooling</div>
+          <div class="skill-label text-muted" id="virt-label">Virtualização · Ferramentas de IA</div>
 
         <div class="skill-tags">
           <span class="skill-tag">KVM</span>
@@ -294,37 +287,37 @@
 
       <!-- languages -->
       <div class="profile-card fade-in">
-        <h3><i class="fas fa-language icon-left"></i> <span id="lang-title">Languages</span></h3>
-        <div class="lang-item"><span class="lang-name" id="lang-arabic-name">Arabic</span><span class="lang-level" id="lang-arabic-level">Native</span></div>
-        <div class="lang-item"><span class="lang-name" id="lang-french-name">French</span><span class="lang-level" id="lang-french-level">Professional</span></div>
-        <div class="lang-item"><span class="lang-name" id="lang-english-name">English</span><span class="lang-level" id="lang-english-level">Professional</span></div>
-        <div class="lang-item"><span class="lang-name" id="lang-portuguese-name">Portuguese</span><span class="lang-level" id="lang-portuguese-level">Basic / Learning (A2)</span></div>
+        <h3><i class="fas fa-language icon-left"></i> <span id="lang-title">Idiomas</span></h3>
+        <div class="lang-item"><span class="lang-name" id="lang-arabic-name">Árabe</span><span class="lang-level" id="lang-arabic-level">Nativo</span></div>
+        <div class="lang-item"><span class="lang-name" id="lang-french-name">Francês</span><span class="lang-level" id="lang-french-level">Profissional</span></div>
+        <div class="lang-item"><span class="lang-name" id="lang-english-name">Inglês</span><span class="lang-level" id="lang-english-level">Profissional</span></div>
+        <div class="lang-item"><span class="lang-name" id="lang-portuguese-name">Português</span><span class="lang-level" id="lang-portuguese-level">Básico / Em aprendizado (A2)</span></div>
       </div>
 
       <!-- achievements -->
       <div class="profile-card fade-in">
-        <h3><i class="fas fa-trophy icon-left"></i> <span id="ach-title">Key Achievements</span></h3>
+        <h3><i class="fas fa-trophy icon-left"></i> <span id="ach-title">Principais Conquistas</span></h3>
         <ul class="achievement-list" id="ach-list">
-          <li>Zero-trust security architecture on Kubernetes</li>
-          <li>Automated security scanning in CI/CD pipelines</li>
-          <li>GitOps with ArgoCD &amp; Flux CD</li>
-          <li>High availability with PDB &amp; autoscaling</li>
-          <li>Comprehensive monitoring &amp; alerting stack</li>
+          <li>Arquitetura de segurança zero-trust no Kubernetes</li>
+          <li>Escaneamento automatizado de segurança nos pipelines CI/CD</li>
+          <li>GitOps com ArgoCD &amp; Flux CD</li>
+          <li>Alta disponibilidade com PDB e escalonamento automático</li>
+          <li>Stack completa de monitoramento e alertas</li>
         </ul>
       </div>
 
       <!-- education -->
       <div class="profile-card fade-in">
-        <h3><i class="fas fa-graduation-cap icon-left"></i> <span id="edu-title">Education</span></h3>
+        <h3><i class="fas fa-graduation-cap icon-left"></i> <span id="edu-title">Formação</span></h3>
         <div id="edu-container">
           <div class="edu-item">
-            <strong>Bachelor's Degree</strong><br />
-            <span class="meta">Information Technology (Computer Networks and Services)</span>
+            <strong>Bacharelado</strong><br />
+            <span class="meta">Tecnologia da Informação (Redes e Serviços de Computação)</span>
             <span class="meta">I.S.E.T. · 2011 – 2014</span>
           </div>
           <div class="edu-item mt-1">
-            <strong>High School Baccalaureate</strong><br />
-            <span class="meta">Computer Science · 2010 – 2011</span>
+            <strong>Ensino Médio</strong><br />
+            <span class="meta">Ciência da Computação · 2010 – 2011</span>
           </div>
         </div>
       </div>
@@ -333,6 +326,12 @@
 
     <!-- RIGHT MAIN: EXPERIENCE -->
     <div class="main-content">
+          <div class="proof-strip" aria-label="Resultados mensuráveis">
+      <span class="proof-item"><strong>15+</strong> <span id="proof-services-label">microsserviços em CI/CD</span></span>
+      <span class="proof-item"><strong>−40%</strong> <span id="proof-outages-label">quedas não planejadas (regras de alerta)</span></span>
+      <span class="proof-item"><strong>−60%</strong> <span id="proof-docker-label">tamanho das imagens Docker</span></span>
+    </div>
+    <p class="proof-basis" id="proof-basis">Baseado em experiência anterior em produção</p>
       <div id="exp-container"></div>
     </div>
 
@@ -351,7 +350,7 @@
     </details>
     <details>
       <summary id="faq-level-q">Qual é o seu nível?</summary>
-      <p id="faq-level-a">Engenheiro DevOps & DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
+      <p id="faq-level-a">Engenheiro DevOps &amp; DevSecOps Pleno, focado em CI/CD, Kubernetes, infraestrutura em nuvem e automação de segurança.</p>
     </details>
     <details>
       <summary id="faq-langs-q">Em quais idiomas você trabalha?</summary>
@@ -360,7 +359,7 @@
   </section>
 
 
-  <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Aberto a vagas Cloud Native Platform / DevOps & DevSecOps</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
+    <p class="availability" id="availability"><span class="avail-dot" aria-hidden="true"></span><span id="availability-text">Aberto a vagas Cloud Native Platform / DevOps &amp; DevSecOps</span><span class="avail-clock" id="brt-clock" dir="ltr"></span></p>
 
   <div class="cv-footer">
     <i class="fas fa-robot"></i> <span id="footer-text">Análise de logs assistida por IA · triagem de incidentes · diagnóstico de infraestrutura · servidores MCP</span>
