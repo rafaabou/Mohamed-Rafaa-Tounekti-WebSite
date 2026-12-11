@@ -38,8 +38,8 @@ const i18n = {
     achievements: "Key Achievements",
     ach: [
       "Zero-trust security architecture on Kubernetes",
-      "Security guardrails as Policy-as-Code: zero-trust enforced on Kubernetes via OPA/Kyverno and Trivy",
-      "Self-service GitOps workflows: autonomous deployments for 15+ microservices with ArgoCD & Flux CD",
+      "Security Guardrails (Policy-as-Code): Enforced zero-trust and compliance policies automatically on Kubernetes via OPA/Kyverno and Trivy",
+      "Self-Service GitOps Workflows: Enabled autonomous deployments for 15+ microservices using ArgoCD & Flux CD",
       "High availability with PDB & autoscaling",
       "Comprehensive monitoring & alerting stack"
     ],
