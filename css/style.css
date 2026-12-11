@@ -1142,6 +1142,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .proof-basis { display: none; }
   .role-filter { display: none; }
   .mobile-cta { display: none !important; }
+  .contact-row a.tel-link { display: none !important; }
   .qr-dialog { display: none !important; }
   .feature-cards { display: none !important; }
   .main-content { order: 0 !important; }

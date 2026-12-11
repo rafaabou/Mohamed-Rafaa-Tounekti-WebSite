@@ -201,7 +201,6 @@
 
     /* mobile sticky CTA */
     setText('mobile-wa-label', t.qrWhatsapp);
-    setText('wa-chip-label', t.qrWhatsapp);
     setText('share-label', t.shareLabel);
     setText('qr-dialog-title', t.shareLabel);
     setText('feat-arch-t', t.featArchT);
